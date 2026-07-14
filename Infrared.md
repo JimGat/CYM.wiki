@@ -71,6 +71,8 @@ Builds up a personal reference library over time: one `.ir` file per device type
 
 ## LED Remote — RGB Strip Controller
 
+![28-Key LED Remote](images/led_remote.png)
+
 
 
 28-button one-tap IR remote for NEC-protocol RGB LED strip controllers. 7-row × 4-column colour-coded grid. Library selector toggles between two button sets:

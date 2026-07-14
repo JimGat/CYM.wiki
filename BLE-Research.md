@@ -40,6 +40,8 @@ You arrive at a hospital for a medical device security assessment. Before touchi
 
 ## GATT Walker — Interactive GATT Inspector
 
+![GATT Walker](images/GATT_Walker.bmp)
+
 
 
 Connects to a selected BLE device and **sequentially walks every service, characteristic, and descriptor**. For each characteristic it reads the value (if readable), notes properties (read/write/notify/indicate), decodes the value as UTF-8 ASCII where possible, and identifies it by name from the Bluetooth SIG assigned numbers list.
@@ -67,6 +69,8 @@ BLE keyboards, mice, and barcode scanners expose HID Report descriptors over GAT
 OTA DFU services (Nordic DFU `0x0001`, TI OAD, custom vendor UUIDs) appear in the GATT tree. Identifying which DFU service a device uses determines the attack surface for firmware manipulation research.
 
 **Device fingerprinting database**  
+![GATT Walker Info](images/GATT_Walker_Info.bmp)
+
 The FNV-32 fingerprint of a GATT map is stable across devices of the same firmware version. Run GATT Walker across multiple units of the same device and compare fingerprints to confirm firmware consistency — or detect that a "same model" device has unexpected services enabled.
 
 ### Field scenario
@@ -223,6 +227,10 @@ Load up to **four saved BLE scan lists** and find devices that appear across mul
 ### Research use cases
 
 **Cross-location device correlation**  
+![AirTag detection — close range](images/airtag_detection_close.jpg)
+
+![AirTag detection — distance](images/airtag_detection_far.jpg)
+
 Scan BLE at each location where a subject or incident of interest was present. Devices that appear in all four lists were physically co-located with the subject every time. Modern phones rotate their MAC every 10–15 minutes and almost never survive a cross-scan intersection. Static-MAC devices — AirTags, Fitbits, Tile trackers, Garmin watches, Galaxy Buds, cheap BLE earbuds — appear identically every time. The intersection filter separates the signal from the noise automatically.
 
 **Rogue tracker detection**  

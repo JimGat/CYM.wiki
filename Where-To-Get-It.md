@@ -12,6 +12,8 @@ No toolchain needed. Plug in your NM-CYD-C5 via USB-C and flash directly from yo
 
 ### [⚡ CYM Web Flasher — jimgat.github.io/CYM-NM28C5](https://jimgat.github.io/CYM-NM28C5/)
 
+![CYM Web Flasher](images/deedee_flasher.png)
+
 - Works in Chrome and Edge (Web Serial API required)
 - **Stable** tab: latest released firmware from `main`
 - **Dev** tab: latest test build from `Jimgat_Dev` branch — new features first

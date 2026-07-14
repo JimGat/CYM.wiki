@@ -1,5 +1,7 @@
 # Wardriving & Geolocation
 
+![Wardriving Screen](images/WiFi_WarDrive.bmp)
+
 > CYM integrates passive WiFi scanning, BLE enumeration, and GPS logging into a single wardriving pipeline with direct export to **WiGLE** and **WDG Wars**.
 
 ---
