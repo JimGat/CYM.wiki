@@ -48,6 +48,12 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 
 ---
 
+### Getting Started
+| Page | What it covers |
+|------|---------------|
+| [Where To Get It](Where-To-Get-It) | Board, RF-HAT, GPS, cases, web flasher, manual flash |
+| [Support & Community](Support-and-Community) | Discord, GitHub, contributing, credits |
+
 ### Quick Reference
 | Page | What it covers |
 |------|---------------|
