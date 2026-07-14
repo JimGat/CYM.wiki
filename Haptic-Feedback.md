@@ -52,22 +52,22 @@ The SC8002B outputs a BTL (bridge-tied load) differential signal. The 1N5819 hal
 ### Assembly photos
 
 <p align="center">
-  <img src="../docs/screenshots/Vibrator Rectifier Circuit Closeup.jpg" width="480" alt="Rectifier circuit — 1N5819 series + 1N4148 flyback"/>
+  <img src="images/Vibrator_Rectifier_Closeup.jpg" width="480" alt="Rectifier circuit — 1N5819 series + 1N4148 flyback"/>
   <br/><em>Rectifier circuit — 1N5819 series diode and 1N4148 flyback</em>
 </p>
 
 <p align="center">
-  <img src="../docs/screenshots/Vibrator Wireup.jpg" width="480" alt="Motor wired to SPEAK header with diode circuit"/>
+  <img src="images/Vibrator_Wireup.jpg" width="480" alt="Motor wired to SPEAK header with diode circuit"/>
   <br/><em>Motor wired to SPEAK header with diode circuit in place</em>
 </p>
 
 <p align="center">
-  <img src="../docs/screenshots/Vibrator Wraped.jpg" width="480" alt="Assembly wrapped for installation"/>
+  <img src="images/Vibrator_Wrapped.jpg" width="480" alt="Assembly wrapped for installation"/>
   <br/><em>Assembly wrapped and ready to install</em>
 </p>
 
 <p align="center">
-  <img src="../docs/screenshots/Vibrator Installed.jpg" width="480" alt="Motor installed in device"/>
+  <img src="images/Vibrator_Installed.jpg" width="480" alt="Motor installed in device"/>
   <br/><em>Motor installed in the device</em>
 </p>
 
