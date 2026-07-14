@@ -6,17 +6,17 @@ CYM is a solo open-source project built and maintained by **JimGat**. If it's be
 
 ---
 
-## Join the Discord
+## Community — LAB5
 
-The fastest way to get help, share captures, report bugs, and follow development in real time.
+CYM grew out of the **LAB5** ESP32 firmware ecosystem. LAB5 is where the NM-CYD-C5 hardware community lives, where beta testers hang out, and where the best ESP32-C5 embedded knowledge is concentrated.
 
-**→ [Join the CYM Discord](#)** *(invite link coming soon)*
+**→ [lab5.eu.com](https://lab5.eu.com/)** — website, forums, and Discord invite
 
-What's in the server:
-- **#cym-general** — setup help, questions, field reports
-- **#builds** — show off your hardware builds and case prints
-- **#dev** — firmware discussion, feature requests, beta testing
-- **#captures** — share interesting RF/BLE/WiFi captures from the field
+Join the LAB5 Discord to:
+- Get setup help and field tips from people running the same hardware
+- Follow CYM development alongside the broader MonsterC5 / JanOS ecosystem
+- Share captures, case builds, and RF research
+- Report bugs and request features directly to JimGat
 
 ---
 
@@ -53,7 +53,7 @@ CYM exists because of a community of builders, testers, and RF researchers. Spec
 - **@birolt29** (Birol) — navigation consolidation, drone detector, many hardware patches
 - **RockBase-iot** — NM-CYD-C5 and NM-RF-HAT hardware design
 - **OyczE** — MonsterC5 / JanOS ecosystem, approved the CYM name
-- **LAB5 Team** — ESP32-C5 firmware community this project was branched from
+- **LAB5 Team** — ESP32-C5 firmware community this project was branched from — [lab5.eu.com](https://lab5.eu.com/)
 - Every person who has filed an issue, tested a dev build, or shown up in Discord with a real-hardware bug report
 
 ---
