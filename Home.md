@@ -64,6 +64,12 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 |------|---------------|
 | [Haptic Feedback](Haptic-Feedback) | ERM vibrator motor build, wiring, which features use it and how |
 
+### Community
+| Page | What it covers |
+|------|---------------|
+| [Videos](Videos) | Community reviews, showcases, and tutorials |
+| [Contributors](Contributors) | Everyone who helped build and improve CYM |
+
 ---
 
 ![DeeDee](images/DeeDee.png)
