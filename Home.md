@@ -17,7 +17,7 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 |------|---------------|
 | [Sub-GHz RF Research](Sub-GHz-RF-Research) | CC1101: capture, replay, band scope, Z-Wave Scout, frequency scan |
 | [2.4 GHz ISM Research](2.4GHz-ISM-Research) | nRF24: channel scan, protocol sniffer, Futaba S-FHSS RC analysis |
-| [NFC & RFID](NFC-RFID) | PN532: card read, clone, emulate, key test |
+| [NFC & RFID Hub](NFC-RFID) | Chameleon Ultra (coming soon) + PN532: card read, clone, emulate, key test; standalone CN1 wiring |
 | [Infrared](Infrared) | RMT capture, replay, LED strip control |
 
 ### Wireless Security Research
@@ -26,6 +26,7 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 | [WiFi Security Research](WiFi-Security-Research) | Deauth, handshake capture, evil twin, ESP-NOW Scout, Chanalizer |
 | [Wardriving & Geolocation](Wardriving) | Passive WiFi + BLE mapping, WiGLE / WDG Wars export |
 | [BLE & Bluetooth Research](BLE-Research) | GATT Walker, BT Lookout, device enumeration, drone detection |
+| [Drone Research](Drone) | Drone Detector (passive Remote ID scanner) + Drone Spoof (synthetic F3411 beacon) |
 
 ---
 
