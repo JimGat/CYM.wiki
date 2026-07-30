@@ -143,9 +143,10 @@ After a successful load, the slot list auto-refreshes to show the new content.
 
 ### Key Dictionary for MIFARE Dump
 
-The `mf_keys.dic` file at `/sdcard/lab/rfid/keys/mf_keys.dic` extends the built-in key list used by Dump Card.
+The `mf_keys.dic` file at `/sdcard/lab/rfid/keys/mf_keys.dic` extends the built-in key list used by both **Dump Card** (Chameleon Ultra) and **PN532 Key Test**.
 
-**Format:**
+**Format:** one key per line, 12 hex characters, no spaces. Lines starting with `#` are ignored:
+
 ```
 # One key per line, 12 hex characters (no spaces)
 # Lines starting with # are ignored
@@ -155,9 +156,28 @@ D3F7D3F7D3F7
 000000000000
 ```
 
-CYM seeds this file with 8 factory/default keys on first SD provision. For broader coverage, download the extended dictionary from the **[CYM SD Asset Repository](https://github.com/JimGat/CYM-NM28C5-SD-Assets)** and replace the seeded file. Up to 512 dictionary keys are loaded (larger files are capped).
+CYM seeds this file with 8 factory/default keys on first SD provision. For broader coverage, download one of the community dictionaries maintained by established RFID research projects:
 
-**Why dictionaries work:** Most deployed MIFARE Classic access cards in the field still use factory-default sector keys. The 8 built-in keys cover a large percentage of real-world deployments. An extended dictionary adds vendor-specific defaults and known leaked key sets, increasing coverage further before a full nonce-capture attack (mfkey32) would be needed.
+| Dictionary | Source | Download |
+|------------|--------|----------|
+| Proxmark3 MIFARE Classic defaults | RfidResearchGroup/proxmark3 | [mfc_default_keys.dic](https://raw.githubusercontent.com/RfidResearchGroup/proxmark3/refs/heads/master/client/dictionaries/mfc_default_keys.dic) |
+| Proxmark3 MIFARE Ultralight C | RfidResearchGroup/proxmark3 | [mfulc_default_keys.dic](https://raw.githubusercontent.com/RfidResearchGroup/proxmark3/refs/heads/master/client/dictionaries/mfulc_default_keys.dic) |
+| Proxmark3 MIFARE Plus | RfidResearchGroup/proxmark3 | [mfp_default_keys.dic](https://raw.githubusercontent.com/RfidResearchGroup/proxmark3/refs/heads/master/client/dictionaries/mfp_default_keys.dic) |
+| Flipper Zero Unleashed MFC dict | DarkFlippers/unleashed-firmware | [mf_classic_dict.nfc](https://raw.githubusercontent.com/DarkFlippers/unleashed-firmware/refs/heads/dev/applications/main/nfc/resources/nfc/assets/mf_classic_dict.nfc) |
+| Proxmark3 T5577 passwords | RfidResearchGroup/proxmark3 | [t55xx_default_pwds.dic](https://raw.githubusercontent.com/RfidResearchGroup/proxmark3/refs/heads/master/client/dictionaries/t55xx_default_pwds.dic) |
+
+These sources are also referenced by [ChameleonUltraGUI](https://github.com/GameTec-live/ChameleonUltraGUI) for its own dictionary download menu.
+
+**Format compatibility notes:**
+- All Proxmark3 `.dic` files are plain text, one 12-hex-char key per line — directly compatible with `mf_keys.dic`.
+- The Flipper Unleashed `mf_classic_dict.nfc` uses `.nfc` extension but is actually a plain text key list in the same format (no JSON or Flipper card data). Rename it to `mf_keys.dic` and place it in `/sdcard/lab/rfid/keys/`.
+- The T5577 dictionary (`t55xx_default_pwds.dic`) contains 4-byte LF chip passwords, not 6-byte MIFARE keys. CYM does not currently implement T5577 password cracking — this file is listed for reference if that feature is added.
+
+To use a downloaded dictionary: save it as `/sdcard/lab/rfid/keys/mf_keys.dic` on the SD card (SD Provision creates the `keys/` directory automatically). Both **Dump Card** and **PN532 Key Test** load it fresh at the start of each run.
+
+Up to 512 dictionary keys are loaded per run (larger files are capped). Built-in keys are always tried first regardless of the dictionary file.
+
+**Why dictionaries work:** Most deployed MIFARE Classic access cards in the field still have factory-default sector keys on one or more sectors. The built-in keys crack a significant portion of real-world cards. An extended dictionary adds vendor-specific defaults and known leaked key sets, increasing coverage further before a full nonce-capture attack (mfkey32) would be needed.
 
 ---
 
@@ -283,7 +303,12 @@ Same server room reader, but this time you want to know whether CYM itself can g
 
 ### Key Test — Authentication Attempt
 
-Attempts MIFARE Classic authentication against a detected card using a configurable list of known-default and common keys (Key A and Key B for each sector).
+Attempts MIFARE Classic authentication against a detected card using a list of known-default and common keys (Key A and Key B for each sector).
+
+> **Key source (v2.11.46+):** PN532 Key Test tries the 16 built-in keys compiled into the firmware (`mifare_classic.c`), then automatically loads and tries any additional keys from `/sdcard/lab/rfid/keys/mf_keys.dic` (up to 512 extra keys, same dictionary file used by Chameleon Ultra Dump Card). The dictionary file is optional — Key Test works without it. See [Key Dictionary for MIFARE Dump](#key-dictionary-for-mifare-dump) for download links and format notes.
+
+**Built-in keys tested (16 total, always tried first):**
+`FFFFFFFFFFFF`, `A0A1A2A3A4A5`, `B0B1B2B3B4B5`, `000000000000`, `D3F7D3F7D3F7`, `4D3A99C351DD`, `1A982C7E459A`, `714C5C886E97`, `587EE5F9350F`, `A0478CC39091`, `533CB6C723F6`, `8FD0A4F256E9`, `6C78928E1317`, `AABBCCDDEEFF`, `000000000001`, `010203040506`
 
 #### Research use cases
 
