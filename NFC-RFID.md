@@ -4,23 +4,174 @@ CYM has a permanent **NFC / RFID Hub** tile on the main menu — no RF-HAT requi
 
 | Tile | Hardware | Status |
 |------|----------|--------|
-| **Chameleon Ultra** | BLE (any nearby device) | Coming soon |
-| **PN532 NFC** | NM-RF-HAT DIP 3, or standalone breakout on CN1 | Available now |
+| **Chameleon Ultra** | BLE (any nearby device) | Available — v2.11.44+ |
+| **PN532 NFC** | NM-RF-HAT DIP 3, or standalone breakout on CN1 | Available |
 
 ---
 
 ## Chameleon Ultra
 
-> **Coming soon.** Concept: **@bkbroiler** | Protocol reference: [ChameleonUltraGUI by GameTec-live](https://github.com/GameTec-live/ChameleonUltraGUI)
+> Concept: **@bkbroiler** | Protocol reference: [ChameleonUltraGUI by GameTec-live](https://github.com/GameTec-live/ChameleonUltraGUI)
 
-The **Chameleon Ultra** is a Bluetooth-connected RFID/NFC research tool that supports both low-frequency and high-frequency card operations:
+CYM connects over BLE to pair with a **Chameleon Ultra** or **Chameleon Lite** and exposes its full card read/clone/dump/slot-management capability through the CYM touch UI — no phone or laptop required.
 
-- **LF 125 kHz** — EM4100, HID Prox, and other common low-frequency card formats
-- **HF 13.56 MHz** — MIFARE Classic, NTAG, ISO14443A/B
+### Connecting
 
-CYM will connect over BLE to pair with a nearby Chameleon Ultra and expose its full capability set through the CYM touch UI — card reading, writing, cloning, emulation, and file management using the same SD-based storage layout as the PN532 feature (`/sdcard/lab/rfid/lf/`, `/sdcard/lab/rfid/hf/`). Files will be compatible with Proxmark3 and Flipper Zero formats.
+1. Open **NFC / RFID Hub** → **Chameleon Ultra** from the main menu.
+2. CYM scans for BLE devices advertising the Nordic UART Service (NUS).
+3. Detected Chameleons appear in the scan list with RSSI signal bars. Tap one to connect.
+4. **Pairing:** If your Chameleon has "BLE pairing" enabled in Device Settings, CYM will negotiate authentication automatically and inject the fixed passkey `123456` (the Chameleon Ultra firmware default). Devices with pairing disabled connect immediately without a PIN.
+5. Connection persists while you navigate between HF Read, LF Read, and Slot Manager — no need to reconnect between screens.
 
-The stub screen and hub navigation are present from firmware **v2.11.12**. The full BLE stack and protocol implementation will appear in a future release.
+---
+
+### Read LF (125 kHz)
+
+Tap the **Read LF** tile. Hold an LF card near the Chameleon antenna.
+
+**Supported formats:**
+- **EM4100 / EM410X** — 5-byte UID displayed in hex; saved as `em_<hex>.rfid`
+- **HID Prox H10301** — facility code (FC) and card number (CN) parsed from the 16-byte struct and displayed; saved as `hid_<FC>_<CN>.rfid`
+
+Files are saved to `/sdcard/lab/rfid/lf/` in Flipper Zero `.rfid` format.
+
+Tap **Save** to open the filename keyboard. The default name is pre-filled with the card identifier. Confirm to write to SD.
+
+---
+
+### Read HF (13.56 MHz)
+
+Tap the **Read HF** tile. Hold an HF card near the Chameleon antenna.
+
+CYM sends an ISO 14443-A scan command and parses the response:
+- UID (up to 10 bytes)
+- ATQA (2 bytes)
+- SAK (1 byte) — used to identify card type
+
+**Card type detection from SAK:**
+
+| SAK | Detected as |
+|-----|-------------|
+| `0x08`, `0x28` | MIFARE Classic 1K |
+| `0x18`, `0x38` | MIFARE Classic 4K |
+| `0x09` | MIFARE Mini |
+| `0x00` | NTAG / Ultralight |
+| bit 5 set (`0x20`) | ISO 14443-4 (DESFire, etc.) |
+
+On card detection, the UID and type are displayed. Three buttons appear:
+
+- **Save** — saves a UID-only Flipper `.nfc` file to `/sdcard/lab/rfid/hf/`
+- **Dump Card** — runs a full sector/page read (see below)
+- **Scan Again** — restarts the HF scan
+
+---
+
+### Dump Card — Full Sector/Page Read
+
+The **Dump Card** button runs a full data extraction from the detected card using the Chameleon as a reader proxy.
+
+#### MIFARE Classic 1K
+
+1. CYM runs a **key dictionary attack** against each of the 16 sectors:
+   - 8 built-in factory/default keys are tried first (fast, no SD access)
+   - Additional keys are loaded from `/sdcard/lab/rfid/keys/mf_keys.dic` if the file exists
+   - Both KeyA and KeyB are tried per sector
+2. On a key match, CYM reads all 4 blocks in the sector using `MF1_READ_ONE_BLOCK`
+3. Status updates in real time: `Attacking sector N/16...`
+4. When complete: `Dumped N/16 sectors - tap Save`
+5. **Save** writes a Flipper-format `.nfc` with `Block N: XX XX ...` lines for all 64 blocks
+
+> Sectors that no tested key can crack are written as zero-filled blocks in the output file. The dump still saves — partial dumps are useful for cross-referencing with other tools.
+
+#### NTAG / Ultralight
+
+1. CYM sends raw ISO 14443-A **READ (0x30)** commands page by page via `HF14A_RAW`
+2. Page count is auto-detected from the Capability Container (CC) at page 3:
+   - `0x12` (18) → NTAG213 (45 pages)
+   - `0x3E` (62) → NTAG215 (135 pages)
+   - `0x6D` (109) → NTAG216 (231 pages)
+3. Status: `Reading page N/M...`
+4. When complete: `Read N pages - tap Save`
+5. **Save** writes a Flipper-format `.nfc` with `Page N: XX XX XX XX` lines
+
+---
+
+### Slot Manager
+
+Tap the **Slot Manager** tile to view all 8 Chameleon slots.
+
+Each row shows:
+- Slot number (1-8)
+- LF tag type (e.g., `EM4100`, `HID H10301`, or `Empty`)
+- HF tag type (e.g., `NTAG213`, `MFC 1K`, or `Empty`)
+
+**Actions:**
+- **Tap a slot** → sets it as the active emulation slot
+- **Long-press a slot** → opens the SD file browser to load a card from SD into that slot (see below)
+- **Clear** button in the header → clears the active slot
+
+---
+
+### Clone to Slot
+
+After a successful LF card read, tap **Clone to Slot** to write the read card directly to a Chameleon emulation slot.
+
+1. A slot picker (1-8) appears
+2. Tap the target slot
+3. CYM executes a 4-step BLE command chain: set active slot → set tag type → write card data → save to Chameleon flash
+4. Status updates through each step; on success the slot list refreshes automatically
+
+**Supported formats:**
+- **EM410X** — 5-byte UID written via `EM410X_SET_EMU_ID`
+- **HID Prox H10301** — FC+CN written via `HIDPROX_SET_EMU_ID`
+
+For HF cards (NTAG/Ultralight), use **Dump Card** → **Save** first, then **Load from SD**.
+
+---
+
+### Load from SD
+
+Long-press any slot row in the Slot Manager to open the SD file browser.
+
+- **LF files** (`.rfid`, shown in green) — EM410X and HID Prox formats parsed automatically
+- **HF files** (`.nfc`, shown in blue) — NTAG/Ultralight page data loaded and written to slot via `MF0_NTAG_WRITE_EMU_PAGE_DATA`
+- MIFARE Classic `.nfc` files are detected but slot-write is not yet supported (load to slot requires a command number that has not yet been confirmed from firmware source)
+
+After a successful load, the slot list auto-refreshes to show the new content.
+
+---
+
+### Key Dictionary for MIFARE Dump
+
+The `mf_keys.dic` file at `/sdcard/lab/rfid/keys/mf_keys.dic` extends the built-in key list used by Dump Card.
+
+**Format:**
+```
+# One key per line, 12 hex characters (no spaces)
+# Lines starting with # are ignored
+FFFFFFFFFFFF
+A0A1A2A3A4A5
+D3F7D3F7D3F7
+000000000000
+```
+
+CYM seeds this file with 8 factory/default keys on first SD provision. For broader coverage, download the extended dictionary from the **[CYM SD Asset Repository](https://github.com/JimGat/CYM-NM28C5-SD-Assets)** and replace the seeded file. Up to 512 dictionary keys are loaded (larger files are capped).
+
+**Why dictionaries work:** Most deployed MIFARE Classic access cards in the field still use factory-default sector keys. The 8 built-in keys cover a large percentage of real-world deployments. An extended dictionary adds vendor-specific defaults and known leaked key sets, increasing coverage further before a full nonce-capture attack (mfkey32) would be needed.
+
+---
+
+### SD Card Layout
+
+```
+/sdcard/lab/rfid/
+├── lf/               # LF cards (Flipper .rfid — EM410X, HID Prox)
+│   └── <name>.rfid
+├── hf/               # HF cards (Flipper .nfc — NTAG, MIFARE, Ultralight)
+│   └── <name>.nfc
+└── keys/             # MIFARE key dictionaries
+    └── mf_keys.dic   # Seeded with 8 common defaults; replace with extended dict
+```
 
 ---
 

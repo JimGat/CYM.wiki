@@ -17,7 +17,7 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 |------|---------------|
 | [Sub-GHz RF Research](Sub-GHz-RF-Research) | CC1101: capture, replay, band scope, Z-Wave Scout, frequency scan |
 | [2.4 GHz ISM Research](2.4GHz-ISM-Research) | nRF24: channel scan, protocol sniffer, Futaba S-FHSS RC analysis |
-| [NFC & RFID Hub](NFC-RFID) | Chameleon Ultra (coming soon) + PN532: card read, clone, emulate, key test; standalone CN1 wiring |
+| [NFC & RFID Hub](NFC-RFID) | Chameleon Ultra BLE: LF/HF read, full sector/page dump, Slot Manager, Clone to Slot, Load from SD; MIFARE key dictionary; PN532: card read, clone, emulate, key test |
 | [Infrared](Infrared) | RMT capture, replay, LED strip control |
 
 ### Wireless Security Research
@@ -46,6 +46,8 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 | 433 MHz OOK | T2-433M TX + R4A_433 superheterodyne RX via DIP 5 |
 
 All captures save to `/sdcard/lab/<feature>/` on the microSD card.
+
+**SD Asset Repository:** Pre-built SD card assets (OUI vendor table, MIFARE key dictionary, and more) are available for download at **[github.com/JimGat/CYM-NM28C5-SD-Assets](https://github.com/JimGat/CYM-NM28C5-SD-Assets)**. Drop the files into `/sdcard/lab/` after your first SD provision to enable OUI vendor lookup in BLE scan and extended MIFARE key coverage in card dumps.
 
 ---
 
