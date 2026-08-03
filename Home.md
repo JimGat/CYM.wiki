@@ -1,5 +1,27 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## What's New — v2.12.0
+
+| Area | Change |
+|------|--------|
+| **Chameleon Ultra** | Full 6-phase BLE integration live: Connect/Pair, Read LF (EM410X/HID), Read HF (ISO 14443-A), Dump Card (full MIFARE sector + NTAG page dump), Slot Manager, Clone to Slot, Load from SD |
+| **Wardrive — BLE-only fixed** | Root-caused and fixed: was collecting 0 devices for months (`esp_wifi_stop()` leaves WiFi DMA pool allocated; NimBLE starved with `0x207`). Now calls `esp_wifi_deinit()` first. Verified 33–48 devices collected, CSV valid, uploaded to WiGLE + WDG. |
+| **Wardrive — SD deadlock fixed** | CSV rotation triggered a nested `sd_spi_mutex` take (non-recursive) that silently froze the device mid-session with no crash log. Fixed. |
+| **Wardrive — DMA headroom** | Five large arrays moved to PSRAM BSS (`g_drones`, `wana_aps`, BT Lookout entries, BlueDuck tables). Internal BSS 129 KB → 113 KB; wardrive DMA floor +52% (20,807 → 31,615 bytes). |
+| **Adaptive wardrive** | Speed-based profiles (Stationary / Walking / Driving) auto-adjust dwell time and DFS weighting from live GPS speed. D-UCB bandit keeps all non-DFS 5 GHz at full weight. |
+| **GPS 5 Hz opt-in** | Optional 115200 baud / 5 Hz in Options — measured 5.2 fix/s under full wardrive load; 18 m → 3.6 m between fixes at 65 km/h. Verify-and-revert safety prevents module lock-out. |
+| **GPS boot auto-detect** | Module holds baud in battery-backed RAM; firmware now probes the real baud at boot instead of assuming 9600. Multi-vendor commands: CASIC, MTK, u-blox UBX. |
+| **GPS status icon** | Top-bar icon on every screen: green satellite = fix, grey with red slash = no fix. |
+| **BLE active scan + names** | Wardrive BLE scan switched to active mode to solicit `SCAN_RSP`; name backfill on dedup path. BLE-only dashboard: `B \| MAC \| Name \| RSSI` with "BLE / SCAN" header. |
+| **CSV durability** | `fsync` after header and each periodic flush. Power-cut verified at 10/20/30 s — no data loss. |
+| **CSV rotation** | Auto-rotates into journey-grouped parts: `WD_Wifi_<stamp>-NNN.csv` / `WD_BLE_<stamp>-NNN.csv`. |
+| **PN532 Key Test** | Now loads `/sdcard/lab/rfid/keys/mf_keys.dic` (up to 512 extra keys) after the 16 built-in keys — same dictionary file as Chameleon Dump Card. |
+| **SD Provision** | All paths used by firmware are now created on first provision: `rfid/lf`, `rfid/hf`, `rfid/keys`, `rfid/import`, `rfid/export`, `rfid/logs`, `tpms/`, `espnow/`, `bluetooth/spooflist.csv`, `rfid/keys/mf_keys.dic`. |
+
+> **MIFARE dictionary note:** The `mf_keys.dic` extended dictionary feature is untested on real hardware at release. Built-in keys (16 for PN532, 8 for Chameleon) are verified. SD-loaded additional keys compile and load correctly but have not been validated against a physical card requiring a non-default key.
+
+---
+
 ![CYM Logo](images/CYM_Dexter_Logo.png)
 
 CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform built on the NerdMiner ESP32-C5 CYD board. With the optional NM-RF-HAT expansion board it covers sub-GHz, 2.4 GHz ISM, NFC/RFID, and infrared alongside its native dual-band WiFi 6 and Bluetooth 5.
