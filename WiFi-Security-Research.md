@@ -137,9 +137,9 @@ Warehouse audit. The client runs inventory sensors throughout the floor but can'
 
 ---
 
-## Chanalizer — Channel Utilisation Analyser
+## Channel Analyzer — Channel Utilisation Analyser
 
-
+> **Menu label:** WiFi → Channel Analyzer (previously displayed as "Chanalizer" — renamed for clarity in v2.12.2)
 
 Real-time per-channel utilisation display for 2.4 GHz and 5 GHz. Shows AP count, client activity, and signal density per channel with a colour-coded bar graph. Tap a channel to see the SSIDs active on it.
 
@@ -156,4 +156,32 @@ An unexpected AP on a normally clear channel, or a sudden spike in channel utili
 
 ### Field scenario
 
-Pre-engagement WiFi survey for a penetration test. Two minutes with Chanalizer tells you that the client's corporate SSID lives on 2.4 GHz ch 6 — already saturated with three overlapping APs and a neighbour's network. Channel 11 is completely clear. You set your evil twin on ch 11 with a slightly stronger SSID broadcast and it becomes the cleanest signal in the building before you've opened a terminal window. Chanalizer didn't just show you the landscape — it handed you the best position in it.
+Pre-engagement WiFi survey for a penetration test. Two minutes with Channel Analyzer tells you that the client's corporate SSID lives on 2.4 GHz ch 6 — already saturated with three overlapping APs and a neighbour's network. Channel 11 is completely clear. You set your evil twin on ch 11 with a slightly stronger SSID broadcast and it becomes the cleanest signal in the building before you've opened a terminal window. Channel Analyzer didn't just show you the landscape — it handed you the best position in it.
+
+---
+
+## WiFi Band Scope
+
+> **Menu label:** WiFi → WiFi Scope
+
+Real-time swept spectrum scan. The radio cycles through 2.4 GHz and/or 5 GHz channels and plots the live signal level on a moving waterfall display. Unlike the Channel Analyzer (which shows per-channel AP counts), the Band Scope shows instantaneous signal energy — useful for spotting hidden transmitters, rogue APs that do not broadcast a beacon, and interference sources that do not appear in any network list.
+
+### Channel Analyzer vs. WiFi Band Scope — which is which?
+
+| Feature | Channel Analyzer | WiFi Band Scope |
+|---------|-----------------|-----------------|
+| Display type | Bar graph (static per channel) | Waterfall (live sweep) |
+| What it counts | Access points and signal density per channel | Instantaneous signal energy |
+| Updates | Periodic (one scan per sweep cycle) | Continuous |
+| Best for | Channel planning, rogue AP detection by SSID | Interference hunting, hidden transmitter detection |
+| Tap-to-detail | Yes — tap a bar to see SSIDs on that channel | No |
+
+Both are passive receive-only tools. Neither transmits or modifies any network.
+
+### Research use cases
+
+**Interference source hunting**
+An industrial site is reporting intermittent WiFi drops on 2.4 GHz channel 6. The Band Scope shows a burst of wideband energy every 30 seconds on channels 5–7 that does not show up as any AP in the Channel Analyzer. The pattern matches a microwave oven or video sender. The Channel Analyzer told you which channel was congested; the Band Scope told you why.
+
+**Rogue AP with suppressed SSID broadcast**
+A device transmitting on an unexpected channel appears in the Band Scope waterfall but shows no SSID in Channel Analyzer (because it has beacon broadcast disabled). The Band Scope identifies the channel; a targeted scan on that channel can then enumerate the device.

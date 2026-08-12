@@ -76,7 +76,16 @@ Any ATGM336H-based 3.3 V UART module works. The Teyleten Robot 2-pack is the con
 | [Amazon (ASIN B09LQDG1HY)](https://www.amazon.com/dp/B09LQDG1HY) | Teyleten Robot ATGM336H |
 | AliExpress | "ATGM336H GPS BDS module UART" |
 
-Connects to the LP-UART header: GPS TX → GPIO 4, GPS RX → GPIO 5, VCC 3.3 V, GND.
+**Wiring (LP-UART header on NM-CYD-C5):**
+
+| GPS pin | NM-CYD-C5 pin | Notes |
+|---------|---------------|-------|
+| TX | GPIO 4 | GPS output → ESP32 receive |
+| RX | GPIO 5 | ESP32 transmit → GPS input |
+| VCC | 3.3 V | **3.3 V only** — 5 V will damage the module |
+| GND | GND | |
+
+Default baud: **9600 / 1 Hz**. Opt-in 115200 / 5 Hz available in Options → GPS Baud (ATGM336H confirmed). CYM auto-detects baud on boot. See [Getting Started → GPS Wiring](Getting-Started#5-gps-wiring) for full troubleshooting guide.
 
 ---
 

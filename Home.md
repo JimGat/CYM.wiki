@@ -76,6 +76,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 ### Getting Started
 | Page | What it covers |
 |------|---------------|
+| [Getting Started](Getting-Started) | **First-time setup** — touch calibration, resistive touch + red dot, SD card layout, RF-HAT enablement, GPS wiring |
 | [Where To Get It](Where-To-Get-It) | Board, RF-HAT, GPS, cases, web flasher, manual flash |
 | [Support & Community](Support-and-Community) | Discord, GitHub, contributing, credits |
 
