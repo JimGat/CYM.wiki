@@ -1,24 +1,44 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
-## What's New — v2.12.0
+## What's New — v2.12.2
+
+### v2.12.2 — First-run UX improvements
 
 | Area | Change |
 |------|--------|
-| **Chameleon Ultra** | Full 6-phase BLE integration live: Connect/Pair, Read LF (EM410X/HID), Read HF (ISO 14443-A), Dump Card (full MIFARE sector + NTAG page dump), Slot Manager, Clone to Slot, Load from SD |
-| **Wardrive — BLE-only fixed** | Root-caused and fixed: was collecting 0 devices for months (`esp_wifi_stop()` leaves WiFi DMA pool allocated; NimBLE starved with `0x207`). Now calls `esp_wifi_deinit()` first. Verified 33–48 devices collected, CSV valid, uploaded to WiGLE + WDG. |
-| **Wardrive — SD deadlock fixed** | CSV rotation triggered a nested `sd_spi_mutex` take (non-recursive) that silently froze the device mid-session with no crash log. Fixed. |
-| **Wardrive — DMA headroom** | Five large arrays moved to PSRAM BSS (`g_drones`, `wana_aps`, BT Lookout entries, BlueDuck tables). Internal BSS 129 KB → 113 KB; wardrive DMA floor +52% (20,807 → 31,615 bytes). |
-| **Adaptive wardrive** | Speed-based profiles (Stationary / Walking / Driving) auto-adjust dwell time and DFS weighting from live GPS speed. D-UCB bandit keeps all non-DFS 5 GHz at full weight. |
-| **GPS 5 Hz opt-in** | Optional 115200 baud / 5 Hz in Options — measured 5.2 fix/s under full wardrive load; 18 m → 3.6 m between fixes at 65 km/h. Verify-and-revert safety prevents module lock-out. |
-| **GPS boot auto-detect** | Module holds baud in battery-backed RAM; firmware now probes the real baud at boot instead of assuming 9600. Multi-vendor commands: CASIC, MTK, u-blox UBX. |
-| **GPS status icon** | Top-bar icon on every screen: green satellite = fix, grey with red slash = no fix. |
-| **BLE active scan + names** | Wardrive BLE scan switched to active mode to solicit `SCAN_RSP`; name backfill on dedup path. BLE-only dashboard: `B \| MAC \| Name \| RSSI` with "BLE / SCAN" header. |
-| **CSV durability** | `fsync` after header and each periodic flush. Power-cut verified at 10/20/30 s — no data loss. |
-| **CSV rotation** | Auto-rotates into journey-grouped parts: `WD_Wifi_<stamp>-NNN.csv` / `WD_BLE_<stamp>-NNN.csv`. |
-| **PN532 Key Test** | Now loads `/sdcard/lab/rfid/keys/mf_keys.dic` (up to 512 extra keys) after the 16 built-in keys — same dictionary file as Chameleon Dump Card. |
-| **SD Provision** | All paths used by firmware are now created on first provision: `rfid/lf`, `rfid/hf`, `rfid/keys`, `rfid/import`, `rfid/export`, `rfid/logs`, `tpms/`, `espnow/`, `bluetooth/spooflist.csv`, `rfid/keys/mf_keys.dic`. |
+| **Touch calibration hint** | Persistent amber label on the calibration screen: "Resistive touch - press firmly / Red dot shows detected point". Visible for the entire 4-point sequence. |
+| **Wardrive out of WiFi Attacks** | Wardrive tile removed from Global WiFi Attacks — it is passive collection, not an attack. Accessible from the main home screen and its own dedicated menu. |
+| **Channel Analyzer label** | WiFi menu tile renamed from "Chan-alizer" to "Channel Analyzer" for clarity. |
+| **RF-HAT status popup** | "Under development" warning replaced with an accurate module summary: CC1101, nRF24, PN532, IR, RF433 — all 5 active. DIP switch one-at-a-time reminder included. |
+| **Getting Started wiki** | New [Getting Started](Getting-Started) page covering resistive touch, SD card layout, RF-HAT enablement, GPS wiring, and WiFi tool naming. |
 
-> **MIFARE dictionary note:** The `mf_keys.dic` extended dictionary feature is untested on real hardware at release. Built-in keys (16 for PN532, 8 for Chameleon) are verified. SD-loaded additional keys compile and load correctly but have not been validated against a physical card requiring a non-default key.
+### v2.12.1 — Wardrive follow-up (@birolt29, field-validated 2026-08-07)
+
+| Area | Change |
+|------|--------|
+| **GPS regulatory domain → D-UCB arms** | Region detection now feeds both `esp_wifi_set_country()` and the D-UCB channel arm list. ETSI box caps at channel 140 (was 177) — dead arms no longer steal dwell time from the productive 100–144 DFS block. Measured: 41 → 33 arms, zero rejected-channel warnings. |
+| **BLE device cap 2000 → 10000** | A 54-minute city drive was hitting the 2000 cap and silently dropping devices. Cap raised to 10,000 (PSRAM). Dashboard shows `<n> FULL` on saturation. |
+| **SATS box on both dashboards** | Satellite count in its own amber box: WiFi mode: D-UCB \| WiFi \| SATS; BLE mode: BLE counter shifts left, SATS takes right slot. |
+| **Mode transition sidecar CSV** | Each adaptive-mode switch appends to `WD_<mode>_<stamp>_mode.csv` (UTC, From, To, Speed, Lat, Lon). |
+| **Upload filter** | `wd_is_uploadable_csv()` applied at all 3 enumeration sites. Fixes pre-existing bug: `upload_log.csv` and sidecar files were being POSTed to WiGLE/WDG on every Upload All. |
+| **Highway tier (> 90 km/h)** | New adaptive profile above Car. Dwell {110, 100, 100, 90} ms; DFS rate-limited to 1-in-30; GPS 5 Hz fires automatically. Manual dropdown gains "Highway (110 ms, DFS 1/30)". |
+| **Walk ↔ Stationary churn fix** | GPS phantom wander (3–6 km/h at standstill) caused spurious mode flips every ~5 s. 15 s minimum dwell applied to that transition only. Field result: 8 → 0 spurious flips per run. |
+| **Radio Mode NVS persistence** | Wardrive radio mode (WiFi / BLE-only) now survives reboots. |
+
+### v2.12.0 — Major release
+
+| Area | Change |
+|------|--------|
+| **Chameleon Ultra** | Full 6-phase BLE integration: Connect/Pair, Read LF (EM410X/HID), Read HF (ISO 14443-A), Dump Card (full MIFARE sector + NTAG page dump), Slot Manager, Clone to Slot, Load from SD |
+| **Wardrive — BLE-only fixed** | `esp_wifi_stop()` leaves WiFi DMA pool allocated; NimBLE starved with `0x207`. Now calls `esp_wifi_deinit()` first. Verified 33–48 devices collected per run. |
+| **Wardrive — SD deadlock fixed** | CSV rotation was triggering a nested `sd_spi_mutex` take (non-recursive), silently freezing the device mid-session with no crash log. Fixed. |
+| **Wardrive — DMA headroom** | Five large arrays moved to PSRAM BSS. Internal BSS 129 KB → 113 KB; wardrive DMA floor +52% (20,807 → 31,615 bytes). |
+| **Adaptive wardrive** | Speed-based profiles (Stationary / Walking / Driving) with D-UCB bandit channel scheduler. |
+| **GPS 5 Hz opt-in** | 115200 baud / 5 Hz option — 18 m → 3.6 m between fixes at 65 km/h. Verify-and-revert safety. |
+| **GPS boot auto-detect** | Probes actual baud at boot. Multi-vendor: CASIC, MTK, u-blox UBX. |
+| **GPS status icon** | Top-bar satellite icon on every screen: green = fix, grey/slash = no fix. |
+| **PN532 Key Test** | Loads `/sdcard/lab/rfid/keys/mf_keys.dic` (up to 512 extra keys) after the 16 built-in keys. |
+| **SD Provision** | All firmware-used paths created on first provision; existing files never overwritten. |
 
 ---
 
