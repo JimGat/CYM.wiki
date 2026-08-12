@@ -169,7 +169,7 @@ A GPS module is optional and only needed for Wardriving. Without GPS, wardrive s
 |----------------|---------------|-------|
 | TX (GPS output) | GPIO 4 | GPS → ESP32 receive |
 | RX (GPS input) | GPIO 5 | ESP32 → GPS transmit |
-| VCC | 3.3 V | Do NOT use 5 V — will damage the module |
+| VCC | 3.3 V or 5 V | Most ATGM336H breakout boards have an onboard LDO and accept either |
 | GND | GND | |
 
 > **Note:** GPIO 4 and 5 are the LP-UART header on the NM-CYD-C5. The header is labeled on the silkscreen.

@@ -82,7 +82,7 @@ Any ATGM336H-based 3.3 V UART module works. The Teyleten Robot 2-pack is the con
 |---------|---------------|-------|
 | TX | GPIO 4 | GPS output → ESP32 receive |
 | RX | GPIO 5 | ESP32 transmit → GPS input |
-| VCC | 3.3 V | **3.3 V only** — 5 V will damage the module |
+| VCC | 3.3 V or 5 V | Most ATGM336H breakout boards have an onboard LDO; both voltages work |
 | GND | GND | |
 
 Default baud: **9600 / 1 Hz**. Opt-in 115200 / 5 Hz available in Options → GPS Baud (ATGM336H confirmed). CYM auto-detects baud on boot. See [Getting Started → GPS Wiring](Getting-Started#5-gps-wiring) for full troubleshooting guide.
