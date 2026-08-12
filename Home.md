@@ -98,4 +98,14 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 
 ---
 
+<p align="center">
+  <a href="https://youtu.be/00yGLaB4jWk" target="_blank">
+    <img src="https://img.youtube.com/vi/00yGLaB4jWk/maxresdefault.jpg" alt="Cheap Yellow Monster Firmware for Esp32-C5 CYD — Valleytech Custom Solutions" width="80%"/>
+  </a>
+  <br/>
+  <em>CYM Firmware Review (v2.12.0) — <strong>Valleytech Custom Solutions</strong> &nbsp;·&nbsp; <a href="https://youtu.be/00yGLaB4jWk">Watch on YouTube ▶</a></em>
+</p>
+
+---
+
 ![DeeDee](images/DeeDee.png)
