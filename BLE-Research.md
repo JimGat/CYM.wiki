@@ -2,7 +2,7 @@
 
 ![DeeDee spotted](images/DeeDee.png)
 
-> CYM uses the ESP32-C5's **Bluetooth 5** radio with NimBLE stack. In Wardrive mode, WiFi + BLE run simultaneously via hardware coexistence (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE`). On other screens, switching between WiFi and BLE stops the previous radio first.
+> CYM uses the ESP32-C5's **Bluetooth 5** radio with **Apache NimBLE v1.6.0** (Bluetooth 5.4 stack). In Wardrive mode, WiFi + BLE run simultaneously via hardware coexistence (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE`). On other screens, switching between WiFi and BLE stops the previous radio first.
 
 ---
 
@@ -285,3 +285,59 @@ Verify that your own BLE monitoring infrastructure (SIEM sensors, asset tracking
 ### Field scenario
 
 You're validating an organization's MDM policy before a large conference. Policy says all managed iOS devices must suppress pairing prompts from unauthorized accessories. You start BLE Spam in the break room before the morning session. If any attendee's phone starts showing pairing popups, that device either isn't enrolled in MDM or the policy isn't enforced correctly. You find three devices popping. All three belong to contractors using personal phones. MDM gap confirmed, documented, and reported before lunch.
+
+---
+
+## BLE Blaster — Channel Flood with Optional Dual-Layer RF Attack
+
+> **Lab environments only.** Transmitting in a way that disrupts BLE communications without authorization is illegal in most jurisdictions. Use only with explicit written authorization.
+
+> **BT Attacks menu** (not BT Attacks > Directed Attacks — no target device required).
+
+Runs **four simultaneous BLE advertising instances** on all three BLE advertising channels (37/38/39 = 2402/2426/2480 MHz), each with a different randomly-generated static MAC address. MACs rotate every 500 ms to prevent scanner firmware from collapsing the flood into a single deduplicated entry — each rotation forces every nearby scanner to process four new device records simultaneously.
+
+Unlike BLE Spam (which crafts protocol-specific payloads to trigger OS notifications), BLE Blaster transmits minimal `ADV_NONCONN_IND` packets — just a flags byte, no device name, no service UUID — purely to saturate the advertising channels at maximum packet rate with minimum per-packet processing overhead.
+
+**Stack:** Apache NimBLE v1.6.0 (Bluetooth 5.4), bundled with ESP-IDF v6.0.2. No RF-HAT required.
+
+### Optional second layer — nRF24 RF jam (NM-RF-HAT required)
+
+When the **NM-RF-HAT is installed and DIP switch 2 is ON**, pressing BLAST automatically also starts the nRF24 in BLE-only CONT\_WAVE mode — a hardware unmodulated carrier on the same three advertising channels (nRF24 ch 2/26/80). The two radios are entirely independent hardware paths:
+
+- **ESP32-C5 native BLE** (WROOM-1U antenna) → protocol-layer packet flood
+- **nRF24L01+ AT2401C +20 dBm** (RF-HAT antenna) → physical-layer CW carrier
+
+Both run simultaneously. The layer status label shows `BLE flood + RF jam ACTIVE` when both are running, or `BLE flood ACTIVE` when the HAT is not installed or DIP 2 is off. If the screen shows `BLE flood only / NM-RF-HAT? Enable DIP 2 for RF jam`, flip DIP 2 on and re-enter the screen to activate the RF layer.
+
+### What each layer attacks
+
+| Layer | Mechanism | Effect |
+|-------|-----------|--------|
+| BLE packet flood (always) | Valid `ADV_NONCONN_IND` PDUs at 100ms intervals × 4 instances | Scanner device tables fill with fake entries; BLE discovery contention increases; real advertising packets must compete for channel time |
+| nRF24 CONT\_WAVE (RF-HAT, DIP 2 ON) | 100% duty-cycle unmodulated carrier on ch 2/26/80 | Physical RF energy blocks the channel; devices cannot decode any BLE PDU regardless of stack |
+
+The packet flood approach is the mechanism used in open-source tools like Bruce firmware (as implemented on devices like the LILYGO T-Embed, which has no nRF24 and relies entirely on the native BLE radio). The nRF24 physical layer adds a second independent attack surface that does not depend on any BLE stack behaviour.
+
+### Research use cases
+
+**BLE discovery resilience testing**  
+How quickly does a target device's BLE stack recover discovery after channel saturation? Measure the time from BLAST start to first dropped advertisement from your DUT. Test auto-reconnect behaviour under sustained channel load.
+
+**Scanner deduplication stress testing**  
+Four instances rotating MACs at 500 ms means ~8 new device records per second landing in every nearby scanner's device table. Verify that your BLE monitoring infrastructure (SIEM sensors, asset tracking gateways, spectrum monitors) doesn't OOM or drop legitimate device records under this load.
+
+**Advertising channel vs. data channel separation**  
+BLE advertising channels (37/38/39) are completely separate from data channels (0-36) used for established connections. BLE Blaster only targets the advertising channels — existing paired connections using AFH on data channels are unaffected. This makes it useful for testing whether a target environment correctly separates discovery traffic from connection traffic.
+
+**Physical RF layer vs. protocol layer comparison**  
+With the NM-RF-HAT, you can compare the effect of the native BLE flood alone vs. the combined flood + CONT\_WAVE. Running BLE Only mode on the nRF24 Jammer screen and BLE Blaster together tests whether a target device's BLE radio can reject the physical carrier independently of the stack-level flood.
+
+### Field scenario
+
+You're assessing the BLE advertising infrastructure for a large retail environment — ceiling-mounted BLE gateway sensors that track customer devices. The gateways feed a real-time analytics backend. Your question: how does the infrastructure handle a high-density BLE advertising environment, and does sudden channel saturation cause packet drops in the event log?
+
+You open BLE Blaster. No RF-HAT on this unit. `BLE flood ACTIVE` appears on the layer label. Four instances, rotating MACs. The analytics backend is showing 200-250 device sightings per minute in normal operation. Within 30 seconds of pressing BLAST, the backend shows 800+ sightings per minute, and the gateway's processing queue is falling behind. Three minutes in: the event log starts dropping records.
+
+The gateways are overwhelmed not by an attack they can identify — there are no malformed packets, no stack exploits, no invalid PDUs — just a higher-than-anticipated density of valid advertising traffic. The same condition could occur legitimately during a product launch or trade show. The infrastructure needed rate limiting at the gateway level. It didn't have it. That goes in the report.
+
+You flip DIP 2 on and re-enter BLE Blaster. Now the layer label reads `BLE + RF jam available`. BLAST fires both radios. The gateways don't just fall behind the event log now — two of the three sensors in range stop responding entirely. The nRF24's +20 dBm carrier on ch 37/38/39 is blocking the physical channel; the gateways are receiving no valid PDUs at all. The third gateway, further away, stays up but shows zero events. Maximum channel occupancy, two radios, one button.
