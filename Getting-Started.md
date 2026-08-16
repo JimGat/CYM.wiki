@@ -54,7 +54,7 @@ This creates all expected directories and default config files in one pass. **Ex
 
 ### SD Asset Repository
 
-The [CYM-NM28C5-SD-Assets](https://github.com/JimGat/CYM-NM28C5-SD-Assets) repository contains pre-built resource files:
+The [CYM-SD-Assets](https://github.com/JimGat/CYM-SD-Assets) repository contains pre-built resource files:
 
 | File | Purpose |
 |------|---------|
