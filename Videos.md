@@ -15,4 +15,4 @@ Community videos, reviews, and tutorials featuring the Cheap Yellow Monster.
 
 ## Adding a Video
 
-Found a video about CYM? Open an issue or pull request on the [main repo](https://github.com/JimGat/CYM-NM28C5) with the link and we'll add it here.
+Found a video about CYM? Open an issue or pull request on the [main repo](https://github.com/JimGat/CYM) with the link and we'll add it here.

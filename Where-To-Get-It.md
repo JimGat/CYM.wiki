@@ -10,7 +10,7 @@ Everything you need to build and flash a Cheap Yellow Monster.
 
 No toolchain needed. Plug in your NM-CYD-C5 via USB-C and flash directly from your browser.
 
-### [⚡ CYM Web Flasher — jimgat.github.io/CYM-NM28C5](https://jimgat.github.io/CYM-NM28C5/)
+### [⚡ CYM Web Flasher — jimgat.github.io/CYM](https://jimgat.github.io/CYM/)
 
 ![CYM Web Flasher](images/deedee_flasher.png)
 
@@ -21,7 +21,7 @@ No toolchain needed. Plug in your NM-CYD-C5 via USB-C and flash directly from yo
 
 ### Manual Flash (esptool)
 
-All three required binaries are attached to every [GitHub Release](https://github.com/JimGat/CYM-NM28C5/releases):
+All three required binaries are attached to every [GitHub Release](https://github.com/JimGat/CYM/releases):
 
 | File | Address |
 |------|---------|
@@ -121,9 +121,9 @@ Three community-designed enclosures fit the full NM-CYD-C5 + NM-RF-HAT stack.
 
 | Resource | Link |
 |----------|------|
-| GitHub repository | [github.com/JimGat/CYM-NM28C5](https://github.com/JimGat/CYM-NM28C5) |
-| Latest release + binaries | [github.com/JimGat/CYM-NM28C5/releases](https://github.com/JimGat/CYM-NM28C5/releases) |
-| Web flasher | [jimgat.github.io/CYM-NM28C5](https://jimgat.github.io/CYM-NM28C5/) |
+| GitHub repository | [github.com/JimGat/CYM](https://github.com/JimGat/CYM) |
+| Latest release + binaries | [github.com/JimGat/CYM/releases](https://github.com/JimGat/CYM/releases) |
+| Web flasher | [jimgat.github.io/CYM](https://jimgat.github.io/CYM/) |
 
 ---
 

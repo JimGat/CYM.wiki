@@ -8,7 +8,7 @@ This page covers everything a first-time user needs to get CYM running correctly
 
 The fastest path is the web flasher — no toolchain required.
 
-### [CYM Web Flasher](https://jimgat.github.io/CYM-NM28C5/)
+### [CYM Web Flasher](https://jimgat.github.io/CYM/)
 
 1. Open the flasher in Chrome or Edge (Web Serial API required).
 2. Plug in your NM-CYD-C5 via USB-C.

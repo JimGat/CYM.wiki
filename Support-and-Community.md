@@ -26,10 +26,10 @@ Everything is open source. PRs welcome.
 
 | Resource | Link |
 |----------|------|
-| Repository | [github.com/JimGat/CYM-NM28C5](https://github.com/JimGat/CYM-NM28C5) |
-| Bug reports & feature requests | [github.com/JimGat/CYM-NM28C5/issues](https://github.com/JimGat/CYM-NM28C5/issues) |
-| Latest release | [github.com/JimGat/CYM-NM28C5/releases](https://github.com/JimGat/CYM-NM28C5/releases) |
-| Web flasher | [jimgat.github.io/CYM-NM28C5](https://jimgat.github.io/CYM-NM28C5/) |
+| Repository | [github.com/JimGat/CYM](https://github.com/JimGat/CYM) |
+| Bug reports & feature requests | [github.com/JimGat/CYM/issues](https://github.com/JimGat/CYM/issues) |
+| Latest release | [github.com/JimGat/CYM/releases](https://github.com/JimGat/CYM/releases) |
+| Web flasher | [jimgat.github.io/CYM](https://jimgat.github.io/CYM/) |
 
 ---
 
@@ -38,7 +38,7 @@ Everything is open source. PRs welcome.
 CYM is built on **ESP-IDF 6.0** with **LVGL 8.4.0**, targeting the ESP32-C5. If you want to contribute:
 
 1. Fork the repo and branch from `main`
-2. Build with `idf.py build` in the `ESP32C5/` directory (see [README](https://github.com/JimGat/CYM-NM28C5/blob/main/README.md) for full toolchain setup)
+2. Build with `idf.py build` in the `ESP32C5/` directory (see [README](https://github.com/JimGat/CYM/blob/main/README.md) for full toolchain setup)
 3. Test on real hardware — the only validation that matters is a running device
 4. Submit a PR against `main`
 
