@@ -16,7 +16,7 @@ Here's the thing about modern phones: they rotate their BLE MAC address every te
 
 You load all four scan files into the List Wizard and run the intersection. Out of hundreds of devices per scan, the common set collapses to nine MACs. Two are store fixture OUIs — coffee shop beacons, coincidentally present at two locations. Discarded. One is your client's own Fitbit. Two more resolve to a known tracking device OUI. Four are unresolved consumer electronics.
 
-Those four unknown devices were in the same physical space as your client at four locations chosen at random over two weeks. That is not a coincidence.
+Those four unknown devices appeared at the same location as your client on four independent occasions. A static-MAC intersection across four independent scans is strong corroborating evidence — especially for non-rotating devices like trackers. It is not by itself conclusive proof of surveillance: coincidental presence is possible, and the intersection should be combined with additional evidence before drawing firm conclusions.
 
 You tap **Push to Lookout**. All four MACs land directly in the BT Lookout watchlist in one shot. Then you hit **Go Dark**. The screen goes black — not sleep, Blackout. The display is completely off. No glow through a shirt pocket. No reflection in a window. No bright rectangle for anyone to clock. CYM is invisible in your hand. Fully awake, fully silent. Just a warm rectangle in your jacket.
 
@@ -54,7 +54,7 @@ Same data center. BLE Observer flagged an unknown MAC advertising every two seco
 
 ## BLE Honeypot — Who Is Hunting Me?
 
-Hospital BLE assessment. You spend five minutes running GATT Walker on a bedside infusion pump to capture its advertisement profile. CYM clones it — same device name, same service UUIDs, same manufacturer data — and starts broadcasting as a connectable device. You set it on a supply cart and walk away. Four minutes later something connects. Not a nurse's tablet. A background process on a laptop three rooms over that was silently scanning for connectable infusion pump profiles. It immediately tried to read the drug dosage characteristic without any pairing request, no authentication, no handshake. The hospital had no idea. The Honeypot found it without you actively probing anything — it just waited, and the threat revealed itself.
+Hospital BLE assessment. You spend five minutes running GATT Walker on a bedside infusion pump to capture its advertisement profile. CYM creates a matching advertisement — same device name, same service UUIDs, same manufacturer data — and starts broadcasting as a connectable device. You set it on a supply cart and walk away. Four minutes later something connects. Not a nurse's tablet. A background process on a laptop three rooms over that was silently scanning for connectable infusion pump profiles. It immediately tried to read the drug dosage characteristic without any pairing request, no authentication, no handshake. The hospital had no idea. The Honeypot found it without you actively probing anything — it just waited, and the threat revealed itself.
 
 ---
 
@@ -78,7 +78,7 @@ IoT assessment, warehouse temperature sensors. Nothing in the datasheet mentions
 
 ## nRF24 Sniffer — Wireless Keyboard Dongle Research
 
-Conference room, half the keyboards are wireless USB dongle types. You open nRF24 Channel Scan and watch channels 25, 50, and 74 light up — the classic nRF24 dongle cluster. You lock the Sniffer to ch 50. Thirty seconds later someone types their laptop password. The packet log on your SD card has the keystroke data. This is the published MouseJack attack class — CYM gives you the capture layer. The vulnerability has been public since 2016. Most organizations never pushed the dongle firmware update.
+Conference room, half the keyboards are wireless USB dongle types. You open nRF24 Channel Scan and watch channels 25, 50, and 74 light up — the classic nRF24 dongle cluster. You lock the Sniffer to ch 50. Thirty seconds later someone types their laptop password. The packet log on your SD card has the raw nRF24 frames. This is the published MouseJack attack class — CYM gives you the capture layer; decoding unencrypted protocols uses published MouseJack tools against the captured frames. The vulnerability has been public since 2016. Most organizations never pushed the dongle firmware update.
 
 ---
 
@@ -90,19 +90,19 @@ Physical pen test. The receptionist's desk has visitor badges in a tray. You ask
 
 ## WPA2 Handshake Capture — Password Auditing
 
-Authorized password audit. You select the client's AP, kick one client with a deauth burst, catch the 4-way handshake on reconnect. Fifteen seconds total. The `.hccapx` goes to hashcat before you've finished your coffee. The PSK is `CompanyName2023!`. Cracks in four minutes against a rule-based wordlist mutation. Technically meets the policy (12 chars, uppercase, number, special character). Practically broken in under five minutes. The difference between "compliant" and "secure" is in the executive summary.
+Authorized password audit. You select the client's AP, kick one client with a deauth burst, catch the 4-way handshake on reconnect. Fifteen seconds total. The `.hccapx` goes to hashcat before you've finished your coffee. The PSK is `CompanyName2023!`. In this case it cracked in minutes against a rule-based wordlist mutation. Technically meets the policy (12 chars, uppercase, number, special character). Practically broken against a targeted wordlist. The difference between "compliant" and "secure" is in the executive summary.
 
 ---
 
 ## Deauth + PMF Testing
 
-Client claims 802.11w is enabled everywhere. You select their BSSID, launch deauth, feel the 3-second haptic confirmation in your hand while watching their client devices across the room. Three devices drop. Two stay connected. PMF is misconfigured on those three clients. One tap, one haptic, definitive per-device PMF audit in under 30 seconds.
+Client claims 802.11w is enabled everywhere. You select their BSSID, launch deauth, feel the 3-second haptic confirmation in your hand while watching their client devices across the room. Three devices drop. Two stay connected. This behavioral test suggests PMF is not enforced on the three clients that dropped — devices that remain connected are likely protected by 802.11w. Note: deauth outcome indicates enforcement behavior, not direct RSN Information Element (PMF bit) inspection. Confirm with a packet capture for a complete audit.
 
 ---
 
 ## Evil Twin / Captive Portal — Credential Harvesting
 
-Red team, day two. You set up an evil twin in the parking lot matching the client's guest SSID. Over 90 minutes, eleven devices connect automatically — contractor laptops that saved the guest credentials from a previous visit. Three employees enter domain credentials into the portal thinking they're re-authenticating. Their usernames and passwords are on your SD card in plaintext. No certificate auth, no client isolation, no user training on portal verification. All three findings in the report.
+Red team, day two. You set up an evil twin in the parking lot matching the client's guest SSID. Over 90 minutes, eleven devices connect automatically — contractor laptops that saved the guest credentials from a previous visit. Three employees submit credentials to the captive portal page thinking they're re-authenticating. The captive portal log records submitted entries. No certificate auth, no client isolation, no user training on portal verification. All three findings in the report.
 
 ---
 

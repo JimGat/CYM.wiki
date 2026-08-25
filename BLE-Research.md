@@ -2,7 +2,7 @@
 
 ![DeeDee spotted](images/DeeDee.png)
 
-> CYM uses the ESP32-C5's **Bluetooth 5** radio with **Apache NimBLE v1.6.0** (Bluetooth 5.4 stack). In Wardrive mode, WiFi + BLE run simultaneously via hardware coexistence (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE`). On other screens, switching between WiFi and BLE stops the previous radio first.
+> CYM uses the ESP32-C5's **Bluetooth 5** radio with **Apache NimBLE v1.6.0** (Bluetooth 5.4 stack). In Wardrive mode, WiFi + BLE run concurrently via hardware coexistence (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y` / `CONFIG_SOC_COEX_HW_PTI=y`) with BLE at a **12.5% duty cycle** (320 ms interval / 40 ms window) to protect WiFi promiscuous throughput. On all other screens, WiFi and BLE use exclusive radio access — switching between them stops the active radio first.
 
 ---
 
@@ -188,15 +188,15 @@ Clone a device you're researching (e.g., a smart lock or glucose monitor) and ob
 
 ### Field scenario
 
-Hospital BLE security assessment. You spend five minutes running GATT Walker on a bedside infusion pump to capture its full advertisement profile. CYM clones it — same device name, same service UUIDs, same manufacturer data — and starts broadcasting as a connectable device. You set it on a supply cart and walk away to interview the IT team. Four minutes later something connects to the Honeypot. Not a nurse's tablet. Not the companion app running on an authorized device. A background process on a laptop three rooms over that was silently scanning for connectable infusion pump profiles. It immediately tried to read the drug dosage characteristic without any pairing request, no authentication, no handshake. The hospital had no idea that laptop had a background process doing that. The Honeypot found it without you actively probing anything — it just waited, and the threat revealed itself.
+Hospital BLE security assessment. You spend five minutes running GATT Walker on a bedside infusion pump to capture its full advertisement profile. CYM creates a matching advertisement — same device name, same service UUIDs, same manufacturer data — and starts broadcasting as a connectable device. You set it on a supply cart and walk away to interview the IT team. Four minutes later something connects to the Honeypot. Not a nurse's tablet. Not the companion app running on an authorized device. A background process on a laptop three rooms over that was silently scanning for connectable infusion pump profiles. It immediately tried to read the drug dosage characteristic without any pairing request, no authentication, no handshake. The hospital had no idea that laptop had a background process doing that. The Honeypot found it without you actively probing anything — it just waited, and the threat revealed itself.
 
 ---
 
-## GATT Clone — Full Profile Impersonation
+## GATT Profile Snapshot — Companion App Interaction Testing
 
+> **Scope note:** "GATT Clone" is the UI label used in firmware. What is stored and served is a **static GATT profile snapshot** — the service tree, characteristic UUIDs, properties, and attribute values captured by GATT Walker at a point in time. CYM serves these static values to connecting apps; responses do not reflect live device state. The feature is useful for companion app assessment and regression testing, not for full operational device emulation.
 
-
-After GATT Walker maps a real device, CYM can serve that device's **complete GATT profile** to any connecting client — identical service UUIDs, characteristic UUIDs, properties, and captured values. Connecting apps see no difference from the original device.
+After GATT Walker maps a real device, CYM can serve that device's **captured GATT profile** to any connecting client — identical service UUIDs, characteristic UUIDs, properties, and the attribute values read at capture time. Connecting apps receive the same profile structure as the original device, with static values from the snapshot.
 
 ### Research use cases
 
@@ -314,7 +314,7 @@ Both run simultaneously. The layer status label shows `BLE flood + RF jam ACTIVE
 | Layer | Mechanism | Effect |
 |-------|-----------|--------|
 | BLE packet flood (always) | Valid `ADV_NONCONN_IND` PDUs at 100ms intervals × 4 instances | Scanner device tables fill with fake entries; BLE discovery contention increases; real advertising packets must compete for channel time |
-| nRF24 CONT\_WAVE (RF-HAT, DIP 2 ON) | 100% duty-cycle unmodulated carrier on ch 2/26/80 | Physical RF energy blocks the channel; devices cannot decode any BLE PDU regardless of stack |
+| nRF24 CONT\_WAVE (RF-HAT, DIP 2 ON) | Unmodulated carrier on ch 2/26/80 (CE-toggle per hop required; see 2.4 GHz ISM Research for CE-toggle and hardware limitations) | Physical RF energy on advertising channels; actual disruption of active links depends on proximity, dwell time, and target device resilience |
 
 The packet flood approach is the mechanism used in open-source tools like Bruce firmware (as implemented on devices like the LILYGO T-Embed, which has no nRF24 and relies entirely on the native BLE radio). The nRF24 physical layer adds a second independent attack surface that does not depend on any BLE stack behaviour.
 

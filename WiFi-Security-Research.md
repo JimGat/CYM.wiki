@@ -50,7 +50,7 @@ Send a deauth burst to your own AP and observe which clients reconnect immediate
 
 ### Field scenario
 
-Client claims their enterprise WiFi is protected by 802.11w. You select their BSSID, launch deauth, and feel the 3-second haptic blast confirm the attack started — your hand buzzes while you're watching their client devices on the other side of the room. Three devices drop connection immediately. PMF is either off or misconfigured on those clients. Two devices stay connected. Those two have it correctly enforced. One tap, one haptic confirmation, and you have a definitive per-device PMF audit in under 30 seconds.
+Client claims their enterprise WiFi is protected by 802.11w. You select their BSSID, launch deauth, and feel the 3-second haptic blast confirm the attack started — your hand buzzes while you're watching their client devices on the other side of the room. Three devices drop connection immediately. Two devices stay connected. This behavioral test suggests PMF is not enforced on the three clients that dropped — those two that stayed connected are likely protected by 802.11w. Note: deauth outcome reveals enforcement behavior; for a complete audit, confirm PMF capability and requirement bits in the RSN Information Element via packet capture.
 
 ---
 
@@ -76,7 +76,7 @@ The `.pcap` format is readable by Wireshark for detailed frame-level inspection,
 
 ### Field scenario
 
-Authorized password audit. The client wants to know if their WPA2 PSK meets policy. You select their AP, kick one client with a deauth burst, watch it reconnect over the next three seconds, and the handshake is captured. Fifteen seconds total. The `.hccapx` goes to hashcat before you've finished your coffee. The PSK is `CompanyName2023!`. It cracks in four minutes against a rule-based mutation of a common wordlist. The client's password policy said minimum 12 characters, uppercase, number, special character. Technically compliant. Practically broken. That nuance goes in the executive summary.
+Authorized password audit. The client wants to know if their WPA2 PSK meets policy. You select their AP, kick one client with a deauth burst, watch it reconnect over the next three seconds, and the handshake is captured. Fifteen seconds total. The `.hccapx` goes to hashcat before you've finished your coffee. The PSK is `CompanyName2023!`. In this case it cracked in minutes against a rule-based mutation of a common wordlist. The client's password policy said minimum 12 characters, uppercase, number, special character. Technically compliant. Practically broken. That nuance goes in the executive summary.
 
 ---
 
@@ -99,7 +99,7 @@ Some devices send captive portal probes to known endpoints (e.g., `connectivityc
 
 ### Field scenario
 
-Red team engagement, day two. You set up an evil twin in the parking lot matching the client's guest SSID. Over the next 90 minutes, eleven devices connect automatically — mostly contractor laptops that joined the guest network on a previous visit and stored the credentials. Three employees enter their domain credentials into the captive portal login page thinking they're re-authenticating to the real network. The log on your SD card has their usernames and passwords in plaintext. The client's guest network had no client isolation, no certificate-based authentication, and no user training about portal verification. All three findings make the report.
+Red team engagement, day two. You set up an evil twin in the parking lot matching the client's guest SSID. Over the next 90 minutes, eleven devices connect automatically — mostly contractor laptops that joined the guest network on a previous visit and stored the credentials. Three employees enter their domain credentials into the captive portal login page thinking they're re-authenticating to the real network. The captive portal log records submitted credentials. The client's guest network had no client isolation, no certificate-based authentication, and no user training about portal verification. All three findings make the report.
 
 ---
 

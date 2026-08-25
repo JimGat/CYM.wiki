@@ -62,7 +62,7 @@ Any UART GPS module outputting standard NMEA sentences (`$GPRMC`, `$GPGGA`) work
 
 Wiring: TX→GPIO5 (ESP→GPS), RX→GPIO4 (GPS→ESP).
 
-### Baud and fix rate (v2.12.0)
+### Baud and fix rate (v2.13.x)
 
 | Setting | Fix rate | Notes |
 |---------|----------|-------|
@@ -91,14 +91,11 @@ Wardrive continues using the last-known coordinates and reports `150 m` in `Accu
 
 ## BLE Wardriving
 
-### Time-sliced BLE (alongside WiFi)
+### Concurrent BLE (hardware coexistence)
 
-Enable **BLE Wardrive** in Options. Every 30 seconds of WiFi scanning:
+Wardrive mode uses hardware radio coexistence (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y` / `CONFIG_SOC_COEX_HW_PTI=y`) to run WiFi promiscuous scanning and BLE discovery concurrently on the shared radio. BLE operates at a **12.5% duty cycle** (320 ms interval / 40 ms window) to leave WiFi throughput unimpeded. BLE is always active during a wardrive — the separate BLE toggle was removed in v2.13.x.
 
-1. Promiscuous sniffer pauses
-2. Radio switches to BLE — runs an **active scan** (solicits `SCAN_RSP`, where most devices advertise their name)
-3. Discovered devices are deduplicated by MAC; names are backfilled when `SCAN_RSP` arrives after the initial ADV (passive scans miss this packet)
-4. Radio returns to WiFi; D-UCB is rebuilt
+BLE device discovery uses an **active scan** to solicit `SCAN_RSP` packets, where most devices advertise their name. Discovered devices are deduplicated by MAC; names are backfilled when `SCAN_RSP` arrives after the initial advertisement.
 
 BLE rows share the same `WD_Wifi_<stamp>-NNN.csv` file as WiFi rows. Both types upload to WiGLE and WDG Wars together.
 
@@ -119,7 +116,7 @@ The BLE-only dashboard uses a dedicated layout: `B | MAC | Name | RSSI` table wi
 WiGLE CSV 1.6:
 
 ```
-WigleWifi-1.6,appRelease=v2.12.0,model=NM-CYD-C5,...
+WigleWifi-1.6,appRelease=v2.13.23,model=NM-CYD-C5,...
 MAC,SSID,AuthMode,FirstSeen,Channel,Frequency,RSSI,CurrentLatitude,CurrentLongitude,AltitudeMeters,AccuracyMeters,RCOIs,MfgrId,Type
 AA:BB:CC:DD:EE:FF,"MyNetwork",[WPA2_PSK],2026-08-03 14:15:23,6,2437,-65,37.123456,-122.456789,42.0,8.40,,,WIFI
 11:22:33:44:55:66,"BLE Device",[BLE],2026-08-03 14:15:30,37,2402,-72,37.123456,-122.456789,42.0,8.40,,,BLE
