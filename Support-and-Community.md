@@ -10,7 +10,11 @@ CYM is a solo open-source project built and maintained by **JimGat**. If it's be
 
 CYM grew out of the **LAB5** ESP32 firmware ecosystem. LAB5 is where the NM-CYD-C5 hardware community lives, where beta testers hang out, and where the best ESP32-C5 embedded knowledge is concentrated.
 
-**→ [lab5.eu.com](https://lab5.eu.com/)** — website, forums, and Discord invite
+CYM is not an official LAB5 project, but it is **unofficially supported** by the LAB5 community and has a dedicated thread on the LAB5 Discord for setup help, field tips, and development discussion.
+
+**→ [LAB5 Discord — direct invite](https://discord.gg/Vuq2SmCbk5)** — join the CYM thread
+
+**→ [lab5.eu.com](https://lab5.eu.com/)** — website and forums
 
 Join the LAB5 Discord to:
 - Get setup help and field tips from people running the same hardware

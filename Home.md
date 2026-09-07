@@ -1,5 +1,13 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+![CYM Logo](images/CYM_Dexter_Logo.png)
+
+CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform built on the NerdMiner ESP32-C5 CYD board. With the optional NM-RF-HAT expansion board it covers sub-GHz, 2.4 GHz ISM, NFC/RFID, and infrared alongside its native dual-band WiFi 6 and Bluetooth 5.
+
+> CYM is not an official LAB5 project, but it is unofficially supported by the LAB5 community and has a dedicated thread on the **[LAB5 Discord](https://discord.gg/Vuq2SmCbk5)** for setup help, field tips, and development discussion.
+
+---
+
 ## What's New — v2.12.2
 
 ### v2.12.2 — First-run UX improvements
@@ -41,10 +49,6 @@
 | **SD Provision** | All firmware-used paths created on first provision; existing files never overwritten. |
 
 ---
-
-![CYM Logo](images/CYM_Dexter_Logo.png)
-
-CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform built on the NerdMiner ESP32-C5 CYD board. With the optional NM-RF-HAT expansion board it covers sub-GHz, 2.4 GHz ISM, NFC/RFID, and infrared alongside its native dual-band WiFi 6 and Bluetooth 5.
 
 ![Main Menu](images/Main_Menu.bmp)
 
@@ -98,7 +102,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 |------|---------------|
 | [Getting Started](Getting-Started) | **First-time setup** — touch calibration, resistive touch + red dot, SD card layout, RF-HAT enablement, GPS wiring |
 | [Where To Get It](Where-To-Get-It) | Board, RF-HAT, GPS, cases, web flasher, manual flash |
-| [Support & Community](Support-and-Community) | Discord, GitHub, contributing, credits |
+| [Support & Community](Support-and-Community) | [LAB5 Discord](https://discord.gg/Vuq2SmCbk5), GitHub, contributing, credits |
 
 ### Quick Reference
 | Page | What it covers |
