@@ -8,45 +8,21 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 
 ---
 
-## What's New — v2.12.2
+## What's New — v2.13.43
 
-### v2.12.2 — First-run UX improvements
-
-| Area | Change |
-|------|--------|
-| **Touch calibration hint** | Persistent amber label on the calibration screen: "Resistive touch - press firmly / Red dot shows detected point". Visible for the entire 4-point sequence. |
-| **Wardrive out of WiFi Attacks** | Wardrive tile removed from Global WiFi Attacks — it is passive collection, not an attack. Accessible from the main home screen and its own dedicated menu. |
-| **Channel Analyzer label** | WiFi menu tile renamed from "Chan-alizer" to "Channel Analyzer" for clarity. |
-| **RF-HAT status popup** | "Under development" warning replaced with an accurate module summary: CC1101, nRF24, PN532, IR, RF433 — all 5 active. DIP switch one-at-a-time reminder included. |
-| **Getting Started wiki** | New [Getting Started](Getting-Started) page covering resistive touch, SD card layout, RF-HAT enablement, GPS wiring, and WiFi tool naming. |
-
-### v2.12.1 — Wardrive follow-up (@birolt29, field-validated 2026-08-07)
+### v2.13.43 — Tracker Scanner + Passive OBS + Go Dark + Wardrive fixes
 
 | Area | Change |
 |------|--------|
-| **GPS regulatory domain → D-UCB arms** | Region detection now feeds both `esp_wifi_set_country()` and the D-UCB channel arm list. ETSI box caps at channel 140 (was 177) — dead arms no longer steal dwell time from the productive 100–144 DFS block. Measured: 41 → 33 arms, zero rejected-channel warnings. |
-| **BLE device cap 2000 → 10000** | A 54-minute city drive was hitting the 2000 cap and silently dropping devices. Cap raised to 10,000 (PSRAM). Dashboard shows `<n> FULL` on saturation. |
-| **SATS box on both dashboards** | Satellite count in its own amber box: WiFi mode: D-UCB \| WiFi \| SATS; BLE mode: BLE counter shifts left, SATS takes right slot. |
-| **Mode transition sidecar CSV** | Each adaptive-mode switch appends to `WD_<mode>_<stamp>_mode.csv` (UTC, From, To, Speed, Lat, Lon). |
-| **Upload filter** | `wd_is_uploadable_csv()` applied at all 3 enumeration sites. Fixes pre-existing bug: `upload_log.csv` and sidecar files were being POSTed to WiGLE/WDG on every Upload All. |
-| **Highway tier (> 90 km/h)** | New adaptive profile above Car. Dwell {110, 100, 100, 90} ms; DFS rate-limited to 1-in-30; GPS 5 Hz fires automatically. Manual dropdown gains "Highway (110 ms, DFS 1/30)". |
-| **Walk ↔ Stationary churn fix** | GPS phantom wander (3–6 km/h at standstill) caused spurious mode flips every ~5 s. 15 s minimum dwell applied to that transition only. Field result: 8 → 0 spurious flips per run. |
-| **Radio Mode NVS persistence** | Wardrive radio mode (WiFi / BLE-only) now survives reboots. |
-
-### v2.12.0 — Major release
-
-| Area | Change |
-|------|--------|
-| **Chameleon Ultra** | Full 6-phase BLE integration: Connect/Pair, Read LF (EM410X/HID), Read HF (ISO 14443-A), Dump Card (full MIFARE sector + NTAG page dump), Slot Manager, Clone to Slot, Load from SD |
-| **Wardrive — BLE-only fixed** | `esp_wifi_stop()` leaves WiFi DMA pool allocated; NimBLE starved with `0x207`. Now calls `esp_wifi_deinit()` first. Verified 33–48 devices collected per run. |
-| **Wardrive — SD deadlock fixed** | CSV rotation was triggering a nested `sd_spi_mutex` take (non-recursive), silently freezing the device mid-session with no crash log. Fixed. |
-| **Wardrive — DMA headroom** | Five large arrays moved to PSRAM BSS. Internal BSS 129 KB → 113 KB; wardrive DMA floor +52% (20,807 → 31,615 bytes). |
-| **Adaptive wardrive** | Speed-based profiles (Stationary / Walking / Driving) with D-UCB bandit channel scheduler. |
-| **GPS 5 Hz opt-in** | 115200 baud / 5 Hz option — 18 m → 3.6 m between fixes at 65 km/h. Verify-and-revert safety. |
-| **GPS boot auto-detect** | Probes actual baud at boot. Multi-vendor: CASIC, MTK, u-blox UBX. |
-| **GPS status icon** | Top-bar satellite icon on every screen: green = fix, grey/slash = no fix. |
-| **PN532 Key Test** | Loads `/sdcard/lab/rfid/keys/mf_keys.dic` (up to 512 extra keys) after the 16 built-in keys. |
-| **SD Provision** | All firmware-used paths created on first provision; existing files never overwritten. |
+| **Tracker Scanner (AirTag / SmartTag / Tile)** | Passive anti-stalking scanner detects all three tracker types. Four-category summary screen (AirTag, SmartTag, Tile, Unknown). Found Tags list shows type badge, Track, Ring (AirTag only), and GATT Walk per device. AirTag ring confirmed working non-owner trigger via Apple FMN service. SmartTag and Tile require owner auth — ring buttons removed, auth requirement documented. |
+| **Passive Observation System (OBS)** | 8 passive classifiers running continuously: AirTag, SmartTag, Tile, ESP-NOW, Drone Remote ID, Matter, HID (keyboards/mice), and FastPair. Passive Log UI with recurrence detection. Device Detail, Locate, and Ring (AirTag) accessible from log. JSONL export to `/sdcard/lab/obs/`. |
+| **Go Dark — full-screen touch-to-wake** | Touch-to-wake zone expanded from top-right corner to the full screen. Hold any part of the screen for 5 seconds to wake. 5 s threshold prevents false wakes from LVGL DMA SPI bus bursts. |
+| **WiFi Frame Capture + BLE Targeted PCAP** | Promiscuous WiFi capture to PCAP at `/sdcard/lab/pcap/`. BLE Targeted PCAP produces Kismet-compatible PCAPNG with BLE 5.0 extended advertising. |
+| **Wardrive — 7 field-validated patches (@birolt29)** | GPS regulatory domain feeds D-UCB arm list (41 → 33 arms); BLE cap 2000 → 10000; highway adaptive tier (>90 km/h); Walk/Stationary churn fix (8 → 0 spurious flips); upload filter for sidecar CSV; SATS box on both dashboards; radio mode NVS persistence. |
+| **GPS serial debug toggle** | Settings → GPS Info now has a live serial debug toggle — watch raw NMEA output without reflashing. |
+| **nRF24 Jammer** | CONT_WAVE mode with CE-toggle-per-hop confirmed on AT2401C (+20 dBm). 10 jammer modes, real-time JAM/STOP color feedback. Effectiveness varies by target BT implementation — consistent against weaker stacks, less so against aggressive AFH. |
+| **BLE Blaster** | 4-instance BLE flood with optional nRF24 CONT_WAVE RF layer for dual-layer 2.4 GHz coverage. |
+| **GATT Walker** | Fingerprint-first filename for repeat device IDs (closes #16). |
 
 ---
 
