@@ -181,6 +181,29 @@ WiGLE is the largest public database of wireless networks. CYM's dual-band cover
 
 ---
 
+## Radio Mode NVS Persistence (v2.12.1)
+
+Wardrive radio mode (2.4 GHz only / 5 GHz only / Both) is now persisted to NVS across reboots. The mode selected in the last wardrive session is automatically restored when wardrive starts again -- no need to reconfigure after a power cycle.
+
+This was particularly important for users on 5 GHz-only scans or 2.4-only surveys: previously every power cycle reset to the default Both mode, requiring a manual change before each run.
+
+---
+
+## GPS Serial Debug Toggle (v2.13.5)
+
+A GPS debug log toggle is available at **Settings → GPS Info → GPS Debug Log**.
+
+When enabled, every raw NMEA sentence received from the GPS module is logged to the serial monitor as `[GPSDBG] $GPRMC,...` prefixed lines. This is useful for:
+
+- Diagnosing GPS module wiring issues (no sentences at all = wiring/baud problem)
+- Verifying the correct baud rate was negotiated at boot
+- Watching for sentence quality during fix acquisition
+- Debugging fix loss mid-wardrive
+
+The toggle only affects serial output -- all normal wardrive GPS behavior is unchanged. Disable it after debugging to reduce serial noise.
+
+---
+
 ## SD Card Layout
 
 ```

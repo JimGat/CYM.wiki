@@ -341,3 +341,183 @@ You open BLE Blaster. No RF-HAT on this unit. `BLE flood ACTIVE` appears on the 
 The gateways are overwhelmed not by an attack they can identify — there are no malformed packets, no stack exploits, no invalid PDUs — just a higher-than-anticipated density of valid advertising traffic. The same condition could occur legitimately during a product launch or trade show. The infrastructure needed rate limiting at the gateway level. It didn't have it. That goes in the report.
 
 You flip DIP 2 on and re-enter BLE Blaster. Now the layer label reads `BLE + RF jam available`. BLAST fires both radios. The gateways don't just fall behind the event log now — two of the three sensors in range stop responding entirely. The nRF24's +20 dBm carrier on ch 37/38/39 is blocking the physical channel; the gateways are receiving no valid PDUs at all. The third gateway, further away, stays up but shows zero events. Maximum channel occupancy, two radios, one button.
+
+---
+
+## Passive Observation System (OBS)
+
+> **Access:** Bluetooth tile → Passive Log
+
+The Passive Observation System is a **background classification engine** that runs continuously whenever the BLE radio is active. Every advertisement packet is passed through a set of passive classifiers. Matched packets are stored in a persistent JSONL observation log on the SD card and surfaced in the Passive Log UI in real time.
+
+Unlike BLE Observer (which requires the user to be on that screen) or the AirTag Scanner (which requires intentional scan), OBS runs automatically in the background across all BLE-active screens -- you receive a classified observation log for everything CYM heard during the session without any user action.
+
+### What it classifies
+
+OBS includes 8 passive classifiers (v2.13.26 Phase 4):
+
+| Classifier | Detection criteria |
+|-----------|-------------------|
+| **AirTag** | Apple OUI + Find My payload type byte, 25-29 byte manufacturer data |
+| **SmartTag** | Samsung SmartThings Find service UUID `0xFD5A` in advertisement |
+| **Tile** | Service UUID `0xFEED` in advertisement |
+| **ESP-NOW** | Espressif OUI + vendor-specific action frame marker `0x18:FE:34` |
+| **Drone Remote ID** | BLE service UUID `0xFFFA` (ASTM F3411) in advertisement |
+| **Matter device** | BLE service UUID `0xFFF6` in advertisement |
+| **BLE HID device** | HID service UUID `0x1812` in advertisement |
+| **Fast Pair device** | Google Fast Pair service UUID `0xFE2C` in advertisement |
+
+### Passive Log UI
+
+Open **Passive Log** from the Bluetooth tile to view the live classified observation feed.
+
+The log shows a scrollable list of all observations since the device started, newest at the top. Each row shows:
+- Classifier type (AirTag, Tile, ESP-NOW, etc.)
+- Source MAC (last 3 octets)
+- RSSI at time of observation
+- Timestamp
+- **Recurrence count** -- how many times this device has been observed before in this session
+
+The recurrence count is one of the most useful data points: a Tile tracker appearing 47 times across 20 minutes is much more significant than one appearing once. High recurrence + consistent RSSI indicates a stationary tracker near the user.
+
+### Device Detail, Locate, and Ring
+
+Tap any observation row to open the **Device Detail** screen:
+- Full MAC address
+- OUI manufacturer (if known)
+- Classifier type and first/last seen timestamps
+- RSSI history
+
+From Device Detail, two actions are available:
+- **Locate** -- enters RSSI proximity tracking for that MAC (same as BT Locator, driven by OBS MAC)
+- **Ring** -- for AirTag classifications only: connects via BLE and sends the Apple FMN `{0x01}` non-owner ring command (see [BLE Tracker Detection](#ble-tracker-detection--anti-stalking-scanner) below for protocol details)
+
+### Observation storage
+
+Observations are written to `/sdcard/lab/obs/` as timestamped JSONL files. Each line is one observation event:
+
+```json
+{"ts":"20260906_235412","type":"AirTag","mac":"5B:10:BD:7E:1A:2D","rssi":-72,"count":3}
+{"ts":"20260906_235413","type":"Tile","mac":"FE:CE:A8:13:DF:11","rssi":-68,"count":1}
+```
+
+The JSONL format is easy to import into Python, grep, or any log analysis tool for post-session analysis.
+
+### Research use cases
+
+**Passive multi-category sweep during physical assessment**  
+Without touching any scan screen, OBS silently classifies everything in BLE range. After a walkthrough, open Passive Log to see every tracker, Matter device, Fast Pair device, and ESP-NOW node that was present -- a complete environmental inventory from passive observation only.
+
+**Tracker persistence monitoring**  
+Let OBS run for 30+ minutes in a suspected surveillance location. High-recurrence AirTag or Tile entries with consistent RSSI indicate a stationary tracker nearby. The recurrence count separates a passing tracker (count 2-3) from a planted one (count 50+).
+
+**ESP-NOW sensor network discovery**  
+In warehouses and industrial facilities using DIY ESP-NOW sensor networks, OBS discovers them silently without the operator needing to open the ESP-NOW Scout screen. The observation log timestamps every appearance.
+
+### Field scenario
+
+You spend 40 minutes doing a physical walkthrough of a client facility. You never open a scan screen -- CYM is in your bag with the display off in Go Dark mode. When you get back to your car, you open Passive Log. The log shows 12 unique observations: 3 AirTags (two with recurrence counts of 14 and 22 respectively), 1 Tile tracker (count 8), 2 Fast Pair devices (cheap Bluetooth earbuds), and 6 ESP-NOW sources you didn't know existed. The two high-recurrence AirTags were stationary -- you walked past them twice in different parts of the building, and they were there both times. The Tile has a recurrence of 8 with consistent RSSI: it's stationary too. You didn't stop to scan anything. The log built itself.
+
+---
+
+## BLE Tracker Detection — Anti-Stalking Scanner
+
+The **AirTag Scanner** (Bluetooth tile) is a passive BLE scanner that classifies and enumerates nearby BLE tracking devices across three manufacturer families: Apple AirTag, Samsung SmartTag, and Tile.
+
+### Detection
+
+The scanner runs continuously in the background after start. It builds a deduplicated device list — the same tracker advertising 50 times registers as one device. Summary counts on the main screen show four categories:
+
+```
+AirTags:          2
+AirTag? (Prox):   1
+SmartTags:        1
+Tiles:            1
+
+Other BT Devices: 14
+Total BT devices: 19
+```
+
+**AirTag (orange badge)** — Detected by Apple manufacturer data pattern: OUI `4C:00` (Apple), payload length 25-29 bytes, Find My type byte in the advertising payload. Indicates an AirTag not near its paired iPhone.
+
+**AirTag? Prox (yellow badge)** — AirTag in owner-proximity mode. The owner's iPhone suppresses the standard Find My advertisement and replaces it with a Nearby Action `0x05` payload. These are real AirTags; their anti-stalking audio is suppressed because the owner is nearby.
+
+**SmartTag (cyan badge)** — Detected by Samsung SmartThings Find service UUID `0xFD5A` in the advertisement data. Samsung SmartTag and SmartTag2 models.
+
+**Tile (teal badge)** — Detected by Tile service UUID `0xFEED` in the advertisement data. Tile uses a static MAC address (does not rotate), which makes it the easiest tracker to correlate across sessions using List Wizard.
+
+### Per-tracker protocol details (GATT-confirmed)
+
+The following details were verified by connecting to real devices and running GATT Walker to enumerate their service trees.
+
+#### Apple AirTag
+
+| Property | Value |
+|----------|-------|
+| Detection | Manufacturer data: Apple OUI `4C:00`, 25-29 byte payload, Find My type byte |
+| GATT service | `7DFC9000-7D1C-4951-86AA-8D9728F8D66C` (Apple Find My Network) |
+| Sound characteristic | `7DFC9001-7D1C-4951-86AA-8D9728F8D66C` — val_handle 95, properties: Write + Response |
+| Ring command (non-owner) | `{0x01}` single byte — triggers anti-stalking locator tone |
+| Auth required | **None** — Apple deliberately left this path open. Anyone who finds an unwanted AirTag can ring it without owning it. |
+| MAC behavior | Rotates approximately every 24 hours when not near its paired iPhone |
+| Ring on CYM | Orange **Ring** button in Found Tags. Connects via NimBLE, discovers FMN service, writes `{0x01}` to char `7DFC9001`. Status popup shows `Connecting...` → `Writing...` → `Done - listen for chirp`. ATT errors translated (err 0x08 = Insufficient Authorization). |
+| Notes | Owner-initiated ring uses a challenge-response auth flow on `7DFC9001` and is separate from the non-owner path. If you own the AirTag, use the Find My app for full sound intensity. |
+
+#### Samsung SmartTag
+
+| Property | Value |
+|----------|-------|
+| Detection | SmartThings Find service `0xFD5A` in advertisement |
+| Device name | Reads `Searching...` when not bound to a Samsung account |
+| GATT services | `0x1849` (BT SIG Unknown, 13 chars), `0x184C` (BT SIG Unknown, 13 chars), `0x1855`, SmartThings `594a34fc-31db-11ea-978f-2e728ce88125`, Samsung FMM `0xFEF3`, `0xFCF1` |
+| Samsung FMM service | `0xFEF3` — char `00000100-0004-1000-8000-001a11000101` (Write), `00000100-0004-1000-8000-001a11000102` (Indicate) |
+| SmartThings write char | `594a3010-31db-11ea-978f-2e728ce88125` — properties: Write + Write No Response |
+| Ring command | Samsung account authentication required. CYM does not implement Samsung FMM auth. |
+| Apple FMN | **Not present.** SmartTag does NOT implement the Apple Find My Network service despite having similar advertising behavior. A GATT walk confirms no `7DFC9000` service. |
+| Auth required | Yes — Samsung account session, server-signed token |
+| Ring on CYM | No Ring button. "No ring / owner auth req" label shown in place of button. |
+| MAC behavior | Randomized periodically |
+| Notes | The SmartTag2 implements both `0x1849` and `0x184C` which appear to be Samsung-specific tracking protocol services (BT SIG assigned, not public spec). The SmartThings service `594a34fc-...` is the app-facing control plane. |
+
+#### Tile
+
+| Property | Value |
+|----------|-------|
+| Detection | Service UUID `0xFEED` in BLE advertisement |
+| GATT service | `0xFEED` |
+| Command characteristic | `9D410018-35D6-F4DD-BA60-E7BD8DC491C0` — properties: Write No Response (WNR, value 4) |
+| Response/notify char | `9D410019-35D6-F4DD-BA60-E7BD8DC491C0` — properties: Notify (value 16) |
+| Ring command | Requires an owner-account-signed authentication token issued by Tile's cloud servers. |
+| Auth required | Yes — owner account key, server-issued signed token. Unauthenticated writes (any byte sequence including `{0x01}` and `{0x08, 0x01}`) are accepted by the WNR characteristic but silently ignored. No ATT error is returned — the command is received and discarded without triggering any action. |
+| Ring on CYM | No Ring button. "No ring / owner auth req" label shown in place of button. |
+| MAC behavior | **Static** — Tile does not randomize its advertising MAC. The same MAC persists indefinitely. This is useful for cross-session correlation in List Wizard. |
+| Notes | The static MAC is a significant de-anonymization vector for Tile devices. A Tile that appears in two independent BLE scans at different times/locations is unambiguously the same physical device. Use List Wizard Common to find Tiles that consistently follow a subject. |
+
+### Capability summary
+
+| Tracker | CYM detection | Ring (non-owner) | Track | GATT Walk | List Wizard |
+|---------|--------------|-----------------|-------|-----------|-------------|
+| Apple AirTag | Yes | **Yes** — `{0x01}` to FMN char | Yes | Yes | MAC rotates ~24h; use GATT fingerprint |
+| Samsung SmartTag | Yes | No — owner auth | Yes | Yes | MAC rotates; limited cross-session value |
+| Tile | Yes | No — owner auth | Yes | Yes | **Static MAC** — ideal for cross-session tracking |
+
+### Usage: detect a hidden tracker
+
+1. Open **AirTag Scan** from the Bluetooth tile
+2. Let the scan run 10-30 seconds (longer = better coverage as tracker ads are intermittent)
+3. Check the four-category summary for any trackers
+4. Tap **View Found Tags** — review type, MAC, name, and RSSI
+5. Tap **Track** on any found tracker to enter RSSI proximity mode — walk toward increasing (less negative) RSSI
+6. For AirTag: tap **Ring** to chirp the tag and home in audibly
+7. Tap **GATT Walk** on any tracker to dump its full service tree to `/sdcard/lab/gatt/` for deeper protocol analysis
+
+### Cross-session detection with List Wizard
+
+Because Tile uses a static MAC, it is especially well-suited for multi-scan correlation:
+
+1. Perform a **BT Scan & Select** at location A, save as `location_a.json`
+2. Move to location B (different time), perform another scan, save as `location_b.json`
+3. Open **List Wizard**, select both files, tap **Common**
+4. Any Tile that appeared in both scans will appear in the common result — a reliable indicator that the device followed the subject between locations
+
+AirTags with rotating MACs will not appear in Common unless the MAC happens not to have rotated between the two scans. Use GATT fingerprinting for persistent AirTag identification instead.

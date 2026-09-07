@@ -160,6 +160,69 @@ Pre-engagement WiFi survey for a penetration test. Two minutes with Channel Anal
 
 ---
 
+## WiFi Frame Capture + BLE Targeted PCAP (v2.12.3)
+
+CYM supports two targeted packet capture modes that go beyond handshake capture: **WiFi Frame Capture** (raw 802.11 promiscuous PCAP) and **BLE Targeted PCAP** (NimBLE advertising reconstruction in Kismet PCAPNG format).
+
+### WiFi Frame Capture
+
+**Access:** WiFi → WiFi Attacks → Frame Capture
+
+Puts the radio into promiscuous monitor mode on a selected channel and records all 802.11 frames to a `.pcap` file on the SD card at `/sdcard/lab/pcap/`. Unlike Handshake Capture (which filters for EAPOL frames), Frame Capture records everything visible on the channel:
+
+- Management frames: beacons, probe requests/responses, auth/deauth, association
+- Control frames: ACK, RTS/CTS, Block ACK
+- Data frames: encrypted payload frames, null data frames
+
+**Output:** Wireshark-compatible `.pcap` with 802.11 link-layer type (DLT 105). Open directly in Wireshark for frame-level analysis.
+
+#### Research use cases
+
+**Management frame analysis**  
+Probe request frames include the device's desired SSID and its MAC (which may or may not be randomized). Capturing probe requests reveals devices seeking preferred networks -- including clients looking for a corporate SSID that isn't broadcasting.
+
+**Deauth/disassociation frame detection**  
+Capture ongoing wireless traffic and filter for type/subtype=0x0A (deauth) or 0x0C (disassoc) in Wireshark. Any deauth source that is not the legitimate AP BSSID indicates an active wireless attack in the environment.
+
+**Client behavior analysis**  
+Capture all frames on a specific channel to observe client reconnect behavior, association timing, and which clients connect to which BSSIDs -- useful for mapping the client/AP relationships before a more targeted assessment.
+
+**802.11w PMF verification**  
+After sending a deauth burst (Deauth Attack screen), capture on the same channel. If clients do not deauthenticate and no unauthenticated deauth frames appear in the capture, PMF is confirmed enforced at both AP and client.
+
+### BLE Targeted PCAP
+
+**Access:** Bluetooth tile → BLE Attacks → BLE PCAP
+
+Records BLE advertising packets as a **Kismet PCAPNG** file compatible with Wireshark's BLE dissector. The capture reconstructs advertising-layer BLE 5.0 frames from NimBLE's report data, including extended advertising support (BLE 5.0 extended adv).
+
+**Output:** `/sdcard/lab/pcap/ble_<timestamp>.pcapng` -- open in Wireshark with BLE dissector enabled.
+
+#### What it captures
+
+Each PCAPNG record includes:
+- Advertising PDU type (ADV_IND, ADV_NONCONN_IND, ADV_EXT_IND, etc.)
+- Source MAC and address type (public/random)
+- RSSI at capture time
+- Full raw advertising payload (manufacturer data, service UUIDs, TX power, flags)
+- Timestamp (GPS-synced if GPS module attached)
+
+#### Research use cases
+
+**BLE payload forensics**  
+Import the PCAPNG into Wireshark and apply `btle` as the display filter. The BLE dissector decodes manufacturer data, service UUIDs, and AD type fields automatically -- far easier than reading hex from BLE Observer logs.
+
+**Device tracking with MAC rotation analysis**  
+Capture over time and filter by device type or manufacturer data. Devices using resolvable random addresses appear with different MACs over time; devices using static MACs appear identically. Wireshark's "Follow" and time-delta analysis makes rotation interval measurement straightforward.
+
+**Pre-attack intelligence collection**  
+Capture advertising traffic for a target environment, then import to Wireshark to identify connectable devices (ADV_IND), service UUIDs present in advertisements, and TX power (range estimation). Efficient baseline collection before running GATT Walker on specific targets.
+
+**Evidence collection**  
+PCAPNG is the standard format for wireless packet evidence. The Kismet-compatible output includes all metadata needed for chain-of-custody documentation in authorized assessments.
+
+---
+
 ## WiFi Band Scope
 
 > **Menu label:** WiFi → WiFi Scope

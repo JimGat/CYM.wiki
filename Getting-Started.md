@@ -198,7 +198,26 @@ CYM auto-detects the baud rate at boot — if you previously set 115200, it is p
 
 ---
 
-## 6. WiFi Visual Tools — What is What
+## 6. Go Dark — Covert Operating Mode
+
+Go Dark turns the display completely off while keeping all firmware running. It is distinct from the auto-dim timeout: in Go Dark, both the LCD panel signal and the backlight GPIO are cut -- no display glow, no status indication, no visible screen from any angle.
+
+**Activate Go Dark:** Long-press the **Go Dark** button in Settings, or tap the moon icon in the top-bar quick menu (on screens that show it).
+
+**Wake from Go Dark (two methods):**
+
+| Method | How |
+|--------|-----|
+| **Boot button** | Physical button on the board edge -- always works |
+| **Full-screen touch hold** | Press and hold anywhere on the screen for **5 seconds** -- CYM wakes after the 5-second hold |
+
+The 5-second hold requirement is deliberate: a shorter threshold caused false wakes from the display's own LVGL DMA flush cycles, which intermittently touch the SPI bus in patterns the resistive touch driver could misread. Touches shorter than 5 seconds are ignored entirely while the display is off. Once you complete the hold, the display returns immediately.
+
+All scanning, BLE observation, BT Lookout, and haptic alerts continue normally while in Go Dark. This makes it the ideal operating mode for covert carry: device in a pocket or bag, screen completely dark, haptic alerts still firing on watchlist hits.
+
+---
+
+## 7. WiFi Visual Tools — What is What
 
 CYM has two distinct WiFi visualization tools that are sometimes confused:
 
@@ -211,7 +230,7 @@ Both are passive — they only receive, never transmit.
 
 ---
 
-## 7. Wardrive Is Not an Attack
+## 8. Wardrive Is Not an Attack
 
 Wardrive lives on the **main home screen** (not under WiFi Attacks). It is a passive collection tool — the radio listens, it never transmits or deauthenticates. All data is logged to the SD card and can be uploaded to WiGLE or WDG Wars.
 

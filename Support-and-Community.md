@@ -50,7 +50,7 @@ The project has active beta testers who catch hardware-specific bugs that no emu
 
 CYM exists because of a community of builders, testers, and RF researchers. Special thanks to:
 
-- **@birolt29** (Birol) — navigation consolidation, drone detector, many hardware patches
+- **@birolt29** — navigation consolidation, drone detector, wardrive overhaul, many hardware patches
 - **RockBase-iot** — NM-CYD-C5 and NM-RF-HAT hardware design
 - **OyczE** — MonsterC5 / JanOS ecosystem, approved the CYM name
 - **LAB5 Team** — ESP32-C5 firmware community this project was branched from — [lab5.eu.com](https://lab5.eu.com/)

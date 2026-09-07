@@ -6,8 +6,8 @@ CYM wouldn't be where it is without the people below. They've tested under bruta
 
 ## Core Contributors
 
-### @Birolt29
-An extraordinary contributor who has gone far above and beyond at every stage of this project. Birol performed deep ESP32-C5 DMA and render pipeline analysis on real hardware and submitted multiple major patch sets — each one serial-validated on device before submission.
+### @birolt29
+An extraordinary contributor who has gone far above and beyond at every stage of this project. @birolt29 performed deep ESP32-C5 DMA and render pipeline analysis on real hardware and submitted multiple major patch sets — each one serial-validated on device before submission.
 
 **Contributions include:**
 - **v2.10.15 hardware optimization patch** — upload stability, mbedTLS PSRAM routing, BLE Spam memory hardening
