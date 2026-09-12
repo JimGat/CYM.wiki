@@ -78,11 +78,32 @@ Written when the survey starts, and rewritten with final numbers when it stops:
 
 ### obs.jsonl — one line per device
 
-Newline-delimited JSON, one record per unique device. A device that's seen 50 times during the survey still gets **one** line — its signal strength, hit count, and last-seen time update in place rather than piling up duplicate lines. Each record carries: device type, MAC/address, signal strength (current + peak), channel/PHY, a name/label if one was broadcast, GPS position **at the time that specific device was first logged**, and how many times it's been re-observed.
-
-For BLE devices specifically, each record also carries an **address type**: public, static-random, resolvable-private, or non-resolvable-private (see below).
+Newline-delimited JSON, one record per unique device. A device that's seen 50 times during the survey still gets **one** line — its signal strength, hit count, and last-seen time update in place rather than piling up duplicate lines.
 
 > **Note on totals:** earlier builds incremented the survey's running observation count on *every* sighting of a device, not just the first — in a normal environment that inflated the number into the thousands. The count (and the running per-radio breakdown on the survey screen) now only counts a device the first time it's seen.
+
+**Fields on every record:**
+
+| Field | What it is |
+|---|---|
+| Device type | WiFi AP, WiFi client, BLE advertisement, ESP-NOW, 802.15.4 (generic/Zigbee/Thread/WirelessHART), Drone Remote ID |
+| Radio | Which of CYM's radios captured it |
+| MAC / address | Primary address (peer MAC too, for ESP-NOW) |
+| Signal | Current RSSI, peak RSSI, trend (strengthening/weakening/stable), channel |
+| PHY | 802.11 b/g/n/ac/ax, BLE 1M/2M/Coded, or 802.15.4 O-QPSK |
+| Label | SSID, BLE device name, or your allowlist override if one matches |
+| Location | Lat/lon/altitude/accuracy **at the moment this specific device was first logged**, plus a live-fix-vs-held-position flag |
+| Timing | First-seen and last-seen timestamps |
+| Hit count | How many times this device has been re-observed since first seen |
+| Classifier tags | Up to 4 evidence tags — e.g. "matched a known vendor OUI," "recurred across sessions," "manufacturer data matched a known pattern" |
+
+**WiFi-specific:** auth mode (open/WPA2/WPA3/etc.), hidden-SSID flag.
+
+**BLE-specific:** address type — public, static-random, resolvable-private, or non-resolvable-private (see below).
+
+**802.15.4/Zigbee/Thread/WirelessHART-specific:** PAN ID, short and extended (EUI-64) addresses, frame type, security-enabled flag, link quality (LQI), and — for WirelessHART — the classifier's 0-100 confidence score.
+
+**Drone Remote ID-specific:** operator ID, the drone's self-reported GPS position (separate from CYM's own GPS position above), and UAS/aircraft type.
 
 ### ieee802154.pcapng (ESP32-C5 boards)
 
