@@ -86,6 +86,11 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 |------|---------------|
 | [Use Cases](Use-Cases) | Master list of all real-world field scenarios — one page, every feature |
 
+### Hardware Variants
+| Page | What it covers |
+|------|---------------|
+| [Classic CYD Support](Classic-CYD-Support) | ESP32-2432S028R (CYD2USB) — what works, what's absent, buffer reductions, dual-core advantage, flash instructions |
+
 ### Hardware Add-ons
 | Page | What it covers |
 |------|---------------|
