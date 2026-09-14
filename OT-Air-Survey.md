@@ -22,7 +22,24 @@ Home Screen
 5. CYM cycles the radio through each profile's slots automatically in the background — you can leave the screen and use the rest of the device while it runs
 6. Tap **STOP SURVEY** (or come back to the screen and stop it) when done
 
-Every device seen is written to the SD card as it's discovered — nothing is lost if the survey runs long or the device is power-cycled mid-survey (the SD write is incremental, not all-at-once at the end).
+Every device seen is written to the SD card as it's discovered — nothing is lost if the survey runs long or the device is power-cycled mid-survey (the SD write is incremental, not all-at-once at the end). *(This is now reliably true — see the export note below; earlier builds could silently stop writing partway through a long survey.)*
+
+### While It's Running
+
+The survey screen shows a live running total and a per-radio breakdown:
+
+```
+Obs: 34
+W:12 B:19 EN:2 OT:1
+```
+
+- **Obs** — total unique devices seen so far, all radios combined
+- **W** — WiFi access points
+- **B** — BLE advertisements (legacy + extended)
+- **EN** — ESP-NOW traffic
+- **OT** — everything in the 802.15.4 family lumped together (generic 802.15.4, Zigbee, Thread/Matter, WirelessHART)
+
+Each bucket only counts a device once, on first sighting — see "Note on totals" below for the accuracy history of these numbers.
 
 ## Radio Profiles
 
@@ -74,13 +91,21 @@ Written when the survey starts, and rewritten with final numbers when it stops:
 ```
 
 - **`geo_start` / `geo_end`** — GPS fix at the moment the survey was started and stopped, i.e. *where the survey took place*. `valid: false` (all four numeric fields zero) means CYM had no GPS fix — live or last-known — at that moment; the key is always present either way.
-- **`obs_count`** — number of *unique* devices seen (see note below — this used to double-count re-sightings; fixed as of the build that shipped this doc).
+- **`obs_count`** — number of *unique* devices seen (see "Note on totals" below for the accuracy history of this number).
 
 ### obs.jsonl — one line per device
 
 Newline-delimited JSON, one record per unique device. A device that's seen 50 times during the survey still gets **one** line — its signal strength, hit count, and last-seen time update in place rather than piling up duplicate lines.
 
-> **Note on totals:** earlier builds incremented the survey's running observation count on *every* sighting of a device, not just the first — in a normal environment that inflated the number into the thousands. The count (and the running per-radio breakdown on the survey screen) now only counts a device the first time it's seen.
+> **Note on totals — accuracy history:** across several builds, three separate bugs inflated the survey's running counts well past the real number of devices in range. All are fixed as of the build that shipped this note.
+> - **Double-counting re-sightings** — the count originally went up on *every* sighting of a device, not just the first, inflating a normal environment's numbers into the thousands. Fixed by counting a device only the first time it's seen.
+> - **Phantom "devices" with no real address** — a WiFi scan slot or 802.15.4 frame with no usable address (an empty/not-yet-populated scan result, or a frame like an ACK that carries no source address) was being counted as a brand-new unique device *every single time*, since something with no address can never be recognized as "the same thing seen again." In a busy environment this could dwarf the real device count (one field session logged 97% phantom entries). Fixed by rejecting anything with no real address before it's ever counted.
+> - **WiFi access points missed or double-logged** — the radio could switch away from WiFi to BLE in the middle of an in-progress WiFi scan, which occasionally corrupted that scan's results (the bug above with no real address was often the visible symptom) or meant a real nearby AP got logged again as "new" on a later cycle. Fixed by cleanly stopping any in-progress WiFi scan before switching radios.
+> - **EN (ESP-NOW) always reading zero** — a separate, opposite bug from the three above: the survey's ESP-NOW dwell slot never actually turned on ESP-NOW detection, so **EN** stayed at 0 no matter how much real ESP-NOW traffic was nearby. Fixed by wiring the same passive detector the dedicated [ESP-NOW Scout](WiFi-Security-Research#esp-now-scout) screen uses into that slot.
+>
+> If you're on an older build and see the observation count (or the **W** total specifically) climbing much faster than seems physically plausible, or **EN** stuck at 0 despite known ESP-NOW devices nearby, update — this is what that was.
+
+**Export reliability:** the "written to SD as it's discovered, nothing lost" guarantee above also had a gap in some builds — the underlying device-tracking storage is shared across every CYM feature (not reset per survey), and once it filled up, obs.jsonl silently stopped receiving new records for the rest of that survey (and every survey after it, until reboot) while the on-screen counters kept climbing normally with no visible sign anything was wrong. Fixed by giving each survey its own dedicated write queue that doesn't depend on that shared storage staying under capacity.
 
 **Fields on every record:**
 
