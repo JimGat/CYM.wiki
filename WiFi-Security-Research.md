@@ -117,6 +117,21 @@ ESP-NOW is Espressif's proprietary low-latency peer-to-peer WiFi protocol, opera
 - Industrial sensor meshes
 - Smart home button/switch arrays
 
+### Device labels (profiles.json)
+
+By default, devices show up in the list by MAC address only. To give known devices a friendly name instead, create `/sdcard/lab/espnow/profiles.json` — a JSON array with one entry per device:
+
+```json
+[
+  { "mac": "AA:BB:CC:DD:EE:FF", "label": "Cowboy Hat" },
+  { "mac": "11:22:33:44:55:66", "label": "Biscuit Pro" }
+]
+```
+
+`mac` is the device's ESP-NOW source address (you can read it off an unlabeled detection first, then add it here). `label` is whatever name you want shown instead. Profiles are loaded fresh each time you open ESP-NOW Scout — edit the file, then re-open the screen (no reboot needed) to pick up changes. A `Passive OT Air Survey` session (see [OT/IoT Air Survey](OT-Air-Survey)) also loads this same file at survey start, so ESP-NOW devices get the same friendly labels there.
+
+An optional `lmk` field (32 hex chars = 16 bytes) can be added per entry to record a device's known Local Master Key for future decrypt support — not used by anything yet, safe to omit.
+
 ### Research use cases
 
 **IoT infrastructure discovery**  

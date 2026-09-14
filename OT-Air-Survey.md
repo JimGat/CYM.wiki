@@ -91,7 +91,7 @@ Newline-delimited JSON, one record per unique device. A device that's seen 50 ti
 | MAC / address | Primary address (peer MAC too, for ESP-NOW) |
 | Signal | Current RSSI, peak RSSI, trend (strengthening/weakening/stable), channel |
 | PHY | 802.11 b/g/n/ac/ax, BLE 1M/2M/Coded, or 802.15.4 O-QPSK |
-| Label | SSID, BLE device name, or your allowlist override if one matches |
+| Label | SSID, BLE device name, your allowlist override if one matches, or — for ESP-NOW — a name from `/sdcard/lab/espnow/profiles.json` if the MAC matches an entry (see [ESP-NOW Scout](WiFi-Security-Research#esp-now-scout)) |
 | Location | Lat/lon/altitude/accuracy **at the moment this specific device was first logged**, plus a live-fix-vs-held-position flag |
 | Timing | First-seen and last-seen timestamps |
 | Hit count | How many times this device has been re-observed since first seen |
