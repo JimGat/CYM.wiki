@@ -8,48 +8,83 @@ Everything you need to build and flash a Cheap Yellow Monster.
 
 ## Flash the Firmware (Easiest Start)
 
-No toolchain needed. Plug in your NM-CYD-C5 via USB-C and flash directly from your browser.
+No toolchain needed. Plug in your board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM now supports three boards — see [Supported Hardware](Home#supported-hardware) — the web flasher has a board selector at the top for all of them.
 
 ### [⚡ CYM Web Flasher — jimgat.github.io/CYM](https://jimgat.github.io/CYM/)
 
 ![CYM Web Flasher](images/deedee_flasher.png)
 
 - Works in Chrome and Edge (Web Serial API required)
+- **Board** selector: NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28
 - **Stable** tab: latest released firmware from `main`
 - **Dev** tab: latest test build from `Jimgat_Dev` branch — new features first
 - No drivers needed on Linux or Mac; Windows may require the [CP210x driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
 
 ### Manual Flash (esptool)
 
-All three required binaries are attached to every [GitHub Release](https://github.com/JimGat/CYM/releases):
+All required binaries for every board are attached to every [GitHub Release](https://github.com/JimGat/CYM/releases). **Bootloader offset differs by chip** — ESP32-C5 boards (NM-CYD-C5, WS-C5-28) use `0x2000`; the Classic CYD (plain ESP32) uses `0x1000`.
 
-| File | Address |
-|------|---------|
-| `bootloader.bin` | `0x0000` |
-| `partition-table.bin` | `0x8000` |
-| `CYM-NM28C5.bin` | `0x10000` |
-
+**NM-CYD-C5** (`--chip esp32c5`):
 ```bash
 esptool.py --chip esp32c5 --baud 460800 write_flash \
-  0x0000  bootloader.bin \
+  0x2000  bootloader.bin \
   0x8000  partition-table.bin \
   0x10000 CYM-NM28C5.bin
 ```
+
+**Waveshare WS-C5-28** (`--chip esp32c5`):
+```bash
+esptool.py --chip esp32c5 --baud 460800 write_flash \
+  0x2000  bootloader.bin \
+  0x8000  partition-table.bin \
+  0x10000 CYM-WS-C5-28.bin
+```
+
+**Classic CYD / CYD-2432S028** (`--chip esp32` — note the `0x1000` bootloader offset):
+```bash
+esptool.py --chip esp32 --baud 460800 write_flash \
+  0x1000  bootloader.bin \
+  0x8000  partition-table.bin \
+  0x10000 CYM-CYD-2432S028.bin
+```
+
+Each board's `bootloader.bin` and `partition-table.bin` are board-specific — use the set from the same release/board, don't mix them. Alternatively, each release also has a merged `*-full.bin` per board (bootloader + partition table + firmware already combined) that flashes as a single file at `0x0000` with any flasher that accepts a full image.
 
 ---
 
 ## Hardware
 
-### NM-CYD-C5 — The Base Board
+### NM-CYD-C5 — Primary / Preferred Board
 
 [![CYM Hardware](images/CheepYellowMonster.jpg)](https://www.nmminer.com/product/nm-cyd-c5/)
 
-The heart of CYM. ESP32-C5, 2.8″ ST7789 touch display, MicroSD, WS2812 RGB LED, all in a compact CYD form factor.
+The heart of CYM, and the primary/preferred board — new features land here first, and it's the only board with the full NM-RF-HAT plug-and-play expansion. ESP32-C5, 2.8″ ST7789 touch display, MicroSD, WS2812 RGB LED, all in a compact CYD form factor.
 
 | Where | Link |
 |-------|------|
 | **Official store (nmminer.com)** | [nmminer.com/product/nm-cyd-c5](https://www.nmminer.com/product/nm-cyd-c5/) |
 | Board documentation & schematics | [github.com/RockBase-iot/NM-CYD-C5](https://github.com/RockBase-iot/NM-CYD-C5) |
+
+---
+
+### Classic CYD (ESP32-2432S028R) — Also Supported
+
+The original dual-USB "Cheap Yellow Display" board that started the CYD ecosystem. Widely available from many generic sellers — there's no single official store. See [Classic CYD Support](Classic-CYD-Support) for what works and what's different from NM-CYD-C5.
+
+| Where | Search term |
+|-------|------|
+| AliExpress / Amazon / generic electronics sellers | "ESP32-2432S028R" or "Cheap Yellow Display dual USB" |
+
+---
+
+### Waveshare ESP32-C5-Touch-LCD-2.8 (WS-C5-28) — Also Supported, New
+
+Waveshare's own ESP32-C5 touch board — on par with NM-CYD-C5's core feature set, plus onboard IMU, temp/humidity, RTC, and audio codec. See [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support) for hardware differences and RF-HAT wiring.
+
+| Where | Link |
+|-------|------|
+| **Official store (Waveshare)** | [waveshare.com](https://www.waveshare.com/) — search "ESP32-C5-Touch-LCD-2.8" |
+| Board documentation | [github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8) |
 
 ---
 

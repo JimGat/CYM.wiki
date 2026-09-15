@@ -2,27 +2,36 @@
 
 ![CYM Logo](images/CYM_Dexter_Logo.png)
 
-CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform built on the NerdMiner ESP32-C5 CYD board. With the optional NM-RF-HAT expansion board it covers sub-GHz, 2.4 GHz ISM, NFC/RFID, and infrared alongside its native dual-band WiFi 6 and Bluetooth 5.
+CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform, built from one shared firmware source tree that now runs on **three boards**: the **NM-CYD-C5** (primary/preferred — with the optional NM-RF-HAT it covers sub-GHz, 2.4 GHz ISM, NFC/RFID, and infrared alongside its native dual-band WiFi 6 and Bluetooth 5), the **Classic CYD** (ESP32-2432S028R), and the new **Waveshare ESP32-C5-Touch-LCD-2.8** (on par with NM-CYD-C5's core feature set). See [Supported Hardware](#supported-hardware) below.
 
 > CYM is not an official LAB5 project, but it is unofficially supported by the LAB5 community and has a dedicated thread on the **[LAB5 Discord](https://discord.gg/Vuq2SmCbk5)** for setup help, field tips, and development discussion.
 
 ---
 
-## What's New — v2.13.43
+## Supported Hardware
 
-### v2.13.43 — Tracker Scanner + Passive OBS + Go Dark + Wardrive fixes
+| Board | Status | What you get |
+|---|---|---|
+| **[NM-CYD-C5](https://github.com/RockBase-iot/NM-CYD-C5)** — optionally with the **NM-RF-HAT** | ⭐ **Primary / preferred hardware for all features** | Full feature set: WiFi 6 (2.4 + 5 GHz), BLE 5, 802.15.4, ESP-NOW, GPS wardriving — plus, with the NM-RF-HAT, CC1101 Sub-GHz, nRF24, PN532 NFC/RFID, and IR. New features land here first. |
+| **Classic CYD** (ESP32-2432S028R) | ✅ Supported | WiFi 2.4 GHz only (original single-core ESP32, no WiFi 6/5 GHz), BLE, ESP-NOW, GPS wardriving. No 802.15.4. NM-RF-HAT reachable via an SD Card Shim — see [Classic CYD Support](Classic-CYD-Support). |
+| **[Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8)** (WS-C5-28) | ✅ Supported — new | On par with NM-CYD-C5's core feature set (WiFi 6, BLE 5, 802.15.4, ESP-NOW, GPS wardriving), plus onboard IMU, temp/humidity, RTC, and audio codec that NM-CYD-C5 doesn't have. Many new features planned — see [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support). |
+
+All three flash from the same [web flasher](https://jimgat.github.io/CYM/) and build from the same firmware source tree.
+
+---
+
+## What's New — v2.14.00
+
+### v2.14.00 — Multi-board support graduates to stable; OT Air Survey hardening
+
+Headline: **the Classic CYD and Waveshare WS-C5-28 join NM-CYD-C5 as fully supported boards.** Nearly 100 commits since the last stable release — full changelog in the [GitHub release notes](https://github.com/JimGat/CYM/releases). Highlights:
 
 | Area | Change |
 |------|--------|
-| **Tracker Scanner (AirTag / SmartTag / Tile)** | Passive anti-stalking scanner detects all three tracker types. Four-category summary screen (AirTag, SmartTag, Tile, Unknown). Found Tags list shows type badge, Track, Ring (AirTag only), and GATT Walk per device. AirTag ring confirmed working non-owner trigger via Apple FMN service. SmartTag and Tile require owner auth — ring buttons removed, auth requirement documented. |
-| **Passive Observation System (OBS)** | 8 passive classifiers running continuously: AirTag, SmartTag, Tile, ESP-NOW, Drone Remote ID, Matter, HID (keyboards/mice), and FastPair. Passive Log UI with recurrence detection. Device Detail, Locate, and Ring (AirTag) accessible from log. JSONL export to `/sdcard/lab/obs/`. |
-| **Go Dark — full-screen touch-to-wake** | Touch-to-wake zone expanded from top-right corner to the full screen. Hold any part of the screen for 5 seconds to wake. 5 s threshold prevents false wakes from LVGL DMA SPI bus bursts. |
-| **WiFi Frame Capture + BLE Targeted PCAP** | Promiscuous WiFi capture to PCAP at `/sdcard/lab/pcap/`. BLE Targeted PCAP produces Kismet-compatible PCAPNG with BLE 5.0 extended advertising. |
-| **Wardrive — 7 field-validated patches (@birolt29)** | GPS regulatory domain feeds D-UCB arm list (41 → 33 arms); BLE cap 2000 → 10000; highway adaptive tier (>90 km/h); Walk/Stationary churn fix (8 → 0 spurious flips); upload filter for sidecar CSV; SATS box on both dashboards; radio mode NVS persistence. |
-| **GPS serial debug toggle** | Settings → GPS Info now has a live serial debug toggle — watch raw NMEA output without reflashing. |
-| **nRF24 Jammer** | CONT_WAVE mode with CE-toggle-per-hop confirmed on AT2401C (+20 dBm). 10 jammer modes, real-time JAM/STOP color feedback. Effectiveness varies by target BT implementation — consistent against weaker stacks, less so against aggressive AFH. |
-| **BLE Blaster** | 4-instance BLE flood with optional nRF24 CONT_WAVE RF layer for dual-layer 2.4 GHz coverage. |
-| **GATT Walker** | Fingerprint-first filename for repeat device IDs (closes #16). |
+| **Multi-board support** | Classic CYD and Waveshare WS-C5-28 promoted from beta to fully supported. WS-C5-28 first-hardware-boot bring-up: fixed touch controller init, touch/LCD reset sequencing, and a Kconfig authoring bug that silently disabled color inversion on both WS-C5-28 and (previously unnoticed) Classic CYD. |
+| **OT Air Survey hardening** | Fixed two separate all-zero-MAC counting bugs (802.15.4 and WiFi feeds), an obs.jsonl export path that could silently stop writing mid-survey, a WiFi/BLE radio-switch race that corrupted scan results, and wired up passive ESP-NOW detection (previously never actually enabled during a survey). |
+| **ESP-NOW detection fix** | Frame detector was missing the Action-No-Ack (broadcast) 802.11 subtype — broadcast ESP-NOW traffic was invisible to both ESP-NOW Scout and OT Air Survey; unicast was unaffected. |
+| **New multi-board build discipline** | Any change to shared firmware source must now build clean on every board that compiles it in the same session — codified after a shared-code change silently broke Classic CYD's build for several versions before anyone rebuilt that board. |
 
 ---
 
@@ -90,6 +99,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 | Page | What it covers |
 |------|---------------|
 | [Classic CYD Support](Classic-CYD-Support) | ESP32-2432S028R (CYD2USB) — what works, what's absent, buffer reductions, dual-core advantage, flash instructions |
+| [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support) | ESP32-C5-Touch-LCD-2.8 — hardware differences from NM-CYD-C5, CH32V003 IO expander, RF-HAT wiring, flash instructions |
 
 ### Hardware Add-ons
 | Page | What it covers |
