@@ -48,6 +48,10 @@ CYM is built on **ESP-IDF 6.0** with **LVGL 8.4.0**, targeting the ESP32-C5. If 
 
 The project has active beta testers who catch hardware-specific bugs that no emulator would find. Real-hardware testing is the most valuable contribution you can make.
 
+### Contributing SD card assets
+
+CYM's SD-card resources (OUI vendor lookup table, MIFARE key dictionary, BlueDuck scripts, and more) live in a separate, lower-barrier repo: **[github.com/JimGat/CYM-SD-Assets](https://github.com/JimGat/CYM-SD-Assets)**. It's kept apart from the firmware on purpose, so data refreshes and new dictionaries/wordlists don't need a firmware toolchain, a device to test on, or a review against firmware conventions — just a good, well-sourced file and a PR. If you've got a dictionary, lookup table, or reference file that would help other CYM users, that's the place for it.
+
 ---
 
 ## Credits
