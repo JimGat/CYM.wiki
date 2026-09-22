@@ -20,7 +20,19 @@ All three flash from the same [web flasher](https://jimgat.github.io/CYM/) and b
 
 ---
 
-## What's New — v2.14.00
+## What's New — v2.15.00
+
+### v2.15.00 — Screen Orientation (landscape mode), redesigned WiFi list, dual-band Handshaker
+
+Headline: **NM-CYD-C5 now runs in landscape** — a new [Screen Orientation](Screen-Orientation) feature (portrait/landscape/flipped, NVS-persisted) built by co-developer [@birolt29](https://github.com/birolt29) over 75+ build/test cycles, with dozens of screens individually redesigned for the wider layout. Full changelog in the [GitHub release notes](https://github.com/JimGat/CYM/releases). Highlights:
+
+| Area | Change |
+|------|--------|
+| **[Screen Orientation](Screen-Orientation)** | New Settings → Screen → Orientation selector (0°/90°/180°/270°, NM-CYD-C5 only). Landscape layouts for Universal Remote, LED Remote, Bluetooth Lookout, Evil Portal, Timing Settings, Chameleon Ultra, GPS Info, the Main Menu, and more. |
+| **WiFi Scan & Attack list** | Redesigned wardrive-style rows — band badge, SSID, Ch/RSSI/Auth, auth color-coded by deauth feasibility, multi-select. Portrait and landscape. |
+| **Dual-band Handshaker** | Now covers 2.4 + 5 GHz with GPS-free regulatory domain detection (ETSI/FCC), plus a PMKID (hashcat 22000) capture path. |
+| **Crash fixes** | MITM active-capture crash (missing screen teardown), PN532 Clone/Write/Emulate crashes (stack exhaustion), and two Chameleon Ultra BLE reconnect bugs (bond incorrectly deleted on benign disconnect; bond-reuse reconnect could hang forever). |
+| **Navigation fixes** | Several screens where top-Back fell through to the Main Menu instead of the parent menu; display timeout now physically cuts the backlight instead of just blanking the panel. |
 
 ### v2.14.00 — Multi-board support graduates to stable; OT Air Survey hardening
 
@@ -94,6 +106,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 | Page | What it covers |
 |------|---------------|
 | [Use Cases](Use-Cases) | Master list of all real-world field scenarios — one page, every feature |
+| [Screen Orientation](Screen-Orientation) | Landscape/portrait rotation (NM-CYD-C5), how to enable it, redesigned-screen gallery |
 
 ### Hardware Variants
 | Page | What it covers |

@@ -4,12 +4,16 @@ CYM wouldn't be where it is without the people below. They've tested under bruta
 
 ---
 
-## Core Contributors
+## Co-Developer
 
 ### @birolt29
-An extraordinary contributor who has gone far above and beyond at every stage of this project. @birolt29 performed deep ESP32-C5 DMA and render pipeline analysis on real hardware and submitted multiple major patch sets — each one serial-validated on device before submission.
+Co-developer of CYM, not just a contributor — @birolt29 has driven some of the largest architectural and feature work in the project's history, performing deep ESP32-C5 DMA and render pipeline analysis on real hardware and submitting multiple major patch sets, each serial-validated on device before submission.
 
 **Contributions include:**
+- **[Screen Orientation](Screen-Orientation) (v2.15.00)** — landscape/portrait/flipped rotation feature built from scratch over 75+ build/test cycles, with dozens of screens individually redesigned for landscape (Universal Remote, LED Remote, Bluetooth Lookout, Evil Portal, Timing Settings, Chameleon Ultra, GPS Info, Main Menu, and more)
+- **WiFi Scan & Attack list redesign (v2.15.00)** — wardrive-style rows, band badge, deauth-feasibility color coding, multi-select
+- **Dual-band Handshaker + Deauth Monitor (v2.15.00)** — 2.4 + 5 GHz coverage with GPS-free regulatory domain detection, plus a PMKID (hashcat 22000) capture path
+- **Crash fixes (v2.15.00)** — MITM active-capture use-after-free, PN532 Clone/Write/Emulate stack exhaustion, two Chameleon Ultra BLE reconnect bugs
 - **v2.10.15 hardware optimization patch** — upload stability, mbedTLS PSRAM routing, BLE Spam memory hardening
 - **v2.11.x render performance series** — LCD SPI 40→80 MHz, internal DMA draw buffers, -O2 build optimization, LVGL libc memcpy, 15 ms refresh period, PSRAM 80 MHz. Full-frame LVGL render: **148 ms → ~77 ms (-48%)**
 - **SD remount mutex fix** — eliminated a hard reset race between the SD remount task and in-flight LCD DMA transfers
