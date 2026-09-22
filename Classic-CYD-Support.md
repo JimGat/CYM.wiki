@@ -54,6 +54,11 @@ These features are absent due to missing hardware — no firmware workaround exi
 | **Zigbee / Thread scout** | No 802.15.4 radio on ESP32 |
 | **Haptic feedback** | No vibrator motor or amp |
 | **GPS** | GPIO conflict with SPI bus pins on Classic CYD |
+| **Screen Orientation (landscape mode)** | Not supported on Classic CYD, by design — see note below |
+
+### Note: Screen Orientation is not supported on Classic CYD
+
+[Screen Orientation](Screen-Orientation) (landscape/portrait/flipped, Settings → Screen → Orientation) is available on **NM-CYD-C5** and **WS-C5-28** only — the Classic CYD does not have this feature and there is no plan to add it in the near term. This isn't a missing-hardware limitation the way 5 GHz or GPS are: it's that Classic CYD's ILI9341 panel already needs a board-specific `swap_xy` + mirror MADCTL transform just to display correctly in native portrait (see the Hardware Overview table above — different panel driver than NM-CYD-C5/WS-C5-28's ST7789), and its XPT2046 touch runs over software-bit-banged SPI on its own dedicated bus rather than the shared hardware-SPI setup the other two boards use. Layering LVGL's software rotation on top of that would need its own verification pass, which hasn't been done. If you want landscape mode on Classic CYD, open an issue — it's not ruled out, just not implemented.
 
 ---
 

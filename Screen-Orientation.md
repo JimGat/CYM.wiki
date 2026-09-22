@@ -1,8 +1,10 @@
 # Screen Orientation (Landscape Mode)
 
-**NM-CYD-C5 and WS-C5-28.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware, for NM-CYD-C5; extended to WS-C5-28 in v2.15.01 on the strength of both boards sharing an identical 240×320 ST7789 panel and touch driver contract.
+**NM-CYD-C5 and WS-C5-28 only — not available on Classic CYD.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware, for NM-CYD-C5; extended to WS-C5-28 in v2.15.01 on the strength of both boards sharing an identical 240×320 ST7789 panel and touch driver contract.
 
 > **WS-C5-28 note:** the WS-C5-28 extension builds clean and is structurally verified (same panel, same native-portrait touch coordinate contract as NM-CYD-C5's XPT2046), but has not yet been confirmed on physical WS-C5-28 hardware. If touch feels offset after rotating, or a layout looks wrong, please report it.
+
+> **Classic CYD does not support Screen Orientation**, and there's no near-term plan to add it. Its ILI9341 panel already needs a board-specific `swap_xy` + mirror transform just to display correctly in native portrait, and its XPT2046 touch runs over software-bit-banged SPI on a separate dedicated bus rather than the shared hardware-SPI setup NM-CYD-C5/WS-C5-28 use — layering LVGL rotation on top of that combination hasn't been attempted or verified. See [Classic CYD Support](Classic-CYD-Support) for the full list of Classic-CYD-specific limitations.
 
 ---
 
