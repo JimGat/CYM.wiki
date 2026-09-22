@@ -1,5 +1,7 @@
 # OT/IoT Air Survey
 
+> ⚠️ **Experimental.** OT Air Survey is under active development and field testing. Radio-slot scheduling, results accuracy, and UI behavior are still being root-caused against real hardware — expect rough edges. See [Known Issues](#known-issues) below before relying on it for anything besides testing/feedback.
+
 > A **passive-only** multi-radio survey tool that catalogues wireless devices — WiFi APs, BLE devices, ESP-NOW traffic, and (ESP32-C5 boards) 802.15.4 / Zigbee / Thread / WirelessHART — in the area around CYM. It never transmits a probe request, deauth frame, spoofed advertisement, or anything else that could disturb the environment it's surveying.
 
 ---
@@ -188,6 +190,17 @@ OT Air Survey **never transmits**. This isn't a UI toggle — it's structural:
 - The 802.15.4 / PCAPNG paths only ever receive; there is no transmit path wired to them
 
 This makes it safe to run in sensitive OT/industrial environments where an active scan (probing every AP, soliciting BLE scan responses) could be disruptive or simply give away that something is scanning.
+
+---
+
+## Known Issues
+
+OT Air Survey is still being validated against real hardware and real environments — the feature works end-to-end (radio scheduling, obs_store recording, results screens, Past Surveys browser) but field testing (as of 2026-09-22) has repeatedly surfaced behavior that doesn't yet match expectations. Fixed so far:
+
+- Past Surveys list was capped down to Classic CYD's memory limit on the two PSRAM-capable boards (fixed v2.15.06)
+- The survey's own internal WiFi scan could hijack the UI and jump to the WiFi Scan & Attack results list after the first scan, if that screen (or Deauth Monitor) had been opened earlier in the same boot session (fixed v2.15.10)
+
+Field testing after the v2.15.10 fix has found the survey still not behaving as expected in some cases — under active investigation. Treat results as directional, not authoritative, until this note is updated.
 
 ---
 
