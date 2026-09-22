@@ -35,6 +35,8 @@ Co-developer of CYM, not just a contributor — @birolt29 has driven some of the
 | **HeavyButter** | Testing and being Paranoid Butter |
 | **eCowboy** | Hardware testing and design suggestions |
 | **OrdoOuroborus** | Testing, review, and feature ideas |
+| **@Zjakkemakke** | Testing and feedback |
+| **@PKT-GHOST** | Testing and feedback |
 
 ---
 

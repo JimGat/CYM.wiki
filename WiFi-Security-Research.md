@@ -28,6 +28,33 @@ The BSSID list feeds directly into Deauth and Handshake Capture — select your 
 
 ---
 
+## WiFi Observer (Network Observer)
+
+Menu tile: **WiFi Observer**. Once started, the live screen is titled **Network Observer**. Passive promiscuous-mode discovery of APs **and their connected clients** — a step beyond WiFi Scanner's beacon-only view. Channel-hops 2.4 GHz + 5 GHz (500 ms/channel), parses both management frames (beacons, for the AP list) and data frames (for client MACs and RSSI associated with each AP), and also collects probe requests from nearby devices searching for remembered networks.
+
+### What it shows
+
+- Per-AP client count and, drilled in, each client's MAC address and signal strength
+- Probe requests (client MAC + requested SSID) — useful for identifying devices broadcasting a preferred network list (PNL)
+- A **Karma** button that jumps straight into an Evil Twin/Captive Portal session pre-seeded with the SSID(s) real devices nearby are already asking for, if any probes have been captured
+
+### Research use cases
+
+**Client discovery without joining the network**  
+Standard WiFi Scanner only sees beacon frames, which say nothing about who's actually connected. Network Observer's data-frame parsing reveals real associated clients per AP — how populated a network actually is, not just that it exists.
+
+**Targeted follow-on attacks**  
+Tap a client entry under an AP to jump directly into a targeted deauth against that specific station/AP pair, instead of a broadcast deauth against the whole BSSID.
+
+**PNL-driven Karma setup**  
+Passively collected probe requests tell you which SSID(s) to spin up an Evil Twin for without guessing — devices nearby are already announcing what they're looking for.
+
+### Field note
+
+Network Observer and ESP-NOW Scout both use WiFi promiscuous mode, but for different frame types and with different channel filters (ESP-NOW Scout narrows to management frames only, on 2.4 GHz). If you've had ESP-NOW Scout open earlier in the same session, make sure you're running a firmware build from v2.15.09 or later — earlier versions had a driver-level filter state leak between the two screens that could leave Network Observer showing every AP with 0 clients even though real client traffic was present.
+
+---
+
 ## Deauthentication Attack
 
 ![Deauth Attack](images/WiFi_Select_Attack.bmp)
@@ -141,7 +168,12 @@ ESP-NOW devices don't appear in a standard WiFi scan because they don't associat
 ESP-NOW devices typically use a fixed MAC (the factory-assigned address). The Scout log timestamps every observed transmission, giving you a presence/activity timeline for each device.
 
 **Channel analysis**  
-ESP-NOW can operate on any 2.4 GHz or 5 GHz channel. Channel-hopping mode lets you find the channel(s) in use before locking in for deeper capture.
+ESP-NOW can operate on any 2.4 GHz or 5 GHz channel; the Scout's hopping mode currently covers 2.4 GHz (channels 1-13). Two hop modes are available, toggled from the Scout screen:
+
+- **Adaptive ("police scanner", default)** — dwells at least 200 ms per channel, then keeps dwelling as long as new devices keep showing up there, for up to 1 second since the last new find. A channel that's already fully mapped moves on quickly; a channel still producing new devices gets more time. This exists because a uniform fixed dwell can miss devices that transmit too infrequently for a 200 ms window to reliably catch.
+- **Fixed** — the original uniform 200 ms/channel round-robin, no awareness of what's being heard. Useful if you want predictable, even coverage regardless of traffic patterns.
+
+The device list persists across a Back-and-resume into a device's session detail screen — only a fresh entry from the WiFi/IoT menu clears it.
 
 **Broadcast vs. unicast identification**  
 Broadcast ESP-NOW frames (destination `FF:FF:FF:FF:FF:FF`) are unencrypted by spec. Unicast frames may carry an LMK-encrypted payload. The Scout distinguishes these and flags encrypted unicast sessions for follow-up.

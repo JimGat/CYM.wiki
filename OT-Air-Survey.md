@@ -58,6 +58,14 @@ Profiles that lean on 802.15.4 automatically fall back to WiFi+BLE on boards wit
 
 ---
 
+## Results & Past Surveys
+
+When you tap **STOP SURVEY**, CYM automatically opens a **results summary** for the session that just finished — a per-category breakdown (WiFi / BLE / ESP-NOW / 802.15.4) with device counts, plus notable-device flags. Tap a category to drill into the individual devices found in it: MAC, label (if matched from an allowlist or profile file), signal strength, first/last seen, and per-type detail.
+
+From the survey's config screen, a **Past Surveys** button opens a browser listing every previous session stored on the SD card (newest first), so you can revisit an earlier survey's results without re-running it. Each entry shows the site name (if one was set) and when it ran.
+
+---
+
 ## What Gets Recorded
 
 Each survey creates its own timestamped session directory on the SD card:
