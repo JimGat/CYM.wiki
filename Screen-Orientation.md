@@ -1,6 +1,8 @@
 # Screen Orientation (Landscape Mode)
 
-**NM-CYD-C5 only.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware.
+**NM-CYD-C5 and WS-C5-28.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware, for NM-CYD-C5; extended to WS-C5-28 in v2.15.01 on the strength of both boards sharing an identical 240×320 ST7789 panel and touch driver contract.
+
+> **WS-C5-28 note:** the WS-C5-28 extension builds clean and is structurally verified (same panel, same native-portrait touch coordinate contract as NM-CYD-C5's XPT2046), but has not yet been confirmed on physical WS-C5-28 hardware. If touch feels offset after rotating, or a layout looks wrong, please report it.
 
 ---
 
@@ -18,7 +20,7 @@ The device reboots into the new orientation. This is deliberate: every screen is
 
 The setting is saved to NVS and persists across reboots and firmware updates.
 
-> Touch calibration always runs in native portrait, regardless of your chosen orientation, and automatically restores your orientation afterward — the calibration math is fixed to the physical 240×320 panel, so rotation needs no separate calibration step.
+> On NM-CYD-C5, touch calibration always runs in native portrait, regardless of your chosen orientation, and automatically restores your orientation afterward — the calibration math is fixed to the physical 240×320 panel, so rotation needs no separate calibration step. WS-C5-28's capacitive CST3530 touch needs no calibration at all, at any orientation.
 
 ---
 
