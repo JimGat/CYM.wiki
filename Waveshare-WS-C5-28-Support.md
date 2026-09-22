@@ -16,6 +16,7 @@ CYM firmware runs on the **Waveshare ESP32-C5-Touch-LCD-2.8** — a 2.8" ESP32-C
 | PSRAM | 8 MB | 8 MB |
 | Display | 2.8" ST7789 240×320 | 2.8" ST7789 240×320 (**color-inverted panel variant** — firmware handles this automatically) |
 | Touch | XPT2046 **resistive**, SPI, needs 4-point calibration | CST3530 **capacitive**, I2C, interrupt-driven, **no calibration needed** |
+| [Screen Orientation](Screen-Orientation) | Yes (v2.13.x+) | Yes (v2.15.01+, confirmed on hardware) — not available on Classic CYD |
 | Backlight | GPIO 25, on/off only | CH32V003 IO expander, true PWM dimming |
 | RGB LED | WS2812 (GPIO 27) | **None** |
 | Vibrator | Yes (SC8002B amp + ERM motor) | **None** |
