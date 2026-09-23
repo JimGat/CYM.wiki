@@ -37,6 +37,8 @@ Co-developer of CYM, not just a contributor — @birolt29 has driven some of the
 | **OrdoOuroborus** | Testing, review, and feature ideas |
 | **@Zjakkemakke** | Testing and feedback |
 | **@PKT-GHOST** | Testing and feedback |
+| **el_kaweh (AWOK)** | Reported the NM-CYD-C5 stationary-wardrive SD write stall at 100 networks |
+| **Janek (LAB5)** | Correctly diagnosed that report as a fixed-size structure, pointing straight at the fix |
 
 ---
 
