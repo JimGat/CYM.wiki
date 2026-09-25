@@ -2,7 +2,7 @@
 
 This page covers everything a first-time user needs to get CYM running correctly: flashing the firmware, setting up the SD card, understanding touch behavior, enabling the RF-HAT, and wiring a GPS module.
 
-CYM runs on three boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to all three, with two exceptions called out inline below: the resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only — Waveshare WS-C5-28 uses capacitive touch and needs no calibration — and RF-HAT enablement (§4) is plug-and-play on NM-CYD-C5 but requires manual wiring on the other two boards (see [Classic CYD Support](Classic-CYD-Support) / [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support)).
+CYM currently releases on three boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to the three released boards. The Hosyond ESP32-S3 2.8/3.5/4.0 family is documented for development but is not yet available in the web flasher; see [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family). The resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only—Waveshare uses capacitive touch—and RF-HAT enablement (§4) remains board-specific.
 
 ---
 
@@ -13,7 +13,7 @@ The fastest path is the web flasher — no toolchain required.
 ### [CYM Web Flasher](https://jimgat.github.io/CYM/)
 
 1. Open the flasher in Chrome or Edge (Web Serial API required).
-2. Pick your board from the selector at the top (NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28) and plug it in via USB-C (or USB, on Classic CYD).
+2. Pick a released board from the selector (NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28) and plug it in via USB-C (or USB, on Classic CYD). Hosyond S3 boards are not selectable until their ports pass hardware qualification.
 3. Click **Connect**, select the port, click **Flash**.
 4. When flashing completes, the board resets automatically.
 

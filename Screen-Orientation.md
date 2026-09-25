@@ -1,6 +1,6 @@
 # Screen Orientation (Landscape Mode)
 
-**NM-CYD-C5 and WS-C5-28 only — not available on Classic CYD.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware, for NM-CYD-C5; extended to WS-C5-28 in v2.15.01 on the strength of both boards sharing an identical 240×320 ST7789 panel and touch driver contract.
+**Released support: NM-CYD-C5 and WS-C5-28 only — not available on Classic CYD. Hosyond ESP32-S3 orientation remains planned and must be validated independently on each display/touch controller.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware, for NM-CYD-C5; extended to WS-C5-28 in v2.15.01 on the strength of both boards sharing an identical 240×320 ST7789 panel and touch driver contract.
 
 > **WS-C5-28 note:** confirmed working on physical WS-C5-28 hardware — touch and layout both rotate correctly. (One landscape layout bug found during that testing, the GPS Info card clipping its bottom row on both boards, was fixed in v2.15.02.)
 

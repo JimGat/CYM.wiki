@@ -8,14 +8,14 @@ Everything you need to build and flash a Cheap Yellow Monster.
 
 ## Flash the Firmware (Easiest Start)
 
-No toolchain needed. Plug in your board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM now supports three boards — see [Supported Hardware](Home#supported-hardware) — the web flasher has a board selector at the top for all of them.
+No toolchain needed. Plug in a released board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM currently supports three release boards—see [Supported Hardware](Home#supported-hardware). Hosyond ESP32-S3 boards are documented development targets and are not yet present in the flasher.
 
 ### [⚡ CYM Web Flasher — jimgat.github.io/CYM](https://jimgat.github.io/CYM/)
 
 ![CYM Web Flasher](images/deedee_flasher.png)
 
 - Works in Chrome and Edge (Web Serial API required)
-- **Board** selector: NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28
+- **Board** selector: NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28 (Hosyond S3 ports are not released yet)
 - **Stable** tab: latest released firmware from `main`
 - **Dev** tab: latest test build from `Jimgat_Dev` branch — new features first
 - No drivers needed on Linux or Mac; Windows may require the [CP210x driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
@@ -85,6 +85,20 @@ Waveshare's own ESP32-C5 touch board — on par with NM-CYD-C5's core feature se
 |-------|------|
 | **Official store (Waveshare)** | [waveshare.com](https://www.waveshare.com/) — search "ESP32-C5-Touch-LCD-2.8" |
 | Board documentation | [github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8) |
+
+---
+
+### Hosyond ESP32-S3 Display Family — Development Targets
+
+Hosyond/LCDWiki sells related ESP32-S3 N16R8 boards in 2.8-inch, 3.5-inch, and 4.0-inch sizes. CYM support is under development; do not buy one expecting the current CYM web flasher to support it yet. See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for exact controller, bus, and status differences.
+
+| Board | Documentation | CYM status |
+|---|---|---|
+| 2.8-inch ES3C28P — ILI9341V + FT6336G, 240×320 | [LCDWiki 2.8-inch](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display) | Planned/documented; full shared CYM port pending |
+| 3.5-inch ES3C35P — ST77922 QSPI/TDDI, 320×480 | [LCDWiki 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display); earlier core vendor documents are tracked in CYM | Experimental bring-up stub; exact PCB revision must be identified because current/checked-in pin maps differ |
+| 4.0-inch ES3C40P — ST7796S + FT6336U, 320×480 | [LCDWiki 4.0-inch](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display) | Planned/documented; full shared CYM port pending |
+
+All three are 2.4-GHz Wi-Fi/BLE boards; they do not provide ESP32-C5 5-GHz Wi-Fi or 802.15.4.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ![CYM Logo](images/CYM_Dexter_Logo.png)
 
-CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform, built from one shared firmware source tree that now runs on **three boards**: the **NM-CYD-C5** (primary/preferred — with the optional NM-RF-HAT it covers sub-GHz, 2.4 GHz ISM, NFC/RFID, and infrared alongside its native dual-band WiFi 6 and Bluetooth 5), the **Classic CYD** (ESP32-2432S028R), and the new **Waveshare ESP32-C5-Touch-LCD-2.8** (on par with NM-CYD-C5's core feature set). See [Supported Hardware](#supported-hardware) below.
+CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform. One shared firmware source tree currently ships on **three release boards**: the **NM-CYD-C5** (primary/preferred), **Classic CYD**, and **Waveshare ESP32-C5-Touch-LCD-2.8**. Shared-code ports are being prepared for the **Hosyond ESP32-S3 2.8-inch, 3.5-inch, and 4.0-inch family**. See [Supported Hardware](#supported-hardware) below.
 
 > CYM is not an official LAB5 project, but it is unofficially supported by the LAB5 community and has a dedicated thread on the **[LAB5 Discord](https://discord.gg/Vuq2SmCbk5)** for setup help, field tips, and development discussion.
 
@@ -14,9 +14,12 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 |---|---|---|
 | **[NM-CYD-C5](https://github.com/RockBase-iot/NM-CYD-C5)** — optionally with the **NM-RF-HAT** | ⭐ **Primary / preferred hardware for all features** | Full feature set: WiFi 6 (2.4 + 5 GHz), BLE 5, 802.15.4, ESP-NOW, GPS wardriving — plus, with the NM-RF-HAT, CC1101 Sub-GHz, nRF24, PN532 NFC/RFID, and IR. New features land here first. |
 | **Classic CYD** (ESP32-2432S028R) | ✅ Supported | WiFi 2.4 GHz only (original single-core ESP32, no WiFi 6/5 GHz), BLE, ESP-NOW, wardriving (no GPS — GPIO conflict with SPI on this board). No 802.15.4, no [Screen Orientation](Screen-Orientation)/landscape mode. NM-RF-HAT reachable via an SD Card Shim — see [Classic CYD Support](Classic-CYD-Support). |
-| **[Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8)** (WS-C5-28) | ✅ Supported — new | On par with NM-CYD-C5's core feature set (WiFi 6, BLE 5, 802.15.4, ESP-NOW, GPS wardriving), plus onboard IMU, temp/humidity, RTC, and audio codec that NM-CYD-C5 doesn't have. Many new features planned — see [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support). |
+| **[Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8)** (WS-C5-28) | ✅ Supported | On par with NM-CYD-C5's core feature set (WiFi 6, BLE 5, 802.15.4, ESP-NOW, GPS wardriving), plus onboard IMU, temp/humidity, RTC, and audio codec — see [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support). |
+| **[Hosyond ESP32-S3 2.8-inch](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ILI9341V 240×320 SPI, FT6336G touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
+| **[Hosyond ESP32-S3 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display)** | 🧪 Experimental bring-up | ST77922 320×480 QSPI/TDDI. Current image is a bring-up stub, not full CYM; exact PCB revision must be identified because current vendor and checked-in pin maps differ. |
+| **[Hosyond ESP32-S3 4.0-inch](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ST7796S 320×480 SPI, FT6336U touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
 
-All three flash from the same [web flasher](https://jimgat.github.io/CYM/) and build from the same firmware source tree.
+See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. The three released boards flash from the [web flasher](https://jimgat.github.io/CYM/); Hosyond boards will be added only after shared-CYM porting and physical qualification.
 
 ---
 
@@ -113,6 +116,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 |------|---------------|
 | [Classic CYD Support](Classic-CYD-Support) | ESP32-2432S028R (CYD2USB) — what works, what's absent, buffer reductions, dual-core advantage, flash instructions |
 | [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support) | ESP32-C5-Touch-LCD-2.8 — hardware differences from NM-CYD-C5, CH32V003 IO expander, RF-HAT wiring, flash instructions |
+| [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) | 2.8/3.5/4.0-inch controller, bus, pin-map and development-status comparison |
 
 ### Hardware Add-ons
 | Page | What it covers |
