@@ -109,6 +109,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 | Page | What it covers |
 |------|---------------|
 | [Use Cases](Use-Cases) | Master list of all real-world field scenarios — one page, every feature |
+| [Modern Menu](Modern-Menu) | Complete Modern category map, conditional tiles, navigation behavior, and Deauth Harvest placement |
 | [Screen Orientation](Screen-Orientation) | Landscape/portrait rotation (NM-CYD-C5), how to enable it, redesigned-screen gallery |
 
 ### Hardware Variants
