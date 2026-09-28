@@ -1,8 +1,14 @@
 # Modern Menu
 
-CYM provides two selectable home layouts: **Modern** and **Classic**. Change the layout under **Settings → Screen → Home Layout**. The choice is stored in NVS and persists across reboot and firmware updates.
+CYM provides two selectable home layouts: **Modern** and **Classic**. The Modern Menu was designed and developed by CYM co-developer [@birolt29](https://github.com/birolt29). It reorganizes the same underlying screens into four purpose-based categories, preserving feature behavior while reducing the number of unrelated tiles on the home screen.
 
-The Modern layout does not implement separate copies of the tools. It reorganizes the same underlying screens into four purpose-based categories, preserving feature behavior while reducing the number of unrelated tiles on the home screen.
+## Choose Modern—or change back
+
+- **First boot:** when no Home-layout preference has been saved, CYM automatically opens the **Home Layout** chooser. Tap **Modern** to open the four-category home immediately.
+- **Switch later:** open **Settings → Screen**, select **Modern** in the **Home:** row, then tap **Save**.
+- **Change back:** open **Settings → Screen**, select **Classic** in the **Home:** row, then tap **Save**. This restores the original tile-oriented Home menu.
+
+The choice is stored in NVS and persists across reboot and firmware updates. Switching layouts does not require a reboot and does not remove tools, settings, or captures.
 
 ## Top-level categories
 

@@ -2,7 +2,7 @@
 
 This page covers everything a first-time user needs to get CYM running correctly: flashing the firmware, setting up the SD card, understanding touch behavior, enabling the RF-HAT, and wiring a GPS module.
 
-CYM currently releases on three boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to the three released boards. The Hosyond ESP32-S3 2.8/3.5/4.0 family is documented for development but is not yet available in the web flasher; see [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family). The resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only—Waveshare uses capacitive touch—and RF-HAT enablement (§4) remains board-specific.
+CYM currently releases on four boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to NM-CYD-C5, Classic CYD, WS-C5-28, and the released Hosyond ES3C35P 3.5-inch target. The Hosyond 2.8-inch and 4.0-inch variants remain development targets; see [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family). The resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only—Waveshare and ES3C35P use capacitive touch—and RF-HAT enablement (§4) remains board-specific.
 
 ---
 
@@ -75,9 +75,13 @@ Download these and copy them into the matching paths on the SD card after provis
 
 ---
 
+## 2a. Choose the Home menu
+
+On first boot with no saved preference, CYM opens the **Home Layout** chooser. Tap **Modern** for @birolt29's four-category home or **Classic** for the original tile-oriented home. To switch later—or to change back—open **Settings → Screen**, select **Modern** or **Classic** in the **Home:** row, and tap **Save**. The change applies without reinstalling firmware and persists in NVS.
+
 ## 3. Resistive Touch — What You Need to Know
 
-> **NM-CYD-C5 and Classic CYD only.** Waveshare WS-C5-28 uses a capacitive touch panel (CST3530) — it works like a phone screen, needs no calibration, and none of this section applies to it.
+> **NM-CYD-C5 and Classic CYD only.** Waveshare WS-C5-28 and Hosyond ES3C35P use capacitive touch panels — they work like phone screens, need no calibration, and none of this section applies to them.
 
 The NM-CYD-C5 uses a **resistive touch panel**, not capacitive. Resistive touch works differently from a phone screen.
 

@@ -10,6 +10,8 @@ CYM wouldn't be where it is without the people below. They've tested under bruta
 Co-developer of CYM, not just a contributor — @birolt29 has driven some of the largest architectural and feature work in the project's history, performing deep ESP32-C5 DMA and render pipeline analysis on real hardware and submitting multiple major patch sets, each serial-validated on device before submission.
 
 **Contributions include:**
+- **[Modern Menu](Modern-Menu) (v2.15.24+)** — selectable four-category Home (Attack, Detect & Defend, Recon & Scan, Tools & System), first-boot chooser, persistent Classic/Modern switching, category-aware Back/Home navigation, and the dual-layout navigation contract
+- **Deauth Harvest + detector aging (v2.15.31+)** — passive deauth/disassociation and association-recon observations, multi-Pwnagotchi handling, adaptive dwell/RSSI follow behavior, and 60-second stale-entry aging
 - **[Screen Orientation](Screen-Orientation) (v2.15.00)** — landscape/portrait/flipped rotation feature built from scratch over 75+ build/test cycles, with dozens of screens individually redesigned for landscape (Universal Remote, LED Remote, Bluetooth Lookout, Evil Portal, Timing Settings, Chameleon Ultra, GPS Info, Main Menu, and more)
 - **WiFi Scan & Attack list redesign (v2.15.00)** — wardrive-style rows, band badge, deauth-feasibility color coding, multi-select
 - **Dual-band Handshaker + Deauth Monitor (v2.15.00)** — 2.4 + 5 GHz coverage with GPS-free regulatory domain detection, plus a PMKID (hashcat 22000) capture path

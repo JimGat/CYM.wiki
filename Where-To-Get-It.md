@@ -8,14 +8,14 @@ Everything you need to build and flash a Cheap Yellow Monster.
 
 ## Flash the Firmware (Easiest Start)
 
-No toolchain needed. Plug in a released board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM currently supports three release boards—see [Supported Hardware](Home#supported-hardware). Hosyond ESP32-S3 boards are documented development targets and are not yet present in the flasher.
+No toolchain needed. Plug in a released board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM currently supports four release boards—see [Supported Hardware](Home#supported-hardware). The Hosyond ES3C35P 3.5-inch is available directly in the flasher; the 2.8-inch and 4.0-inch Hosyond variants remain development targets.
 
 ### [⚡ CYM Web Flasher — jimgat.github.io/CYM](https://jimgat.github.io/CYM/)
 
 ![CYM Web Flasher](images/deedee_flasher.png)
 
 - Works in Chrome and Edge (Web Serial API required)
-- **Board** selector: NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28 (Hosyond S3 ports are not released yet)
+- **Board** selector: NM-CYD-C5, Classic CYD, Waveshare WS-C5-28, or Hosyond ES3C35P 3.5-inch
 - **Stable** tab: latest released firmware from `main`
 - **Dev** tab: latest test build from `Jimgat_Dev` branch — new features first
 - No drivers needed on Linux or Mac; Windows may require the [CP210x driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
@@ -95,7 +95,7 @@ Hosyond/LCDWiki sells related ESP32-S3 N16R8 boards in 2.8-inch, 3.5-inch, and 4
 | Board | Documentation | CYM status |
 |---|---|---|
 | 2.8-inch ES3C28P — ILI9341V + FT6336G, 240×320 | [LCDWiki 2.8-inch](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display) | Planned/documented; full shared CYM port pending |
-| 3.5-inch ES3C35P — ST77922 QSPI/TDDI, 320×480 | [LCDWiki 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display); earlier core vendor documents are tracked in CYM | Experimental bring-up stub; exact PCB revision must be identified because current/checked-in pin maps differ |
+| 3.5-inch ES3C35P — ST77922 QSPI/TDDI, 320×480 | [LCDWiki 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display); earlier core vendor documents are tracked in CYM | Released shared-CYM target in v2.15.34; selectable in the web flasher. Display/touch and current menu/detector workflow physically exercised; remaining peripherals retain their documented qualification gates. |
 | 4.0-inch ES3C40P — ST7796S + FT6336U, 320×480 | [LCDWiki 4.0-inch](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display) | Planned/documented; full shared CYM port pending |
 
 All three are 2.4-GHz Wi-Fi/BLE boards; they do not provide ESP32-C5 5-GHz Wi-Fi or 802.15.4.
