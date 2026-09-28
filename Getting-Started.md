@@ -2,7 +2,7 @@
 
 This page covers everything a first-time user needs to get CYM running correctly: flashing the firmware, setting up the SD card, understanding touch behavior, enabling the RF-HAT, and wiring a GPS module.
 
-CYM currently releases on four boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to NM-CYD-C5, Classic CYD, WS-C5-28, and the released Hosyond ES3C35P 3.5-inch target. The Hosyond 2.8-inch and 4.0-inch variants remain development targets; see [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family). The resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only—Waveshare and ES3C35P use capacitive touch—and RF-HAT enablement (§4) remains board-specific.
+CYM currently releases on four boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to NM-CYD-C5, Classic CYD, WS-C5-28, and the released Hosyond ES3C35P 3.5-inch target. The Waveshare ESP32-C5-Touch-LCD-3.5 (`ws-c5-35`) is [Coming Soon](Waveshare-C5-35-Coming-Soon), but is not yet supported and has no CYM image or web-flasher entry. The Hosyond 2.8-inch and 4.0-inch variants remain development targets; see [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family). The resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only—Waveshare and ES3C35P use capacitive touch—and RF-HAT enablement (§4) remains board-specific.
 
 ---
 

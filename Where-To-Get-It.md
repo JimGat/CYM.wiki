@@ -88,6 +88,20 @@ Waveshare's own ESP32-C5 touch board — on par with NM-CYD-C5's core feature se
 
 ---
 
+### Waveshare ESP32-C5-Touch-LCD-3.5 — Coming Soon
+
+A dedicated CYM port is planned for Waveshare's 320×480 ESP32-C5 board. Jim has ordered **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C**, which includes the BF3901 camera and a 3.7 V lithium battery. The board is not currently supported and must not be flashed with the WS-C5-28 image.
+
+| Where | Link |
+|---|---|
+| Official order page for SKU 35419 | [Waveshare ESP32-C5-Touch-LCD-3.5-C](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419) |
+| Board documentation | [Waveshare documentation](https://docs.waveshare.com/ESP32-C5-Touch-LCD-3.5) |
+| CYM port status and arrival checklist | [WS-C5-35 Coming Soon](Waveshare-C5-35-Coming-Soon) |
+
+The planned target uses its own ST7796, FT6336, AXP2101, CH32V006, pin-map, package, and eventual web-flasher entry. Its exposed UART header is reserved for board-specific GPS support once the exact C5 GPIO map is verified.
+
+---
+
 ### Hosyond ESP32-S3 Display Family — Development Targets
 
 Hosyond/LCDWiki sells related ESP32-S3 N16R8 boards in 2.8-inch, 3.5-inch, and 4.0-inch sizes. CYM support is under development; do not buy one expecting the current CYM web flasher to support it yet. See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for exact controller, bus, and status differences.
