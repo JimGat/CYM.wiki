@@ -88,6 +88,18 @@ Physical pen test. The receptionist's desk has visitor badges in a tray. You ask
 
 ---
 
+## Offline FT4/FT8 GPS Time at a Field Station
+
+Field Day, emergency exercise, or a remote campsite: the radio laptop has no cellular signal and no Internet route, but FT4/FT8 timing still has to align with UTC. You connect a UART GPS receiver to CYM, wait for **GPS LOCK**, open **Clock → AP NTP**, and join the displayed `CYM-NTP-xxxxxx` network from the laptop. CYM serves local UDP/123 from GPS-derived UTC and shows the source, age, reliability, and conservative uncertainty on screen. It is a practical offline timing source—not a PPS-disciplined Stratum-1 appliance and not a guaranteed sub-50-ms reference. If GPS drops, the operator can see the transition to RTC, GPS-module RTC, NTP, or RTOS holdover and decide whether the growing uncertainty is still acceptable.
+
+---
+
+## Physical HID Prox to T5577 Clone — Authorized Access-Control Test
+
+During an authorized legacy access-control assessment, CYM reads a source HID Prox H10301 credential through Chameleon Ultra and displays the facility code and card number. You tap **Clone T5577**, remove the source, place the blank target, acknowledge the destructive warning, and write. CYM does not trust the write acknowledgement alone: it performs a separate LF rescan and compares all 13 meaningful HID bytes before reporting `Verified - T5577 matches`. **Clone to Slot** remains a separate emulator-only action. This gives the report a controlled physical-clone proof while preventing a timeout, disconnect, missing tag, or stale response from being mislabeled as success.
+
+---
+
 ## WPA2 Handshake Capture — Password Auditing
 
 Authorized password audit. You select the client's AP, kick one client with a deauth burst, catch the 4-way handshake on reconnect. Fifteen seconds total. The `.hccapx` goes to hashcat before you've finished your coffee. The PSK is `CompanyName2023!`. In this case it cracked in minutes against a rule-based wordlist mutation. Technically meets the policy (12 chars, uppercase, number, special character). Practically broken against a targeted wordlist. The difference between "compliant" and "secure" is in the executive summary.

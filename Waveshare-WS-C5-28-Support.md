@@ -24,7 +24,11 @@ CYM firmware runs on the **Waveshare ESP32-C5-Touch-LCD-2.8** — a 2.8" ESP32-C
 | RF expansion | NM-RF-HAT via FPC2 connector | NM-RF-HAT via SD Card Shim + JST wiring (advanced/DIY — see below) |
 | Extra onboard sensors | None | **QMI8658 6-axis IMU, SHTC3 temp/humidity, PCF85063A RTC, ES8311 I2S audio codec (mic + speaker)** |
 
-The extra sensors aren't wired into any CYM feature yet — they're there for future releases.
+The PCF85063A RTC is used by CYM's [Universal Clock](Universal-Clock); the IMU, environmental sensor, and audio codec remain future integration opportunities.
+
+### PCF85063A battery-backed holdover
+
+The RTC can retain UTC while the main board is off when its backup supply is present. Its frequency reference is an external 32.768-kHz quartz crystal, so real drift depends on crystal tolerance, temperature, loading/layout, aging, calibration, and battery condition. CYM currently uses an uncharacterized 50-ppm allowance (about 4.32 seconds/day) rather than promising the best-case result of one board. See [Universal Clock](Universal-Clock) and the [NXP PCF85063A data sheet](https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf).
 
 ---
 
@@ -63,5 +67,5 @@ Same as NM-CYD-C5. All captures go to `/sdcard/lab/<feature>/`.
 
 ## Known Issues
 
-- Extra onboard sensors (IMU, temp/humidity, RTC, audio codec) are present on the hardware but not yet exposed in any CYM feature — planned for future releases.
+- IMU, temperature/humidity, and audio hardware are not yet exposed. The RTC is integrated with Universal Clock, but its drift allowance remains an uncharacterized engineering estimate pending physical soak measurements.
 - No RGB LED indicator and no vibrator motor — any feature that uses those on NM-CYD-C5 has no equivalent here.

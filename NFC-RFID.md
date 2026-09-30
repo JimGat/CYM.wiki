@@ -129,6 +129,28 @@ For HF cards (NTAG/Ultralight), use **Dump Card** → **Save** first, then **Loa
 
 ---
 
+### Clone T5577 — Physical LF Target
+
+After CYM reads a supported **EM410X** or **HID Prox H10301** source, it also shows **Clone T5577**. This is a physical 125-kHz target write and is deliberately separate from **Clone to Slot**, which only changes a Chameleon emulation slot.
+
+1. Read the source credential and confirm the displayed ID or HID facility code/card number.
+2. Tap **Clone T5577**.
+3. Remove the source credential from the antenna.
+4. Place the blank or reusable T5577/T55xx target on the Chameleon antenna.
+5. Read the destructive-write warning, then tap **Write**. Existing target contents will be overwritten.
+6. Keep the target still while CYM writes, settles, and performs a separate read-back.
+
+Supported physical formats:
+
+- **EM410X:** writes the complete 5-byte credential and verifies all 5 bytes.
+- **HID Prox H10301:** writes the complete 13-byte semantic credential and verifies all 13 meaningful bytes.
+
+A write-command response alone is not reported as success. CYM rescans the target and reports **`Verified - T5577 matches`** only after an exact semantic match. A missing target, protocol rejection, timeout, disconnect, cancellation, or verification mismatch is reported separately, with bounded Retry Verify/Retry Write actions where appropriate.
+
+This workflow was physically tested successfully on v2.15.42. Use it only with credentials and systems you own or are explicitly authorized to test.
+
+---
+
 ### Load from SD
 
 Long-press any slot row in the Slot Manager to open the SD file browser.
