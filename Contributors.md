@@ -40,7 +40,7 @@ Co-developer of CYM, not just a contributor — @birolt29 has driven some of the
 | **@Zjakkemakke** | Testing and feedback |
 | **@PKT-GHOST** | Testing and feedback |
 | **el_kaweh (AWOK)** | Reported the NM-CYD-C5 stationary-wardrive SD write stall at 100 networks |
-| **Janek (LAB5)** | Correctly diagnosed that report as a fixed-size structure, pointing straight at the fix; co-dedicatee of the CYM Pancake-C5 beta build |
+| **Janek (LAB5)** | Correctly diagnosed that report as a fixed-size structure, pointing straight at the fix; co-dedicatee of the CYM Pancake-C5 development-channel build |
 | **D3h420** | Friend and remote Pancake-C5 hardware tester; the CYM beta build is dedicated in part to him |
 
 ---
@@ -49,10 +49,10 @@ Co-developer of CYM, not just a contributor — @birolt29 has driven some of the
 
 | Person / Project | Connection |
 |-----------------|------------|
-| **OyczE** | Designer of the MonsterC5; approved the "Cheap Yellow Monster" name; co-dedicatee of the CYM Pancake-C5 beta build |
+| **OyczE** | Designer of the MonsterC5; approved the "Cheap Yellow Monster" name; co-dedicatee of the CYM Pancake-C5 development-channel build |
 | **Janek / JanOS** | CYM was originally branched from JanOS — the foundation it grew from |
 | **LAB5 Team** | The broader MonsterC5 / LAB5 ecosystem CYM contributes back to |
-| **[C5Lab Pancake](https://github.com/C5Lab/pancake)** | Original inspiration for the NM-CYD-C5 CYM concept and source hardware contract for the Pancake-C5 beta port. The CYM build is dedicated to D3h420, Janek, and OyczE. |
+| **[C5Lab Pancake](https://github.com/C5Lab/pancake)** | Original inspiration for the NM-CYD-C5 CYM concept and source hardware contract for the Pancake-C5 development-channel port. The CYM build is dedicated to D3h420, Janek, and OyczE. |
 
 ---
 

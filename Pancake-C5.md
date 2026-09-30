@@ -1,8 +1,8 @@
-# C5Lab Pancake-C5 DIY Beta
+# C5Lab Pancake-C5 DIY — Development Channel (Not Stable)
 
-CYM includes a beta target for the [C5Lab Pancake project](https://github.com/C5Lab/pancake), a DIY ESP32-C5 handheld based on the Waveshare ESP32-C5-WIFI6-KIT and a 3.5-inch capacitive touch display.[1]
+**Development channel only; not stable.** CYM includes a development-channel target for the [C5Lab Pancake project](https://github.com/C5Lab/pancake), a DIY ESP32-C5 handheld based on the Waveshare ESP32-C5-WIFI6-KIT and a 3.5-inch capacitive touch display.[1]
 
-This is the same shared CYM application used by the other boards—not a separate firmware fork. The beta board profile follows pinned C5Lab reference commit `02528ded8feb242a8400e575b14e489ada1f960b`.
+This is the same shared CYM application used by the other boards—not a separate firmware fork. The development-channel board profile follows pinned C5Lab reference commit `02528ded8feb242a8400e575b14e489ada1f960b`.
 
 ## Dedication
 
@@ -25,15 +25,15 @@ The CYM Pancake-C5 build is dedicated to **D3h420, Janek, and OyczE**. Their wor
 
 ## Flashing
 
-Until physical qualification is complete, use the beta selector:
+Until physical qualification is complete, use the development-channel selector:
 
 `https://jimgat.github.io/CYM/?beta=1`
 
-Choose **Pancake-C5 DIY (Beta)**. A merged `CYM-Pancake-C5-full.bin` is also available for manual flashing at offset `0x0000`.
+Choose **Pancake-C5 DIY (Dev Only — Not Stable)**. A merged `CYM-Pancake-C5-full.bin` is also available for manual flashing at offset `0x0000`.
 
 ## Qualification status
 
-The build is deliberately beta. Source contracts and a clean ESP-IDF build validate integration, not hardware behavior. Remote testing should check:
+The build is deliberately restricted to the Development channel and is not a Stable release target. Source contracts and a clean ESP-IDF build validate integration, not hardware behavior. Remote testing should check:
 
 1. Boot log identifies `Pancake-C5`.
 2. Display orientation, colors, full 480×320 bounds, and backlight.

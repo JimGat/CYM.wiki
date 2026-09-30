@@ -2,7 +2,7 @@
 
 ![CYM Logo](images/CYM_Dexter_Logo.png)
 
-CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform. One shared firmware source tree ships on **four released boards** plus the new **Pancake-C5 DIY beta**: the **NM-CYD-C5** (primary/preferred), **Classic CYD**, **Waveshare ESP32-C5-Touch-LCD-2.8**, **Hosyond ES3C35P 3.5-inch**, and opt-in Pancake target. The Hosyond 2.8-inch and 4.0-inch variants remain planned ports. See [Supported Hardware](#supported-hardware) below.
+CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platform. One shared firmware source tree ships on **four released boards** plus the new **Pancake-C5 DIY development-channel target (not stable)**: the **NM-CYD-C5** (primary/preferred), **Classic CYD**, **Waveshare ESP32-C5-Touch-LCD-2.8**, **Hosyond ES3C35P 3.5-inch**, and opt-in Pancake target. The Hosyond 2.8-inch and 4.0-inch variants remain planned ports. See [Supported Hardware](#supported-hardware) below.
 
 > CYM is not an official LAB5 project, but it is unofficially supported by the LAB5 community and has a dedicated thread on the **[LAB5 Discord](https://discord.gg/Vuq2SmCbk5)** for setup help, field tips, and development discussion.
 
@@ -15,13 +15,13 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 | **[NM-CYD-C5](https://github.com/RockBase-iot/NM-CYD-C5)** — optionally with the **NM-RF-HAT** | ⭐ **Primary / preferred hardware for all features** | Full feature set: WiFi 6 (2.4 + 5 GHz), BLE 5, 802.15.4, ESP-NOW, GPS wardriving — plus, with the NM-RF-HAT, CC1101 Sub-GHz, nRF24, PN532 NFC/RFID, and IR. New features land here first. |
 | **Classic CYD** (ESP32-2432S028R) | ✅ Supported | WiFi 2.4 GHz only (original single-core ESP32, no WiFi 6/5 GHz), BLE, ESP-NOW, wardriving (no GPS — GPIO conflict with SPI on this board). No 802.15.4, no [Screen Orientation](Screen-Orientation)/landscape mode. NM-RF-HAT reachable via an SD Card Shim — see [Classic CYD Support](Classic-CYD-Support). |
 | **[Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8)** (WS-C5-28) | ✅ Supported | On par with NM-CYD-C5's core feature set (WiFi 6, BLE 5, 802.15.4, ESP-NOW, GPS wardriving), plus onboard IMU, temp/humidity, RTC, and audio codec — see [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support). |
-| **[C5Lab Pancake DIY](https://github.com/C5Lab/pancake)** (`pancake-c5`) | 🧪 **Beta; remote hardware qualification pending** | Dedicated shared-firmware profile for the 3.5-inch 480×320 capacitive-touch DIY build. Available only from the beta web flasher. Dedicated to D3h420, Janek, and OyczE — see [Pancake-C5 DIY Beta](Pancake-C5). |
+| **[C5Lab Pancake DIY](https://github.com/C5Lab/pancake)** (`pancake-c5`) | 🧪 **Development channel only; not stable; remote hardware qualification pending** | Dedicated shared-firmware profile for the 3.5-inch 480×320 capacitive-touch DIY build. Available only from the development channel (`?beta=1`). Dedicated to D3h420, Janek, and OyczE — see [Pancake-C5 DIY — Development Channel](Pancake-C5). |
 | **[Waveshare ESP32-C5-Touch-LCD-3.5](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419)** (`ws-c5-35`) | 🚧 **Coming Soon; hardware ordered, not yet supported** | Planned dedicated target: ESP32-C5, ST7796 320×480 SPI display, FT6336 touch, AXP2101 PMIC, CH32V006 helper controller, TF card, audio and sensors. Jim's SKU 35419 includes the BF3901 camera and battery. See [WS-C5-35 Coming Soon](Waveshare-C5-35-Coming-Soon). |
 | **[Hosyond ESP32-S3 2.8-inch](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ILI9341V 240×320 SPI, FT6336G touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
 | **[Hosyond ESP32-S3 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display)** (`hosyond-s3-35`) | ✅ Released in v2.15.34; web-flasher supported | Full shared CYM application on ESP32-S3 N16R8 with ST77922 320×480 QSPI/TDDI, 8 MB OPI PSRAM, capacitive touch, 2.4-GHz Wi-Fi and BLE. Display/touch, both menu layouts, and Deauth Harvest were physically exercised; SD, RGB, battery ADC, UART GPS, broader radio coverage, and bounded soak remain pending qualification. |
 | **[Hosyond ESP32-S3 4.0-inch](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ST7796S 320×480 SPI, FT6336U touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
 
-See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. All four released boards are selectable in the normal [web flasher](https://jimgat.github.io/CYM/); Pancake-C5 remains available only through the `?beta=1` selector until physical qualification.
+See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. All four released boards are selectable in the normal [web flasher](https://jimgat.github.io/CYM/); Pancake-C5 is not a Stable target and remains available only through the Development-channel `?beta=1` selector until physical qualification.
 
 ---
 
@@ -126,7 +126,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 |------|---------------|
 | [Classic CYD Support](Classic-CYD-Support) | ESP32-2432S028R (CYD2USB) — what works, what's absent, buffer reductions, dual-core advantage, flash instructions |
 | [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support) | ESP32-C5-Touch-LCD-2.8 — hardware differences, battery-backed RTC, RF-HAT wiring, and flash instructions |
-| [Pancake-C5 DIY Beta](Pancake-C5) | C5Lab 3.5-inch capacitive DIY target, pin map, beta flashing, dedication, and remote qualification checklist |
+| [Pancake-C5 DIY — Development Channel](Pancake-C5) | C5Lab 3.5-inch capacitive DIY target, pin map, beta flashing, dedication, and remote qualification checklist |
 | [Waveshare WS-C5-35 Coming Soon](Waveshare-C5-35-Coming-Soon) | ESP32-C5-Touch-LCD-3.5 — saved SKU 35419 hardware inventory, architectural differences, implementation gates, and arrival checklist |
 | [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) | 2.8/3.5/4.0-inch controller, bus, pin-map and development-status comparison |
 
