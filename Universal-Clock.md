@@ -12,7 +12,7 @@ Time-synchronized digital modes such as **FT4** and **FT8** depend on transmit a
 4. Configure that computer to use the displayed CYM AP address, normally `192.168.4.1`, as its NTP server.
 5. Confirm the Clock shows a trusted source rather than `UNSYNCED` before operating.
 
-This is intended to keep an isolated station comfortably inside normal FT4/FT8 timing needs. It is **not a Stratum-1/PPS timing instrument**: the present firmware timestamps UART NMEA RMC data and does not use a GPS pulse-per-second input. Sub-50-ms performance may be possible with favorable receivers and transport latency, but the current firmware and boards have not been characterized to that level; it is **not a guaranteed sub-50-ms source**.
+This is intended to keep an isolated station comfortably inside normal FT4/FT8 timing needs. With qualified GPS lock, CYM's NTP replies correctly advertise protocol **stratum 1** with reference ID `GPS`; public-NTP-disciplined replies advertise **stratum 2** with reference ID `SNTP`. That protocol classification does **not** make CYM a PPS-disciplined or laboratory-grade stratum-1 timing instrument: the present firmware timestamps UART NMEA RMC data and does not use a GPS pulse-per-second input. Sub-50-ms performance may be possible with favorable receivers and transport latency, but the current firmware and boards have not been characterized to that level; it is **not a guaranteed sub-50-ms source**.
 
 The WSJT-X User Guide says the computer clock must be synchronized to UTC within about one second.[3] CYM's displayed uncertainty and trust state should be treated as the operator's go/no-go indication, not the optimistic number from a single trial.
 
@@ -49,13 +49,23 @@ These are conservative engineering allowances used by firmware, not measured gua
 
 | Source/state | Base allowance | Growth/holdover allowance | Practical guidance |
 |---|---:|---:|---|
-| Qualified UART GPS lock | ±500 ms | Requalified by incoming RMC | Expected to be practical for FT4/FT8 when trusted; no PPS, not Stratum 1, not guaranteed below 50 ms |
+| Qualified UART GPS lock | ±500 ms | Requalified by incoming RMC | Served as protocol stratum 1 / `GPS`; expected to be practical for FT4/FT8 when trusted; no PPS and not guaranteed below 50 ms |
 | Fresh public NTP | ±250 ms | Becomes NTP/RTOS holdover as it ages | Good recovery source when Internet exists; path asymmetry and Wi-Fi load matter |
 | WS-C5-28 PCF85063A RTC holdover | Starts from last disciplined UTC | 50 ppm, about 4.32 s/day worst-case allowance | Battery-backed off-grid holdover; resynchronize before tight timing work after long outages |
 | RTOS holdover on C5/S3 boards | Starts from last disciplined UTC | 100 ppm, about 8.64 s/day allowance | Short outages only for timing-sensitive modes |
 | Classic CYD RTOS holdover | Starts from last disciplined UTC | 150 ppm, about 12.96 s/day allowance | Least predictable profile; no supported GPS UART |
 | Validated GPS-module RTC holdover | ±2 s initial | 100 ppm, about 8.64 s/day allowance | Useful continuity indication, but never shown as GPS lock |
 | `UNSYNCED` | Unknown | Unknown | Do not use as a timing authority |
+
+## Physical validation: NM-CYD-C5 v2.15.46
+
+A live LAN test used an NM-CYD-C5 at DHCP address `192.168.50.74` and an NTP-synchronized JARVIS host as the client:
+
+- **Before GPS lock:** 3/3 valid 48-byte NTPv4 server replies; leap indicator 0, stratum 2, reference ID `SNTP`, and matching origin timestamps.
+- **After GPS lock:** the server changed to stratum 1 and reference ID `GPS` as designed; 14/15 requests returned valid replies across two batches.
+- The one loss occurred in a rapid 200-ms-spacing batch. A one-second-spacing confirmation returned 5/5 replies, with median RTT **121.889 ms** and median measured offset **+25.745 ms** against the synchronized test host.
+
+This physically validates source-state signaling and basic NTP-client interoperability on the tested board and LAN. It is a point-in-time functional result, not a calibrated accuracy specification. Wi-Fi scheduling, path asymmetry, UART sentence timing, and the lack of PPS still apply. The test address was assigned by DHCP and is not a fixed CYM address.
 
 ## WS-C5-28 battery-backed RTC reliability
 
