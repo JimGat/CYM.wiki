@@ -31,3 +31,7 @@ Jim reports ESPConnect identified this sample as `ESP32-D0WD-V3 (revision 3)`. T
 ## v2.15.59 physical feedback
 
 Jim reports correct-looking display after extended complete power-off cleared the previously observed raster/ghosting. Current HackerBox mapping is BGR, swap OFF, mirror ON/OFF, inversion OFF, 40MHz SPI. Preserve these settings; no further panel timing or VCOM change is justified yet. Power removal for about 10 seconds is recommended after panel-setting updates. Mechanism unverified; calibration completion/persistence still pending.
+
+## Touch calibration acceptance
+
+Jim confirms calibration/alignment completed successfully and touch is good on v2.15.59. Display mapping and calibrated touch alignment are physically accepted for this sample. Calibration persistence across reboot and other peripherals remain unconfirmed; do not imply full-board qualification.
