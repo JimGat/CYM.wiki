@@ -27,3 +27,7 @@ Source: https://hackerboxes.com/products/hackerbox-0131-amberjack
 ## Silicon identification
 
 Jim reports ESPConnect identified this sample as `ESP32-D0WD-V3 (revision 3)`. This is a user-provided tool readout, not independently captured here. Silicon revision 3 and PCB V1.4 are separate identifiers. This readout does not identify the LCD controller, flash capacity, or PSRAM.
+
+## v2.15.59 physical feedback
+
+Jim reports correct-looking display after extended complete power-off cleared the previously observed raster/ghosting. Current HackerBox mapping is BGR, swap OFF, mirror ON/OFF, inversion OFF, 40MHz SPI. Preserve these settings; no further panel timing or VCOM change is justified yet. Power removal for about 10 seconds is recommended after panel-setting updates. Mechanism unverified; calibration completion/persistence still pending.
