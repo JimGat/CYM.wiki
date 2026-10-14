@@ -1,59 +1,153 @@
-# Waveshare ESP32-C5-Touch-LCD-3.5 — Coming Soon
+# Waveshare WS-C5-35 — Support and J3 Routing Limitations
 
-CYM support is planned for the **Waveshare ESP32-C5-Touch-LCD-3.5** as a dedicated `ws-c5-35` target. It is **not supported yet** and there is no CYM binary or web-flasher selector for it. Do not flash the existing WS-C5-28 image onto this board.
+Owner-tested display/touch, battery acquisition and RTC synchronization/reboot holdover. Battery percentage accuracy and additional peripherals remain unqualified.
 
-Jim has ordered **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C**, supplied with the BF3901 camera and a 3.7 V lithium battery.[1] The exact PCB revision will be recorded when the unit arrives.
+CYM support for the **Waveshare ESP32-C5-Touch-LCD-3.5** exists as a dedicated board target (`ws-c5-35`). A dedicated binary and web-flasher entry are available in the normal board selector; select Development for current firmware. This build must not be flashed with the existing WS-C5-28 image — and vice versa.
 
-## Confirmed hardware
+Jim's ordered unit is **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C**, the version supplied with the BF3901 camera and a 3.7 V lithium battery.[1] The unit has arrived and Jim has completed the display/touch and RTC tests described above.
 
-Waveshare documents the following component inventory for this board family and SKU.[1][2]
+The historical `Waveshare-C5-35-Coming-Soon` page address is retained for existing links; the board now has a dedicated CYM build. Peripheral qualification remains limited as described below.
 
-| Resource | Board hardware | Port implication |
+## Vendor BSP reference
+
+The board adapter was implemented from the [Waveshare ESP32-C5-Touch-LCD-3.5](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-3.5) vendor BSP at commit `04e6134cf3e37309b2bec9915189efeace1161bc`. Pin definitions, CH32V006 IO expander protocol, ST7796 display initialization, and FT6336 touch driver were derived from that BSP.
+
+
+## Important: J3 GPIO/UART routing is not populated on the tested assembly
+
+**Owner continuity-tested finding, 2026-10-13:** on Jim's **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C** unit, **GPIO0, GPIO1, GPIO11, GPIO12, GPIO9 and GPIO4 do not connect to the rear J3 expansion connector**. The fitted zero-ohm selection links route these signals to onboard components instead. This supersedes earlier assumptions that the printed GPIO/UART labels guaranteed usable native ESP32 pins at J3.
+
+This is a measured finding for the tested assembly, not a claim that every SKU, PCB revision or resistor population is identical. The exact PCB revision remains unrecorded. Other owners should check their own board's link population and continuity, with power and the battery disconnected, before wiring external hardware.
+
+| ESP32 GPIO | Selection link | Onboard net selected on the tested unit | Alternative net shown by schematic, not a qualified J3 connection |
+|---|---|---|---|
+| GPIO0 | R55 | CAM_D0 | GPIO0_OUT |
+| GPIO1 | R58 | CAM_D1 | GPIO1_OUT |
+| GPIO11 | R56 | CAM_PCLK | U0TXD |
+| GPIO12 | R59 | CAM_VSYNC2 | U0RXD |
+| GPIO9 | R57 | SDCS | GPIO9_OUT |
+| GPIO4 | R60 | EXIO_INT | LCD_QSPI_IO3 |
+
+The resistor IDs and alternative net names come from the pinned vendor schematic; physical route selection is established by Jim's continuity test, not by the schematic's colors or the photograph alone. In particular, R60's LCD_QSPI_IO3 alternative must not be advertised as a verified spare GPIO at J3.
+
+![Owner's PCB photograph of the selection-link area](images/ws-c5-35-j3-routing-20261013.jpg)
+
+The photograph records the assembly's selection-link area. The image alone does not establish continuity or readable resistor IDs. Public image metadata has been stripped.
+
+### GPS consequence
+
+CYM v2.15.98 includes a receive-only GPS qualification path on UART1/RX GPIO12 at the selected baud (default 9600), with primary USB-C Serial/JTAG logging kept separate. Jim's hardware test still received no GPS data. The missing native J3 route means that software UART selection, GPIO-matrix routing or baud changes cannot connect the module through that header on this assembly. `U0TX`/`U0RX` names do not require use of UART0; the physical connection is the blocker here.
+
+**Do not advertise native J3 UART GPS as working on this assembly.** An external 3.3V-compatible, buffered UART-to-I2C bridge is the preferred proposed workaround. Its exact model, address, wiring and CYM driver remain to be qualified; current firmware does not support that bridge yet. Preserve the shared I2C peripherals and verify accessible SDA/SCL, voltage and address compatibility before connecting it.
+
+The CH32V006's EXIO pins can provide digital input snapshots, but its documented stock I2C protocol does not provide buffered UART reception. Repeated input-register polling is not a supported reliable 9600-baud GPS transport. Jim reports Waveshare declined to share the onboard helper firmware source, so replacing that firmware is not an available supported recovery path. No resistor relocation, helper reflashing or PCB modification is recommended by this documentation.
+
+### GPIO28 is a separate, unqualified case
+
+ESP32-C5 **GPIO28 supports both input and output**; it is not an output-only silicon pin. It is also a BOOT strapping pin and CYM defines it as the board's BOOT button input. The schematic's `GPIO28_OUT` label does not by itself prove an output-only electrical path, or a verified bidirectional J3 connection.
+
+GPIO28 was **not included in the six disconnected GPIOs above**. Its header continuity and suitability for external UART RX remain unverified. Do not present it as a working spare GPS input. A connected device that pulls GPIO28 low during reset can select the ROM bootloader; preserve BOOT operation and boot-time levels before considering any reuse.
+
+## Implementation status
+
+- **Display:** ST7796 320x480 SPI, BGR element order, color-invert, mirror(true, false) - from vendor BSP
+- **Touch:** FT6336 capacitive via dedicated `esp_lcd_touch_ft6336` local component (not the Pancake driver)
+- **IO expander:** CH32V006 16-bit little-endian I2C protocol (registers 0x02/0x03/0x05) - distinct from WS-C5-28's CH32V003
+- **Backlight:** PWM via CH32V006 IO expander register 0x05
+- **PMIC:** AXP2101 at I2C 0x34, checked battery-voltage telemetry with measurement enable only; no rail/charging programming
+- **GPS:** receive-only native-UART qualification code is enabled (`BOARD_HAS_GPS=1`, `BOARD_TIME_HAS_GPS_UART=1`), but no GPS data was received on the tested unit. Its native J3 routes are disconnected as documented above; an external I2C/UART bridge is proposed, not implemented or qualified.
+- **Audio:** disabled (`BOARD_HAS_AUDIO=0`)
+- **Battery acquisition:** AXP2101 VBAT enabled; percentage remains voltage-estimated
+- **RGB LED:** disabled (`BOARD_HAS_RGB_LED=0`)
+- **RTC:** PCF85063 enabled; NTP synchronization and reboot holdover tested
+
+## Why this should be a contained port
+
+The board retains the ESP32-C5 foundation used by NM-CYD-C5 and WS-C5-28: 240 MHz RISC-V CPU, dual-band 2.4/5 GHz Wi-Fi, BLE 5, IEEE 802.15.4, 32 MB flash, and 8 MB PSRAM.[1][2] CYM's shared application, radio features, storage formats, Classic and Modern navigation contracts, and most build infrastructure should therefore remain common.
+
+The board is not electrically interchangeable with WS-C5-28. Display, touch, power management, helper-controller protocol, resolution, external connector layout, and internal pin ownership require a separate board profile and physical qualification.
+
+## Vendor-confirmed hardware inventory
+
+| Resource | ESP32-C5-Touch-LCD-3.5-C (SKU 35419) | CYM impact |
 |---|---|---|
-| SoC/module | ESP32-C5-WROOM-1U with external FPC dual-band antenna | Shared ESP32-C5 CYM application, 2.4/5 GHz Wi-Fi, BLE 5, and IEEE 802.15.4 remain applicable |
-| Memory | 32 MB flash, 8 MB PSRAM | Supports CYM and partial LVGL draw buffers |
-| Display | ST7796, SPI, 320×480 IPS | Dedicated panel initialization, geometry, rotations, and throughput testing |
-| Touch | FT6336 capacitive touch, I2C | Dedicated touch backend and orientation transforms |
-| Power | AXP2101 PMIC and rechargeable-battery support | Dedicated rail, charge, battery, backlight, PWR-button, and shutdown handling |
-| Helper controller | CH32V006 I/O expander | Architecturally similar to WS-C5-28's helper MCU, but its protocol must be verified independently |
-| Storage | TF/microSD slot | Bus mapping and safe board-specific rate require C5 source/hardware proof |
-| Sensors | QMI8658 IMU, PCF85063 RTC, SHTC3 temperature/humidity | Enabled individually after bus and hardware verification |
-| Audio | ES8311 codec, NS4150B amplifier, microphone and speaker connector | Kept gated until mapped and tested |
-| Camera | BF3901 fitted on SKU 35419 | Camera pin ownership must be conflict-free even if CYM does not initially enable the camera |
-| Expansion | 32-pin 2.54 mm header with UART and I2C | The UART header is the intended CYM GPS connection |
+| Module | ESP32-C5-WROOM-1U, external FPC dual-band antenna | Reuse the ESP32-C5 application and radio stack |
+| Memory | 32 MB flash, 8 MB PSRAM | Sufficient for CYM and partial LVGL draw buffers |
+| LCD | 3.5-inch IPS, 320×480, SPI, ST7796 | New panel initialization, geometry, rotation, and throughput qualification |
+| Touch | FT6336 capacitive touch over I2C | New board-specific touch backend and coordinate transforms |
+| Power | AXP2101 PMIC, rechargeable 3.7 V battery support | New power sequencing, battery, backlight, and shutdown handling |
+| Helper MCU | CH32V006 I/O expander | Reuse the CYM expander abstraction concept, but not WS-C5-28's CH32V003 protocol without evidence |
+| Storage | TF/microSD slot | Exact bus and chip-select must come from the C5 schematic/BSP |
+| Sensors | QMI8658 IMU, PCF85063 RTC, SHTC3 temperature/humidity | Familiar peripherals, enabled only after board-specific bus verification |
+| Audio | ES8311 codec, NS4150B amplifier, microphone and speaker connector | Keep capability gated until pin map and hardware tests are complete |
+| Camera | BF3901 fitted on SKU 35419 | Record pin ownership and prevent conflicts even when CYM does not initialize the camera |
+| Expansion | 32-pin 2.54 mm female header with GPIO/UART/I2C labels | Six native GPIO routes are not connected to J3 on the continuity-tested assembly; labels are not proof of usable connections |
+| Controls | RESET, BOOT, and programmable PWR buttons | Board-specific button and PMIC behavior |
 
-The 320×480 panel contains twice the pixels of a 240×320 panel. One RGB565 full-screen image is 307,200 bytes, so the design retains partial DMA-capable LVGL buffers rather than depending on two full-screen buffers.
+A 320×480 RGB565 full-screen image is 307,200 bytes. The panel has twice the pixels of a 240×320 display, so CYM should retain partial DMA-capable LVGL draw buffers rather than require two full-screen buffers.
 
-## What makes it different from WS-C5-28
+## Visible expansion-header labels
 
-WS-C5-28 uses a 240×320 ST7789 display, CST3530 touch, and CH32V003 helper controller. The planned WS-C5-35 uses a 320×480 ST7796 display, FT6336 touch, AXP2101 PMIC, and CH32V006 helper controller. It therefore gets a separate board identifier, pin profile, controller backends, package, manifest, and eventual web-flasher entry.
+Waveshare's order-page board label shows these external signal names:[1]
 
-The shared ESP32-C5 application, radio features, capture formats, menus, and feature screens will remain common. Board-specific behavior will remain behind `board_hal` so existing released firmware is not changed by assumptions made for this board.
+- `5V`, `G`, `SWD`, several `NC` positions
+- ESP-side labels `0`, `1`, `9`, `28`, and `ADC`
+- `SCL`, `SDA`, `TX`, `RX`
+- `BAT`, `RST`, `PWR`, `3V3`, and ground
+- helper-controller labels `E8` through `E15`
 
-## GPS and expansion header
+These are printed signal labels, not proof of electrical availability. The continuity-tested routing warning above supersedes the earlier assumption that TX/RX labels guaranteed an external GPS connection. Check the exact assembly before using any native-GPIO header position.
 
-Waveshare's order-page board label shows external `TX`, `RX`, `SCL`, `SDA`, power, ground, GPIO/ADC, reset/power, and `E8`–`E15` helper-controller signals.[1] This confirms that UART GPS must remain available on the new board.
+## Evidence collected from vendor BSP
 
-The order page does not state the ESP32 GPIO numbers behind TX/RX. The board profile will use the exact C5 schematic/BSP or measurements from Jim's board. WS-C5-28's GPIO11/GPIO12 assignment will not be copied by assumption.
+Pin definitions, CH32V006 protocol, ST7796 init, and FT6336 touch were taken from the vendor ESP-IDF BSP repo (commit `04e6134cf3e37309b2bec9915189efeace1161bc`). The following are now resolved:
 
-## Arrival and acceptance plan
+1. ST7796 SPI pins: MOSI=7, MISO=2, SCK=6, CS=8, DC=5, RST via IO expander (PIN_1), PCLK=60 MHz.
+2. FT6336 I2C address 0x38, INT=GPIO3, RST via IO expander (PIN_0).
+3. AXP2101 I2C address 0x34.
+4. CH32V006 IO expander at I2C 0x24 (16-bit LE register protocol).
+5. TF-card SPI CS=GPIO9, sharing SPI2_HOST with LCD.
+6. I2C bus: SDA=GPIO27, SCL=GPIO26.
 
-Before implementation, preserve the official C5 schematic/BSP, exact SKU/PCB revision, GPIO ownership, CH32V006 protocol, AXP2101 rails, and controller initialization data. Then qualify:
+Still pending physical hardware validation:
 
-1. USB flashing, RESET, BOOT, PWR, and cold boot.
-2. ST7796 colors, clipping, full-screen operation, redraw timing, and all four rotations.
-3. FT6336 touch accuracy and all four orientation transforms.
-4. Classic and Modern navigation and representative 320×480 feature screens.
-5. TF-card read/write/remount and capture persistence.
-6. External UART GPS at the board header.
-7. 2.4/5 GHz Wi-Fi, BLE, IEEE 802.15.4, and ESP-NOW.
-8. AXP2101 battery/charge/backlight/shutdown and USB/battery transitions.
-9. RTC, IMU, SHTC3, audio, and camera coexistence before enabling each capability.
-10. Reboot/power-cycle testing and a bounded stability soak.
+1. PCB revision confirmation on Jim's SKU 35419 unit.
+2. A usable external GPS transport: native J3 UART routes are disconnected on the tested unit; the proposed I2C/UART bridge remains unqualified.
+3. Camera, audio, sensor, USB, and expansion-header pin ownership and conflicts.
+4. Whether camera and non-camera SKUs use one electrically identical base PCB.
 
-The complete engineering sequence is tracked in the CYM repository at `docs/superpowers/plans/2026-09-27-waveshare-c5-touch-lcd-35-support.md`. Compilation alone will not qualify the board.
+## CYM architecture (implemented)
+
+- Distinct Kconfig/build target: `CONFIG_BOARD_WS_C5_35` in `ESP32C5/components/board_hal/Kconfig`.
+- Dedicated board profile: `ESP32C5/components/board_hal/include/boards/ws_c5_35.h`.
+- Dedicated board adapter: `ESP32C5/main/ws_c5_35_port.c` (display, touch, backlight, IO expander).
+- Local FT6336 component: `ESP32C5/components/esp_lcd_touch_ft6336/`.
+- Local IDF-6-compatible copy of `espressif/esp_lcd_st7796 1.0.0`, retaining its Apache-2.0 license and vendor initialization table.
+- Packaging: `ESP32C5/binaries-ws-c5-35/`, manifest `ESP32C5/docs/manifest.ws-c5-35.json`.
+- Web flasher: beta-only entry visible with `?beta=1`.
+- Build: `make ws-c5-35` or `scripts/build.sh ws-c5-35`.
+
+## Hardware acceptance checklist
+
+Support is not complete until Jim's SKU 35419 unit passes:
+
+- exact SKU/PCB-revision record and cold-boot baseline
+- USB flashing, reset, BOOT, and PWR behavior
+- display initialization, colors, clipping, full-screen clears, all four orientations, and bounded redraw timing
+- FT6336 touch accuracy and all four orientation transforms
+- Classic and Modern navigation, including representative full-screen feature views
+- TF-card mount, read, write, remount, and capture-file persistence
+- external GPS through an electrically verified transport; native J3 UART is unavailable on the tested assembly
+- 2.4 GHz and 5 GHz Wi-Fi, BLE, IEEE 802.15.4, and ESP-NOW behavior
+- AXP2101 battery telemetry, charging, backlight, shutdown, and USB/battery transitions
+- RTC, IMU, temperature/humidity, audio, and camera conflict checks before enabling each capability
+- repeated reboot/power-cycle and bounded soak with heap, DMA, task, and LVGL timing observations
+
+Compilation alone is never physical qualification.
 
 ## Sources
 
 [1] https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419
 [2] https://docs.waveshare.com/ESP32-C5-Touch-LCD-3.5
+[3] https://docs.espressif.com/projects/esp-idf/en/stable/esp32c5/api-reference/peripherals/gpio.html
+[4] https://docs.espressif.com/projects/esptool/en/latest/esp32c5/advanced-topics/boot-mode-selection.html

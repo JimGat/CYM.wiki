@@ -88,17 +88,19 @@ Waveshare's own ESP32-C5 touch board — on par with NM-CYD-C5's core feature se
 
 ---
 
-### Waveshare ESP32-C5-Touch-LCD-3.5 — Coming Soon
+### Waveshare ESP32-C5-Touch-LCD-3.5 — J3 Routing Warning
 
-A dedicated CYM port is planned for Waveshare's 320×480 ESP32-C5 board. Jim has ordered **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C**, which includes the BF3901 camera and a 3.7 V lithium battery. The board is not currently supported and must not be flashed with the WS-C5-28 image.
+A dedicated `ws-c5-35` CYM target and web-flasher entry are available. Use its own image, never the WS-C5-28 image. Jim's **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C** includes the BF3901 camera and battery; display/touch and RTC have been owner-tested, but do not buy it assuming the printed J3 UART/GPIO labels are usable native GPIO connections.
+
+**Continuity test, 2026-10-13:** GPIO0, GPIO1, GPIO11, GPIO12, GPIO9 and GPIO4 do not connect to rear J3 on the tested assembly. The selection links route them to onboard components. Native J3 UART GPS is consequently unavailable on that assembly. Other revisions/populations require their own continuity checks.
 
 | Where | Link |
 |---|---|
 | Official order page for SKU 35419 | [Waveshare ESP32-C5-Touch-LCD-3.5-C](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419) |
 | Board documentation | [Waveshare documentation](https://docs.waveshare.com/ESP32-C5-Touch-LCD-3.5) |
-| CYM port status and arrival checklist | [WS-C5-35 Coming Soon](Waveshare-C5-35-Coming-Soon) |
+| CYM qualification, resistor table and PCB photograph | [WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon) |
 
-The planned target uses its own ST7796, FT6336, AXP2101, CH32V006, pin-map, package, and eventual web-flasher entry. Its exposed UART header is reserved for board-specific GPS support once the exact C5 GPIO map is verified.
+An external buffered UART-to-I2C bridge is a proposed GPS workaround, not current CYM functionality. GPIO28 is input/output-capable at the chip but is also BOOT; its J3 route and external RX suitability remain unverified.
 
 ---
 
