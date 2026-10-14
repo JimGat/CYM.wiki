@@ -16,12 +16,14 @@ CYM-NM28C5 is a pocket-sized WiFi 6 + BLE security toolkit and RF research platf
 | **Classic CYD** (ESP32-2432S028R) | ✅ Supported | WiFi 2.4 GHz only (original single-core ESP32, no WiFi 6/5 GHz), BLE, ESP-NOW, wardriving (no GPS — GPIO conflict with SPI on this board). No 802.15.4, no [Screen Orientation](Screen-Orientation)/landscape mode. NM-RF-HAT reachable via an SD Card Shim — see [Classic CYD Support](Classic-CYD-Support). |
 | **[Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8)** (WS-C5-28) | ✅ Supported | On par with NM-CYD-C5's core feature set (WiFi 6, BLE 5, 802.15.4, ESP-NOW, GPS wardriving), plus onboard IMU, temp/humidity, RTC, and audio codec — see [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support). |
 | **[C5Lab Pancake DIY](https://github.com/C5Lab/pancake)** (`pancake-c5`) | 🧪 **Development channel only; not stable; remote hardware qualification pending** | Dedicated shared-firmware profile for the 3.5-inch 480×320 capacitive-touch DIY build. Available only from the development channel (`?beta=1`). Dedicated to D3h420, Janek, and OyczE — see [Pancake-C5 DIY — Development Channel](Pancake-C5). |
-| **[Waveshare ESP32-C5-Touch-LCD-3.5](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419)** (`ws-c5-35`) | Dedicated CYM target; display/touch/RTC owner-tested; peripheral qualification limited | SKU 35419 has continuity-confirmed missing native J3 routes for GPIO0/1/11/12/9/4. Native header GPS is unavailable on this tested assembly. See [WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon). |
+| **[Waveshare ESP32-C5-Touch-LCD-3.5](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419)** (`ws-c5-35`) | ✅ Stable v3.0.0; display/touch/RTC and GPIO28 GPS LOCK owner-tested; peripheral qualification limited | SKU 35419 has continuity-confirmed missing native J3 routes for GPIO0/1/11/12/9/4. GPIO11/12 UART-labelled routes are unavailable; owner-confirmed GPS LOCK uses the WS-C5-35-only UART1 RX=GPIO28 / TX-disabled exception at 9600 baud. See [WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon). |
 | **[Hosyond ESP32-S3 2.8-inch](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ILI9341V 240×320 SPI, FT6336G touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
 | **[Hosyond ESP32-S3 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display)** (`hosyond-s3-35`) | ✅ Released in v2.15.34; web-flasher supported | Full shared CYM application on ESP32-S3 N16R8 with ST77922 320×480 QSPI/TDDI, 8 MB OPI PSRAM, capacitive touch, 2.4-GHz Wi-Fi and BLE. Display/touch, both menu layouts, and Deauth Harvest were physically exercised; SD, RGB, battery ADC, UART GPS, broader radio coverage, and bounded soak remain pending qualification. |
 | **[Hosyond ESP32-S3 4.0-inch](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ST7796S 320×480 SPI, FT6336U touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
+| **HackerBox Amberjack 0131 CYD** (`hackerbox-cyd`) | ✅ Stable v3.0.0; dedicated display/touch profile | Select the exact HackerBox build, not the generic Classic CYD image. Display and touch calibration owner-tested; peripheral qualification remains board-specific. |
+| **Waveshare ESP32-S3-Touch-LCD-5B** (`ws-s3-5b`) | 🧪 Development channel only; not stable | Experimental 1024×600 RGB/capacitive-touch target with PCF85063 RTC support. No verified GPS UART; hardware qualification pending. Opt in with `?beta=1`. |
 
-See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. All four released boards are selectable in the normal [web flasher](https://jimgat.github.io/CYM/); Pancake-C5 is not a Stable target and remains available only through the Development-channel `?beta=1` selector until physical qualification.
+See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. All six released boards are selectable in the normal [web flasher](https://jimgat.github.io/CYM/) with Stable v3.0.0: NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. Pancake-C5 and WS-S3-5B remain Development-only experimental targets under `?beta=1`; build success is not physical qualification.
 
 ---
 
@@ -127,7 +129,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 | [Classic CYD Support](Classic-CYD-Support) | ESP32-2432S028R (CYD2USB) — what works, what's absent, buffer reductions, dual-core advantage, flash instructions |
 | [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support) | ESP32-C5-Touch-LCD-2.8 — hardware differences, battery-backed RTC, RF-HAT wiring, and flash instructions |
 | [Pancake-C5 DIY — Development Channel](Pancake-C5) | C5Lab 3.5-inch capacitive DIY target, pin map, beta flashing, dedication, and remote qualification checklist |
-| [Waveshare WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon) | Dedicated profile, continuity-tested J3 GPIO/UART limitations, selector links, GPIO28 caveat and proposed GPS bridge |
+| [Waveshare WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon) | Dedicated profile, owner-confirmed GPIO28 GPS LOCK exception, six continuity-tested unavailable J3 routes, Stable selector links and BOOT caveat |
 | [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) | 2.8/3.5/4.0-inch controller, bus, pin-map and development-status comparison |
 
 ### Hardware Add-ons
@@ -154,3 +156,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 ---
 
 ![DeeDee](images/DeeDee.png)
+
+## v3.0.0: off-grid amateur-radio Clock
+
+[Universal Clock](Universal-Clock) provides GPS-disciplined UTC, NTP server/client modes and a six-character Maidenhead grid-square readout for off-grid FT4/FT8 use. Qualified GPS-backed NTP advertises stratum 1; UART NMEA timing is not PPS-disciplined or a calibrated accuracy guarantee. See the guide for source/holdover limits.

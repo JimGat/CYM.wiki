@@ -77,3 +77,9 @@ Sources:
 [2] https://www.nxp.com/docs/en/data-sheet/PCF85063A.pdf — NXP PCF85063A data sheet
 [3] https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main.html — WSJT-X User Guide
 [4] https://docs.waveshare.com/ESP32-C5-Touch-LCD-2.8 — Waveshare ESP32-C5-Touch-LCD-2.8 documentation
+
+## v3.0.0: off-grid Clock and grid-square readout
+
+Developed especially for off-grid amateur radio, Clock provides NTP server and NTP client modes, GPS-disciplined UTC, and a six-character Maidenhead grid-square readout calculated locally from a live GPS fix. GPS-backed NTP advertises stratum 1, but UART NMEA timing is not PPS-disciplined or a calibrated near-Stratum-1 accuracy guarantee. The conservative GPS allowance remains ±500 ms. Use source age, reliability and uncertainty as your operating indicators.
+
+The release-board set is NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. WS-C5-35 has owner-confirmed GPS LOCK using GPIO28 RX only at 9600 baud; see [its wiring exception](Waveshare-C5-35-Coming-Soon).
