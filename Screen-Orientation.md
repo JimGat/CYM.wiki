@@ -1,16 +1,18 @@
 # Screen Orientation (Landscape Mode)
 
-**Released support: NM-CYD-C5 and WS-C5-28 only — not available on Classic CYD. Hosyond ESP32-S3 orientation remains planned and must be validated independently on each display/touch controller.** CYM can now run in any of four screen orientations — portrait (default), landscape, portrait flipped, and landscape flipped — with dozens of screens redesigned specifically for landscape use. Developed by co-developer **[@birolt29](https://github.com/birolt29)** over 75+ build/test cycles across every menu in the firmware, for NM-CYD-C5; extended to WS-C5-28 in v2.15.01 on the strength of both boards sharing an identical 240×320 ST7789 panel and touch driver contract.
+> Included in Stable v3.0.7, refreshing the existing v3.0.0 release.
 
-> **WS-C5-28 note:** confirmed working on physical WS-C5-28 hardware — touch and layout both rotate correctly. (One landscape layout bug found during that testing, the GPS Info card clipping its bottom row on both boards, was fixed in v2.15.02.)
+NM-CYD-C5 and WS-C5-28/35 retain their existing orientation support. Stable v3.0.7 includes the v3.0.4 addition of **Classic CYD** via Patch #10 from co-developer [@birolt29](https://github.com/birolt29), plus a narrow **HackerBox-CYD extension**. The contributor reports render, touch, recalibration and WiFi-scan heap checks on Classic at all four angles. He deliberately excluded HackerBox because he lacks its hardware. Jim subsequently reported that both v3.0.4 builds check out, accepting Classic and HackerBox landscape. This does not establish new heap measurements or explicit completion of every detailed checklist item.
 
-> **Classic CYD does not support Screen Orientation**, and there's no near-term plan to add it. Its ILI9341 panel already needs a board-specific `swap_xy` + mirror transform just to display correctly in native portrait, and its XPT2046 touch runs over software-bit-banged SPI on a separate dedicated bus rather than the shared hardware-SPI setup NM-CYD-C5/WS-C5-28 use — layering LVGL rotation on top of that combination hasn't been attempted or verified. See [Classic CYD Support](Classic-CYD-Support) for the full list of Classic-CYD-specific limitations.
+HackerBox retains its existing panel reflection, BGR color order, native touch solver and separate calibration storage. LVGL software rotation sits above those native mappings; no second touch rotation or panel transform change is added. Landscape uses a temporary LVGL rotation buffer, so measure heap under real workload rather than assuming universal headroom.
+
+Use the [orientation operator checklist](https://github.com/JimGat/CYM/blob/main/docs/testing/landscape-v3.0.4.md) on both boards, both layouts and all four angles. The historical screenshot gallery below illustrates the existing shared layouts, not newly measured HackerBox results.
 
 ---
 
 ## How to enable it
 
-1. Go to **Settings → Screen**.
+1. Classic layout: **Settings → Screen**. Modern layout: **Tools → Settings → Screen**.
 2. Under **Orientation**, pick one of:
    - `0 Portrait` (default)
    - `90 Landscape`
@@ -18,11 +20,11 @@
    - `270 Landscape flipped`
 3. Tap **Save**.
 
-The device reboots into the new orientation. This is deliberate: every screen is sized from the live display resolution at build time, so a reboot guarantees every screen — including ones you haven't opened yet this session — is laid out correctly for the new orientation from the first frame. A live in-place rotate would leave already-built screens holding stale portrait-sized layouts until you navigated away and back.
+The device saves the setting and reboots so screens are recreated using the new logical dimensions. Check representative lists, keyboards and overlays on the actual board; reboot alone is not a guarantee that every layout has been physically qualified.
 
 The setting is saved to NVS and persists across reboots and firmware updates.
 
-> On NM-CYD-C5, touch calibration always runs in native portrait, regardless of your chosen orientation, and automatically restores your orientation afterward — the calibration math is fixed to the physical 240×320 panel, so rotation needs no separate calibration step. WS-C5-28's capacitive CST3530 touch needs no calibration at all, at any orientation.
+> On NM-CYD-C5, Classic CYD and HackerBox-CYD, resistive touch calibration forces native portrait and restores the chosen orientation on completion or timeout. The stored calibration remains native. Capacitive WS-C5-28/35 touch needs no such calibration.
 
 ---
 
@@ -90,4 +92,4 @@ Alongside the orientation work, this patch (v2.15.00) fixed several standing bug
 
 ---
 
-*Screen orientation and all screens on this page were developed and tested by co-developer [@birolt29](https://github.com/birolt29). See [Contributors](Contributors) for the full list of people who've helped build CYM.*
+*The original orientation implementation and screen gallery were developed and tested by co-developer [@birolt29](https://github.com/birolt29). See [Contributors](Contributors) for the full list of people who've helped build CYM.*

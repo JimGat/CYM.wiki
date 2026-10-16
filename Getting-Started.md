@@ -2,7 +2,7 @@
 
 This page covers everything a first-time user needs to get CYM running correctly: flashing the firmware, setting up the SD card, understanding touch behavior, enabling the RF-HAT, and wiring a GPS module.
 
-CYM currently releases on four boards — see [Supported Hardware](Home#supported-hardware). This guide is written around **NM-CYD-C5** (the primary/preferred board); most of it applies to NM-CYD-C5, Classic CYD, WS-C5-28, and the released Hosyond ES3C35P 3.5-inch target. The Waveshare ESP32-C5-Touch-LCD-3.5 (`ws-c5-35`) is [Coming Soon](Waveshare-C5-35-Coming-Soon), but is not yet supported and has no CYM image or web-flasher entry. The Hosyond 2.8-inch and 4.0-inch variants remain development targets; see [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family). The resistive-touch section (§3) is NM-CYD-C5 / Classic CYD only—Waveshare and ES3C35P use capacitive touch—and RF-HAT enablement (§4) remains board-specific.
+CYM now releases six boards: NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. Select the exact board and **Stable v3.0.7** in the [Web Flasher](https://jimgat.github.io/CYM/). Pancake-C5 and WS-S3-5B remain Development-only; Hosyond 2.8-inch/4.0-inch ports remain planned. Board-specific touch, GPS and RF-HAT wiring still apply; see [Supported Hardware](Home#supported-hardware).
 
 ---
 
@@ -243,3 +243,12 @@ Both are passive — they only receive, never transmit.
 Wardrive lives on the **main home screen** (not under WiFi Attacks). It is a passive collection tool — the radio listens, it never transmits or deauthenticates. All data is logged to the SD card and can be uploaded to WiGLE or WDG Wars.
 
 See the [Wardriving & Geolocation](Wardriving) wiki page for full details.
+
+
+## Stable v3.0.7 upgrade and provisioning safeguards
+
+The existing v3.0.0 release downloads are refreshed to v3.0.7. Check the displayed application version and exact board profile. For settings preservation, use an application-only image at `0x10000` only with a matching installed partition layout and erase-all disabled. Full combined images at `0x0000` can overwrite NVS/PHY/settings even with erase-all disabled; back up first.
+
+See [SD Provisioning](SD-Provisioning): PSRAM and no-PSRAM devices can explicitly start normal additive provisioning. Failed resource reservation shows manual guidance rather than claiming success. Format + Provision remains destructive and requires two confirmations.
+
+WS-C5-35 Go Dark wake is touch-only: hold the screen continuously for five seconds, then release. GPIO28 remains GPS RX; do not use the physical BOOT button as an application control.

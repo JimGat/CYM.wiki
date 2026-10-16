@@ -2,7 +2,7 @@
 
 Owner-tested display/touch, battery acquisition, RTC synchronization/reboot holdover, and GPS LOCK using the WS-C5-35-only GPIO28 receive route. Battery percentage accuracy and additional peripherals remain unqualified.
 
-CYM support for the **Waveshare ESP32-C5-Touch-LCD-3.5** exists as a dedicated board target (`ws-c5-35`). A dedicated binary and web-flasher entry are available in the normal board selector; select Stable for v3.0.0. This build must not be flashed with the existing WS-C5-28 image — and vice versa.
+CYM support for the **Waveshare ESP32-C5-Touch-LCD-3.5** exists as a dedicated board target (`ws-c5-35`). A dedicated binary and web-flasher entry are available in the normal board selector; select Stable for v3.0.7 (the existing v3.0.0 release refresh). This build must not be flashed with the existing WS-C5-28 image — and vice versa.
 
 Jim's ordered unit is **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C**, the version supplied with the BF3901 camera and a 3.7 V lithium battery.[1] The unit has arrived and Jim has completed the display/touch and RTC tests described above.
 

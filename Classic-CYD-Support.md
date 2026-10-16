@@ -25,7 +25,7 @@ Without the shim, the RF-HAT features are unavailable. The standard `CYM-CYD2USB
 | LED | WS2812 NeoPixel (GPIO 27) | Common-anode RGB (GPIO 4/16/17) |
 | RF expansion | NM-RF-HAT via FPC2 connector | NM-RF-HAT via **SD Card Shim** |
 | Vibrator | Yes (SC8002B amp + ERM motor) | **No** |
-| GPS | LP-UART (GPIO 4/5) | **Pin conflict — not usable** |
+| GPS | LP-UART (GPIO 4/5) | RX-only P3 route: GPS TX→GPIO1; GPS RX disconnected |
 | SD card | Shared SPI bus (with display + touch) | HSPI bus (repurposed via shim for RF-HAT) |
 
 ---
@@ -53,12 +53,12 @@ These features are absent due to missing hardware — no firmware workaround exi
 | **5 GHz WiFi scanning / wardriving** | ESP32-WROOM-32 is 2.4 GHz only |
 | **Zigbee / Thread scout** | No 802.15.4 radio on ESP32 |
 | **Haptic feedback** | No vibrator motor or amp |
-| **GPS** | GPIO conflict with SPI bus pins on Classic CYD |
-| **Screen Orientation (landscape mode)** | Not supported on Classic CYD, by design — see note below |
 
-### Note: Screen Orientation is not supported on Classic CYD
+### Screen Orientation is included in Stable v3.0.7
 
-[Screen Orientation](Screen-Orientation) (landscape/portrait/flipped, Settings → Screen → Orientation) is available on **NM-CYD-C5** and **WS-C5-28** only — the Classic CYD does not have this feature and there is no plan to add it in the near term. This isn't a missing-hardware limitation the way 5 GHz or GPS are: it's that Classic CYD's ILI9341 panel already needs a board-specific `swap_xy` + mirror MADCTL transform just to display correctly in native portrait (see the Hardware Overview table above — different panel driver than NM-CYD-C5/WS-C5-28's ST7789), and its XPT2046 touch runs over software-bit-banged SPI on its own dedicated bus rather than the shared hardware-SPI setup the other two boards use. Layering LVGL's software rotation on top of that would need its own verification pass, which hasn't been done. If you want landscape mode on Classic CYD, open an issue — it's not ruled out, just not implemented.
+[Screen Orientation](Screen-Orientation) supports 0°/90°/180°/270° via Settings → Screen (Modern: Tools → Settings). Co-developer **@birolt29** supplied Classic support in Patch #10; Jim accepted the Classic and HackerBox landscape builds. Native panel and touch-calibration mappings are preserved. Separate all-angle workload and heap measurements remain qualification tasks.
+
+See [SD Provisioning](SD-Provisioning) for checked automatic setup on no-PSRAM boards and manual fallback. Normal validation preserves existing files; formatting requires both destructive confirmations.
 
 ---
 
@@ -145,6 +145,6 @@ Same as NM-CYD-C5. All captures go to `/sdcard/lab/<feature>/`. With the SD Card
 
 ## Known Issues
 
-- **GPS is not available.** GPIO conflict with SPI pins.
+- **GPS uses RX-only P3 routing.** GPS TX→GPIO1, GPS RX disconnected; primary USB-C stays the programming/debug path. See the [wiring guide](https://github.com/JimGat/CYM/blob/main/docs/hardware/classic-cyd-gps.md).
 - **Battery level indicator** shows nothing — no usable battery ADC pin configuration.
 - The RGB LED is a **common-anode** discrete LED (GPIO 4/16/17, active-LOW), not a WS2812. Behavior from the user perspective is the same.
