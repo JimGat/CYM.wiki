@@ -170,7 +170,20 @@ Any small 3 V ERM coin or cylinder vibrator motor. Requires a small diode circui
 
 ![Dexters Lab Splash](images/DextersLab_Splash.png)
 
-Three community-designed enclosures fit the full NM-CYD-C5 + NM-RF-HAT stack.
+### Official CYM Cases — co-developer @birolt29
+
+[Models, photos and EN / DE / TR manuals](Official-Cases) for the six official packages, including these dedicated **NerdMiner / NMTech NM-RF-HAT** designs:
+
+| Official RF-HAT case | Source | Design |
+|---|---|---|
+| **NM-CYD-C5 + NM-RF-HAT** | [Thingiverse 7423169](https://www.thingiverse.com/thing:7423169) | Battery, GPS and front rotary module selector; revision 1 |
+| **Classic CYD / 2432S028R + NM-RF-HAT** | [Thingiverse 7423179](https://www.thingiverse.com/thing:7423179) | Battery, GPS and front rotary module selector; revision 2 |
+
+These three-part designs include a front rotary module selector, battery and GPS accommodation. Read the exact package manual before changing DIP-switch wiring or power connections. Original @birolt29 / @alen29 credits and CC BY-NC-ND 4.0 terms apply.
+
+### Alternative community cases
+
+Three earlier community-designed enclosures are also available for the NM-CYD-C5 + NM-RF-HAT stack.
 
 | Case | Link | Notes |
 |------|------|-------|
@@ -178,7 +191,7 @@ Three community-designed enclosures fit the full NM-CYD-C5 + NM-RF-HAT stack.
 | **Printables** — Magnetic lid | [printables.com/model/1638712](https://www.printables.com/model/1638712-cyd-nm-rf-hat-enclosure-case-magnetic-6x2mm-magnet) | 6×2 mm magnets; clean look; DIP switches internal |
 | **Thingiverse** — Community favorite | [thingiverse.com/thing:7305463](https://www.thingiverse.com/thing:7305463) | DIP switches accessible from exterior — best for frequent module switching |
 
-> **Tip:** If you switch RF modules often (DIP 1–5), the Thingiverse case is the only one with external DIP switch access. For the other two cases, consider soldering short extension wires to the switch pads and mounting a panel-mount DIP switch externally before printing.
+> **Tip:** If you switch RF modules often (DIP 1–5), among these three alternatives, the Thingiverse 7305463 case provides external DIP switch access; the official RF-HAT designs above instead use a front rotary selector. For the other two cases, consider soldering short extension wires to the switch pads and mounting a panel-mount DIP switch externally before printing.
 
 ---
 

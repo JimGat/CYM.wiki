@@ -115,6 +115,7 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 |------|---------------|
 | [Getting Started](Getting-Started) | **First-time setup** — touch calibration, resistive touch + red dot, SD card layout, RF-HAT enablement, GPS wiring |
 | [Where To Get It](Where-To-Get-It) | Board, RF-HAT, GPS, cases, web flasher, manual flash |
+| [Official CYM Cases](Official-Cases) | @birolt29’s six case packages, including NM-CYD-C5 and Classic CYD NM-RF-HAT designs; photos, STL/3MF and EN/DE/TR manuals |
 | [Support & Community](Support-and-Community) | [LAB5 Discord](https://discord.gg/Vuq2SmCbk5), GitHub, contributing, credits |
 
 ### Quick Reference
