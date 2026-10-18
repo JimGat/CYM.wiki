@@ -1,5 +1,15 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development USB UI control — v3.0.19
+
+Normal console-capable Development firmware includes [FSD remote USB UI](FSD-Remote-USB-UI),
+co-developed by **@birolt29**. One maintained Python script, explicit USB-C/115200
+ports, reviewed menu-only PC routes, framed screenshots and continuous raw logs.
+Classic CYD/HackerBox remain console-none. Manual commands can start radio tools;
+GPS/NMEA passthrough is not implemented. Hardware/native Windows checks remain
+pending; this is not a Stable publication announcement.
+
+
 **Stable firmware refresh:** the existing [v3.0.0 release](https://github.com/JimGat/CYM/releases/tag/v3.0.0) now ships **v3.0.7** firmware. The [Stable Web Flasher](https://jimgat.github.io/CYM/) installs v3.0.7 with focused memory-pressure corrections, Classic/HackerBox [Screen Orientation](Screen-Orientation), checked [SD provisioning](SD-Provisioning) with or without PSRAM, and WS-C5-35 touch-only Go Dark recovery. The announcement URL, original tag and download filenames remain intact. Co-developer **@birolt29** retains credit for Patches #10 and #11. See the release notes for exact source provenance and board-specific qualification limits.
 
 ![CYM Logo](images/CYM_Dexter_Logo.png)
