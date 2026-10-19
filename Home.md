@@ -169,3 +169,5 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 ## v3.0.0: off-grid amateur-radio Clock
 
 [Universal Clock](Universal-Clock) provides GPS-disciplined UTC, NTP server/client modes and a six-character Maidenhead grid-square readout for off-grid FT4/FT8 use. Qualified GPS-backed NTP advertises stratum 1; UART NMEA timing is not PPS-disciplined or a calibrated accuracy guarantee. See the guide for source/holdover limits.
+
+- [Classic USB Debug — Development v3.0.28; GPS unplug required](Classic-USB-Debug)

@@ -10,3 +10,5 @@
 - [Classic CYD Support](Classic-CYD-Support)
 - [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support)
 - [Pancake-C5 — Development](Pancake-C5)
+
+- [Classic USB Debug — Development v3.0.28; GPS unplug required](Classic-USB-Debug)
