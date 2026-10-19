@@ -8,15 +8,15 @@ Everything you need to build and flash a Cheap Yellow Monster.
 
 ## Flash the Firmware (Easiest Start)
 
-No toolchain needed. Plug in a released board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM currently supports four release boards—see [Supported Hardware](Home#supported-hardware). The Hosyond ES3C35P 3.5-inch is available directly in the flasher; the 2.8-inch and 4.0-inch Hosyond variants remain development targets.
+No toolchain needed. Plug in a released board via USB-C (or USB, on Classic CYD) and flash directly from your browser. CYM currently supports six release boards—see [Supported Hardware](Home#supported-hardware). The Hosyond ES3C35P 3.5-inch is available directly in the flasher; the 2.8-inch and 4.0-inch Hosyond variants remain development targets.
 
 ### [⚡ CYM Web Flasher — jimgat.github.io/CYM](https://jimgat.github.io/CYM/)
 
 ![CYM Web Flasher](images/deedee_flasher.png)
 
 - Works in Chrome and Edge (Web Serial API required)
-- **Board** selector: NM-CYD-C5, Classic CYD, Waveshare WS-C5-28, or Hosyond ES3C35P 3.5-inch
-- **Stable** tab: latest released firmware from `main`
+- **Board** selector: NM-CYD-C5, Classic CYD, HackerBox CYD, Waveshare WS-C5-28, Waveshare WS-C5-35, or Hosyond ES3C35P 3.5-inch
+- **Stable** tab: v3.0.27 from `main`; experimental targets remain Development-only
 - **Dev** tab: latest test build from `Jimgat_Dev` branch — new features first
 - No drivers needed on Linux or Mac; Windows may require the [CP210x driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
 
@@ -27,28 +27,28 @@ All required binaries for every board are attached to every [GitHub Release](htt
 **NM-CYD-C5** (`--chip esp32c5`):
 ```bash
 esptool.py --chip esp32c5 --baud 460800 write_flash \
-  0x2000  bootloader.bin \
-  0x8000  partition-table.bin \
+  0x2000  bootloader-nm-cyd-c5.bin \
+  0x8000  partition-table-nm-cyd-c5.bin \
   0x10000 CYM-NM28C5.bin
 ```
 
 **Waveshare WS-C5-28** (`--chip esp32c5`):
 ```bash
 esptool.py --chip esp32c5 --baud 460800 write_flash \
-  0x2000  bootloader.bin \
-  0x8000  partition-table.bin \
+  0x2000  bootloader-ws-c5-28.bin \
+  0x8000  partition-table-ws-c5-28.bin \
   0x10000 CYM-WS-C5-28.bin
 ```
 
 **Classic CYD / CYD-2432S028** (`--chip esp32` — note the `0x1000` bootloader offset):
 ```bash
 esptool.py --chip esp32 --baud 460800 write_flash \
-  0x1000  bootloader.bin \
-  0x8000  partition-table.bin \
+  0x1000  bootloader-cyd-2432s028.bin \
+  0x8000  partition-table-cyd-2432s028.bin \
   0x10000 CYM-CYD-2432S028.bin
 ```
 
-Each board's `bootloader.bin` and `partition-table.bin` are board-specific — use the set from the same release/board, don't mix them. Alternatively, each release also has a merged `*-full.bin` per board (bootloader + partition table + firmware already combined) that flashes as a single file at `0x0000` with any flasher that accepts a full image.
+Release files `bootloader-<board-id>.bin` and `partition-table-<board-id>.bin` are board-specific — use the set from the same release/board, don't mix them. Alternatively, each release also has a merged `*-full.bin` per board (bootloader + partition table + firmware already combined) that flashes as a single file at `0x0000` with any flasher that accepts a full image. Full images can overwrite NVS even without erase-all. Routine settings-preserving updates require a matching layout and the app at `0x10000`, erase-all OFF. Read `RELEASE-INSTRUCTIONS.txt` and `SHA256SUMS` in the release.
 
 ---
 

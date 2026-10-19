@@ -1,11 +1,11 @@
-# FSD remote USB UI — Development v3.0.19
+# FSD remote USB UI — included in Stable v3.0.27
 
-FSD is included in **normal console-capable Development firmware**, not a separate
+FSD is included in **normal console-capable firmware**, not a separate
 test image. Co-developer **[@birolt29](https://github.com/birolt29)** contributed
 Patches #13 (Windows builds), #14 (Back navigation) and #15 (FSD and PC driver).
 The integration adds UI-owner dispatch, bounded request lifetime, strict framing
 and a fail-closed PC route policy. The single maintained PC script is
-[`tools/fsd.py`](https://github.com/JimGat/CYM/blob/57ee5387d58aa9c551cb1164c6de1fad3c06aeb2/tools/fsd.py), version **3.0.19**. Earlier supplied copies
+[`tools/fsd.py`](https://github.com/JimGat/CYM/blob/v3.0.27/tools/fsd.py), script version **3.0.19** (firmware v3.0.27). Earlier supplied copies
 are not the maintained protocol implementation.
 
 FSD exposes powerful local USB controls. Manual navigation/taps can start radio
@@ -218,4 +218,4 @@ does not forward NMEA, alter GPS UART routing or enable radio automation. UI
 observations such as clipping, tile size or a hardware-option gate belong in the
 backlog unless separately approved, not silent unrelated fixes in this patch.
 
-See the [memory impact and regression checklist](https://github.com/JimGat/CYM/blob/57ee5387d58aa9c551cb1164c6de1fad3c06aeb2/docs/operators/fsd-memory-impact-v3.0.19.md). The maintained bounded driver currently produces PNG/JSON/text artifacts; the original unrestricted menu sweep and GIF option are not part of these qualified suites.
+See the [memory impact and regression checklist](https://github.com/JimGat/CYM/blob/v3.0.27/docs/operators/fsd-memory-impact-v3.0.19.md). The maintained bounded driver currently produces PNG/JSON/text artifacts; the original unrestricted menu sweep and GIF option are not part of these qualified suites.

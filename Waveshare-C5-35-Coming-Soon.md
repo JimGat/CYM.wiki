@@ -2,11 +2,15 @@
 
 Owner-tested display/touch, battery acquisition, RTC synchronization/reboot holdover, and GPS LOCK using the WS-C5-35-only GPIO28 receive route. Battery percentage accuracy and additional peripherals remain unqualified.
 
-CYM support for the **Waveshare ESP32-C5-Touch-LCD-3.5** exists as a dedicated board target (`ws-c5-35`). A dedicated binary and web-flasher entry are available in the normal board selector; select Stable for v3.0.7 (the existing v3.0.0 release refresh). This build must not be flashed with the existing WS-C5-28 image — and vice versa.
+CYM support for the **Waveshare ESP32-C5-Touch-LCD-3.5** exists as a dedicated board target (`ws-c5-35`). A dedicated binary and web-flasher entry are available in the normal board selector; select Stable for v3.0.27. This build must not be flashed with the existing WS-C5-28 image — and vice versa.
 
 Jim's ordered unit is **SKU 35419 / ESP32-C5-Touch-LCD-3.5-C**, the version supplied with the BF3901 camera and a 3.7 V lithium battery.[1] The unit has arrived and Jim has completed the display/touch and RTC tests described above.
 
 The historical `Waveshare-C5-35-Coming-Soon` page address is retained for existing links; the board now has a dedicated CYM build. Peripheral qualification remains limited as described below.
+
+## Audio RTA and QR Decoder
+
+Stable v3.0.27 adds [Audio RTA](Audio-RTA) and [QR Decoder](QR-Decoder). Jim confirmed Gain pause and much faster RTA response with debug OFF. This is not acoustic calibration, complete camera recognition or long-soak qualification. Both tools are WS-C5-35-only, from Modern Tools & System and Classic Home.
 
 ## Vendor BSP reference
 
@@ -128,7 +132,7 @@ Still pending physical hardware validation:
 - Local FT6336 component: `ESP32C5/components/esp_lcd_touch_ft6336/`.
 - Local IDF-6-compatible copy of `espressif/esp_lcd_st7796 1.0.0`, retaining its Apache-2.0 license and vendor initialization table.
 - Packaging: `ESP32C5/binaries-ws-c5-35/`, manifest `ESP32C5/docs/manifest.ws-c5-35.json`.
-- Web flasher: WS-C5-35 is visible in the normal board selector; v3.0.0 is available in the Stable channel.
+- Web flasher: WS-C5-35 is visible in the normal board selector; v3.0.27 is available in the Stable channel.
 - Build: `make ws-c5-35` or `scripts/build.sh ws-c5-35`.
 
 ## Hardware acceptance checklist

@@ -2,7 +2,7 @@
 
 This page covers everything a first-time user needs to get CYM running correctly: flashing the firmware, setting up the SD card, understanding touch behavior, enabling the RF-HAT, and wiring a GPS module.
 
-CYM now releases six boards: NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. Select the exact board and **Stable v3.0.7** in the [Web Flasher](https://jimgat.github.io/CYM/). Pancake-C5 and WS-S3-5B remain Development-only; Hosyond 2.8-inch/4.0-inch ports remain planned. Board-specific touch, GPS and RF-HAT wiring still apply; see [Supported Hardware](Home#supported-hardware).
+CYM now releases six boards: NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. Select the exact board and **Stable v3.0.27** in the [Web Flasher](https://jimgat.github.io/CYM/). Pancake-C5 and WS-S3-5B remain Development-only; Hosyond 2.8-inch/4.0-inch ports remain planned. Board-specific touch, GPS and RF-HAT wiring still apply; see [Supported Hardware](Home#supported-hardware).
 
 ---
 
@@ -13,13 +13,15 @@ The fastest path is the web flasher — no toolchain required.
 ### [CYM Web Flasher](https://jimgat.github.io/CYM/)
 
 1. Open the flasher in Chrome or Edge (Web Serial API required).
-2. Pick a released board from the selector (NM-CYD-C5, Classic CYD, or Waveshare WS-C5-28) and plug it in via USB-C (or USB, on Classic CYD). Hosyond S3 boards are not selectable until their ports pass hardware qualification.
-3. Click **Connect**, select the port, click **Flash**.
+2. Pick the exact board: NM-CYD-C5, WS-C5-28, WS-C5-35, Classic CYD, HackerBox CYD or Hosyond ES3C35P 3.5-inch. Use its primary programming USB port. Pancake-C5/WS-S3-5B remain experimental; Hosyond 2.8-inch/4.0-inch are not released.
+3. Select **Stable v3.0.27**, click **Connect**, select the port. Routine update with matching partitions: **Quick Flash, Erase OFF**. Full merged images can overwrite NVS even without erase-all.
 4. When flashing completes, the board resets automatically.
 
 The **Stable** tab installs the latest release. The **Dev** tab installs the latest `Jimgat_Dev` build.
 
 ---
+
+For normal responsiveness use `debug off` and `debug status` on console-capable boards. Missing debug defaults OFF; saved ON persists. See [Audio RTA](Audio-RTA), [QR Decoder](QR-Decoder) and [FSD USB UI](FSD-Remote-USB-UI).
 
 ## 2. SD Card Setup
 
@@ -245,9 +247,9 @@ Wardrive lives on the **main home screen** (not under WiFi Attacks). It is a pas
 See the [Wardriving & Geolocation](Wardriving) wiki page for full details.
 
 
-## Stable v3.0.7 upgrade and provisioning safeguards
+## Stable v3.0.27 upgrade and provisioning safeguards
 
-The existing v3.0.0 release downloads are refreshed to v3.0.7. Check the displayed application version and exact board profile. For settings preservation, use an application-only image at `0x10000` only with a matching installed partition layout and erase-all disabled. Full combined images at `0x0000` can overwrite NVS/PHY/settings even with erase-all disabled; back up first.
+The new v3.0.27 release is current; the older v3.0.0 release retains its historical v3.0.7 refresh. Check the displayed application version and exact board profile. For settings preservation, use an application-only image at `0x10000` only with a matching installed partition layout and erase-all disabled. Full combined images at `0x0000` can overwrite NVS/PHY/settings even with erase-all disabled; back up first.
 
 See [SD Provisioning](SD-Provisioning): PSRAM and no-PSRAM devices can explicitly start normal additive provisioning. Failed resource reservation shows manual guidance rather than claiming success. Format + Provision remains destructive and requires two confirmations.
 
