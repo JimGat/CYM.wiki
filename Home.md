@@ -172,4 +172,4 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 
 - [Classic USB Debug — Development v3.0.28; GPS unplug required](Classic-USB-Debug)
 
-- [Bluetooth reliability v3.0.30 Development candidate and hardware checks](Bluetooth-Reliability) — includes Chameleon Ultra; hardware acceptance pending.
+- [Bluetooth reliability v3.0.31 Development candidate and hardware checks](Bluetooth-Reliability) — includes Chameleon Ultra; hardware acceptance pending.
