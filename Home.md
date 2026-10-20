@@ -1,5 +1,7 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+Development v3.0.33: [Classic persistent diagnostics and C5 scan guide](Classic-Diagnostics-v3.0.33). Classic no-PSRAM debug opt-in survives reboot; C5 WiFi Scan and Attack uses two normal passes with an optional third. Software gates passed; physical acceptance pending. Stable remains v3.0.27.
+
 Development v3.0.32: [radio repair candidate and hardware test guide](Radio-Repair-v3.0.32). Includes internal-memory recovery, dual-band scan acquisition and Scope sampling corrections. Software gates passed; physical BLE/5 GHz acceptance pending. Stable remains v3.0.27.
 
 ## Stable v3.0.27
