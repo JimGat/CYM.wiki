@@ -1,5 +1,7 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+Development v3.0.32: [radio repair candidate and hardware test guide](Radio-Repair-v3.0.32). Includes internal-memory recovery, dual-band scan acquisition and Scope sampling corrections. Software gates passed; physical BLE/5 GHz acceptance pending. Stable remains v3.0.27.
+
 ## Stable v3.0.27
 
 [Release/downloads](https://github.com/JimGat/CYM/releases/tag/v3.0.27) · [Stable flasher](https://jimgat.github.io/CYM/) · [Release guide](Release-v3.0.27)

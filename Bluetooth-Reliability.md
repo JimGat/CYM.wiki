@@ -1,5 +1,7 @@
 # Bluetooth reliability candidate v3.0.31
 
+Development v3.0.32: [radio repair candidate and hardware test guide](Radio-Repair-v3.0.32). Includes internal-memory recovery, dual-band scan acquisition and Scope sampling corrections. Software gates passed; physical BLE/5 GHz acceptance pending. Stable remains v3.0.27.
+
 Development candidate only. Stable remains v3.0.27. Host/build success is not hardware acceptance or recovered RF reception.
 
 ## v3.0.31 repair and diagnostic candidate
