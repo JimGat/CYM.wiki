@@ -182,3 +182,5 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 
 
 [Classic USB debug v3.0.35](Classic-Diagnostics-v3.0.35): compact counters and buttons without scrolling, for CYD-2432S028 and HackerBox CYD. Development only; Stable and other board packages unchanged.
+
+[Classic BLE v3.0.36](Classic-Bluetooth-v3.0.36): fixes false early scan cancellation caused by successful allocation fallback. Both Classic profiles; hardware acceptance pending.
