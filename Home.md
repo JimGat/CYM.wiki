@@ -179,3 +179,6 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 - [Classic USB Debug — Development v3.0.28; GPS unplug required](Classic-USB-Debug)
 
 - [Bluetooth reliability v3.0.31 Development candidate and hardware checks](Bluetooth-Reliability) — includes Chameleon Ultra; hardware acceptance pending.
+
+
+[Classic USB debug v3.0.35](Classic-Diagnostics-v3.0.35): compact counters and buttons without scrolling, for CYD-2432S028 and HackerBox CYD. Development only; Stable and other board packages unchanged.
