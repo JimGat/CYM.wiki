@@ -1,6 +1,6 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
-Development Classic-only v3.0.34: [USB debug routing and visible counters](Classic-Diagnostics-v3.0.34). Classic CYD without PSRAM only; non-Classic firmware and settings unchanged. Hardware acceptance pending; Stable remains v3.0.27.
+Development Classic-only v3.0.34: [USB debug routing and visible counters](Classic-Diagnostics-v3.0.34). Classic CYD and HackerBox CYD without PSRAM; select each board’s own image. HackerBox now completes v3.0.34. Non-Classic firmware and settings unchanged. Hardware acceptance pending; Stable remains v3.0.27.
 
 Development v3.0.33: [Classic persistent diagnostics and C5 scan guide](Classic-Diagnostics-v3.0.33). Classic no-PSRAM debug opt-in survives reboot; C5 WiFi Scan and Attack uses two normal passes with an optional third. Software gates passed; physical acceptance pending. Stable remains v3.0.27.
 
