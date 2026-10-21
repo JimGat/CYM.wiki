@@ -1,12 +1,20 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Stable v3.0.37
+
+[Release/downloads](https://github.com/JimGat/CYM/releases/tag/v3.0.37) · [Release guide and package matrix](Release-v3.0.37) · [CYD-2432S028-L Stable support](CYD-2432S028-L)
+
+Jim reported all tested and approved release, promoting CYD-2432S028-L out of Development-only. This is owner-reported acceptance, not new telemetry or an enumerated checklist. Three Classic profiles ship v3.0.37; four non-Classic release profiles retain tested v3.0.33. Compact USB Debug actions, saved acknowledged transport/GPS exclusion and false scan-abort repair are included. Thanks to @gabecamp for PR #25, JimGat for integration corrections and reliability fixes, and co-developer @birolt29 for retained orientation/navigation and project work. No blanket RF, peripheral or clone qualification is implied.
+
+Historical Development/release entries follow; their pending status is superseded by the owner-approved release above, not by invented per-check results.
+
 Development Classic-only v3.0.34: [USB debug routing and visible counters](Classic-Diagnostics-v3.0.34). Classic CYD and HackerBox CYD without PSRAM; select each board’s own image. HackerBox now completes v3.0.34. Non-Classic firmware and settings unchanged. Hardware acceptance pending; Stable remains v3.0.27.
 
 Development v3.0.33: [Classic persistent diagnostics and C5 scan guide](Classic-Diagnostics-v3.0.33). Classic no-PSRAM debug opt-in survives reboot; C5 WiFi Scan and Attack uses two normal passes with an optional third. Software gates passed; physical acceptance pending. Stable remains v3.0.27.
 
 Development v3.0.32: [radio repair candidate and hardware test guide](Radio-Repair-v3.0.32). Includes internal-memory recovery, dual-band scan acquisition and Scope sampling corrections. Software gates passed; physical BLE/5 GHz acceptance pending. Stable remains v3.0.27.
 
-## Stable v3.0.27
+## Historical Stable v3.0.27
 
 [Release/downloads](https://github.com/JimGat/CYM/releases/tag/v3.0.27) · [Stable flasher](https://jimgat.github.io/CYM/) · [Release guide](Release-v3.0.27)
 
@@ -16,7 +24,7 @@ Jim confirmed Gain pause and much faster RTA response with **debug OFF**. Use `d
 
 ![CYM Logo](images/CYM_Dexter_Logo.png)
 
-CYM is a pocket-sized WiFi/BLE security toolkit and RF research platform. One shared tree ships **six release boards**: NM-CYD-C5, WS-C5-28, WS-C5-35, Classic CYD, HackerBox CYD and Hosyond ES3C35P 3.5-inch. Pancake-C5 and WS-S3-5B remain opt-in Development-only experimental targets. Hosyond 2.8-inch/4.0-inch ports remain planned. See [Supported Hardware](#supported-hardware).
+CYM is a pocket-sized WiFi/BLE security toolkit and RF research platform. One shared tree ships **seven release profiles**: NM-CYD-C5, WS-C5-28, WS-C5-35, Classic CYD, CYD-2432S028-L, HackerBox CYD and Hosyond ES3C35P 3.5-inch. Pancake-C5 and WS-S3-5B remain opt-in Development-only experimental targets. Hosyond 2.8-inch/4.0-inch ports remain planned. See [Supported Hardware](#supported-hardware).
 
 > CYM is not an official LAB5 project, but it is unofficially supported by the LAB5 community and has a dedicated thread on the **[LAB5 Discord](https://discord.gg/Vuq2SmCbk5)** for setup help, field tips, and development discussion.
 
@@ -30,14 +38,15 @@ CYM is a pocket-sized WiFi/BLE security toolkit and RF research platform. One sh
 | **Classic CYD** (ESP32-2432S028R) | ✅ Supported | WiFi 2.4 GHz only (original single-core ESP32, no WiFi 6/5 GHz), BLE, ESP-NOW, wardriving with external RX-only GPS (GPS TX→GPIO1 on P3; leave GPS RX disconnected). No 802.15.4. [Screen Orientation](Screen-Orientation)/landscape is included in Stable v3.0.27. NM-RF-HAT reachable via an SD Card Shim — see [Classic CYD Support](Classic-CYD-Support). |
 | **[Waveshare ESP32-C5-Touch-LCD-2.8](https://github.com/waveshareteam/ESP32-C5-Touch-LCD-2.8)** (WS-C5-28) | ✅ Supported | On par with NM-CYD-C5's core feature set (WiFi 6, BLE 5, 802.15.4, ESP-NOW, GPS wardriving), plus onboard IMU, temp/humidity, RTC, and audio codec — see [Waveshare WS-C5-28 Support](Waveshare-WS-C5-28-Support). |
 | **[C5Lab Pancake DIY](https://github.com/C5Lab/pancake)** (`pancake-c5`) | 🧪 **Development channel only; not stable; remote hardware qualification pending** | Dedicated shared-firmware profile for the 3.5-inch 480×320 capacitive-touch DIY build. Available only from the development channel (`?beta=1`). Dedicated to D3h420, Janek, and OyczE — see [Pancake-C5 DIY — Development Channel](Pancake-C5). |
-| **[Waveshare ESP32-C5-Touch-LCD-3.5](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419)** (`ws-c5-35`) | ✅ Stable v3.0.27; display/touch/RTC and GPIO28 GPS LOCK owner-tested; peripheral qualification limited | SKU 35419 has continuity-confirmed missing native J3 routes for GPIO0/1/11/12/9/4. GPIO11/12 UART-labelled routes are unavailable; owner-confirmed GPS LOCK uses the WS-C5-35-only UART1 RX=GPIO28 / TX-disabled exception at 9600 baud. See [WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon). |
+| **[Waveshare ESP32-C5-Touch-LCD-3.5](https://www.waveshare.com/esp32-c5-touch-lcd-3.5.htm?sku=35419)** (`ws-c5-35`) | ✅ Stable retained v3.0.33; display/touch/RTC and GPIO28 GPS LOCK owner-tested; peripheral qualification limited | SKU 35419 has continuity-confirmed missing native J3 routes for GPIO0/1/11/12/9/4. GPIO11/12 UART-labelled routes are unavailable; owner-confirmed GPS LOCK uses the WS-C5-35-only UART1 RX=GPIO28 / TX-disabled exception at 9600 baud. See [WS-C5-35 Support and J3 Routing](Waveshare-C5-35-Coming-Soon). |
 | **[Hosyond ESP32-S3 2.8-inch](https://www.lcdwiki.com/2.8inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ILI9341V 240×320 SPI, FT6336G touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
 | **[Hosyond ESP32-S3 3.5-inch](https://www.lcdwiki.com/3.5inch_ESP32-S3_Display)** (`hosyond-s3-35`) | ✅ Released in v2.15.34; web-flasher supported | Full shared CYM application on ESP32-S3 N16R8 with ST77922 320×480 QSPI/TDDI, 8 MB OPI PSRAM, capacitive touch, 2.4-GHz Wi-Fi and BLE. Display/touch, both menu layouts, and Deauth Harvest were physically exercised; SD, RGB, battery ADC, UART GPS, broader radio coverage, and bounded soak remain pending qualification. |
 | **[Hosyond ESP32-S3 4.0-inch](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display)** | 🧪 Port planned; not released | ESP32-S3 N16R8, ST7796S 320×480 SPI, FT6336U touch, SDIO, audio, battery and RGB. 2.4-GHz Wi-Fi/BLE; no 5 GHz/802.15.4. |
-| **HackerBox Amberjack 0131 CYD** (`hackerbox-cyd`) | ✅ Stable v3.0.27; dedicated display/touch profile | Select the exact HackerBox build, not the generic Classic CYD image. Display and touch calibration owner-tested; peripheral qualification remains board-specific. |
+| **CYD-2432S028-L** (`cyd-2432s028-l`) | ✅ Owner-tested; approved Stable v3.0.37 | [Exact alternate mapping profile](CYD-2432S028-L), isolated calibration; [normal flasher](https://jimgat.github.io/CYM/?board=cyd-2432s028-l). Not a generic/HackerBox replacement. |
+| **HackerBox Amberjack 0131 CYD** (`hackerbox-cyd`) | ✅ Stable v3.0.37; dedicated display/touch profile | Select the exact HackerBox build, not the generic Classic CYD image. Display and touch calibration owner-tested; peripheral qualification remains board-specific. |
 | **Waveshare ESP32-S3-Touch-LCD-5B** (`ws-s3-5b`) | 🧪 Development channel only; not stable | Experimental 1024×600 RGB/capacitive-touch target with PCF85063 RTC support. No verified GPS UART; hardware qualification pending. Opt in with `?beta=1`. |
 
-See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. All six released boards are selectable in the normal [web flasher](https://jimgat.github.io/CYM/) with Stable v3.0.27: NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. Pancake-C5 and WS-S3-5B remain Development-only experimental targets under `?beta=1`; build success is not physical qualification.
+See [Hosyond ESP32-S3 Family](Hosyond-ESP32-S3-Family) for the full comparison and support boundary. All seven released profiles are selectable in the normal [web flasher](https://jimgat.github.io/CYM/) with three Classic v3.0.37 and four retained non-Classic v3.0.33 packages: NM-CYD-C5, WS-C5-28, Classic CYD, CYD-2432S028-L, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. Pancake-C5 and WS-S3-5B remain Development-only experimental targets under `?beta=1`; build success is not physical qualification.
 
 ---
 
@@ -185,4 +194,4 @@ All captures save to `/sdcard/lab/<feature>/` on the microSD card.
 
 [Classic BLE v3.0.36](Classic-Bluetooth-v3.0.36): fixes false early scan cancellation caused by successful allocation fallback. Both Classic profiles; hardware acceptance pending.
 
-- [CYD-2432S028-L: Development alternate panel mapping](CYD-2432S028-L) — PR25 isolated without changing existing CYD/HackerBox mappings; hardware touch acceptance pending.
+- [CYD-2432S028-L: owner-tested Stable alternate panel mapping](CYD-2432S028-L) — PR25 isolated without changing existing CYD/HackerBox mappings; Jim approved Stable v3.0.37.
