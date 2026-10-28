@@ -1,5 +1,9 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development v3.0.39 — RF-HAT receive integration
+
+[Changes, evidence and hardware checklist](RF-HAT-v3.0.39). EV1527 decoding in RF433/CC1101 Alarm, persistent OOK ISR and checked IR timeout/resource recovery. Contribution by co-developer @birolt29 with integration safeguards by JimGat. Nine builds/36 artifacts verified; 749 tests passed, one explicit skip. Hardware acceptance remains pending; PN532 is unchanged. Stable below is not replaced.
+
 ## Stable v3.0.37
 
 [Release/downloads](https://github.com/JimGat/CYM/releases/tag/v3.0.37) · [Release guide and package matrix](Release-v3.0.37) · [CYD-2432S028-L Stable support](CYD-2432S028-L)

@@ -87,3 +87,7 @@ Many cheap RGB LED strip controllers share the same NEC address (0x00) but respo
 
 **Home automation / IoT lab control**  
 Control LED lighting in a lab environment directly from CYM without a separate remote — useful when running tests in the dark or when the physical remote is unavailable.
+
+## Development v3.0.39 reliability update
+
+[RF-HAT integration and operator checklist](RF-HAT-v3.0.39) adds checked timeout rearming, late-completion retirement and bounded cancellation. Shared-pin handoff now requires actual resource release, including failed initialization/jammer cleanup and retry. Normal completed reception already returns the SDK to ready state. Repeated capture, timeout-to-capture, cancel/reentry and replay remain physical qualification checks for these exact packages; host tests are not hardware proof. Stable is unchanged.
