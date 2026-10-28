@@ -1,6 +1,10 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
-## Development v3.0.39 — RF-HAT receive integration
+## Development v3.0.40 — FSD input and BT Observer
+
+[Changes, software evidence and hardware checklist](FSD-v3.0.40). Co-developer @birolt29 Patch #20 with JimGat lifecycle corrections. Host-controlled consent; no added UI waits or keyboard delays. Nine builds/36 artifacts verified; 754 tests passed, one explicit skip. Physical responsiveness remains pending. Stable remains unchanged.
+
+## Historical Development v3.0.39 — RF-HAT receive integration
 
 [Changes, evidence and hardware checklist](RF-HAT-v3.0.39). EV1527 decoding in RF433/CC1101 Alarm, persistent OOK ISR and checked IR timeout/resource recovery. Contribution by co-developer @birolt29 with integration safeguards by JimGat. Nine builds/36 artifacts verified; 749 tests passed, one explicit skip. Hardware acceptance remains pending; PN532 is unchanged. Stable below is not replaced.
 

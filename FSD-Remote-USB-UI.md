@@ -219,3 +219,7 @@ observations such as clipping, tile size or a hardware-option gate belong in the
 backlog unless separately approved, not silent unrelated fixes in this patch.
 
 See the [memory impact and regression checklist](https://github.com/JimGat/CYM/blob/v3.0.27/docs/operators/fsd-memory-impact-v3.0.19.md). The maintained bounded driver currently produces PNG/JSON/text artifacts; the original unrestricted menu sweep and GIF option are not part of these qualified suites.
+
+## Development v3.0.40
+
+[Patch #20 integration and acceptance checklist](FSD-v3.0.40) adds coordinate tap/swipe, completion/cancellation, rotation and scroll metadata, and BT Observer cleanup. Host software owns consent; normal input has no new waits. See [exact commands](https://github.com/JimGat/CYM/blob/d9fc7e157ebd3d49429f9b2f766e662e5b0ad1b9/docs/operators/fsd-usb-ui.md). Hardware responsiveness remains unqualified.
