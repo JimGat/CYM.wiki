@@ -1,6 +1,10 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
-## Development v3.0.40 — FSD input and BT Observer
+## Development v3.0.41 — display/layout fixes
+
+[Changes, evidence, costs and hardware checklist](Development-v3.0.41). Co-developer @birolt29 contribution with JimGat reachability corrections and the floating ATK label. Nine builds/36 artifacts verified; 756 tests passed, one explicit skip. Physical responsiveness remains pending; Stable is unchanged.
+
+## Historical Development v3.0.40 — FSD input and BT Observer
 
 [Changes, software evidence and hardware checklist](FSD-v3.0.40). Co-developer @birolt29 Patch #20 with JimGat lifecycle corrections. Host-controlled consent; no added UI waits or keyboard delays. Nine builds/36 artifacts verified; 754 tests passed, one explicit skip. Physical responsiveness remains pending. Stable remains unchanged.
 

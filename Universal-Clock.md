@@ -83,3 +83,7 @@ Sources:
 Developed especially for off-grid amateur radio, Clock provides NTP server and NTP client modes, GPS-disciplined UTC, and a six-character Maidenhead grid-square readout calculated locally from a live GPS fix. GPS-backed NTP advertises stratum 1, but UART NMEA timing is not PPS-disciplined or a calibrated near-Stratum-1 accuracy guarantee. The conservative GPS allowance remains ±500 ms. Use source age, reliability and uncertainty as your operating indicators.
 
 The release-board set is NM-CYD-C5, WS-C5-28, Classic CYD, Hosyond ES3C35P 3.5, WS-C5-35 and HackerBox CYD. WS-C5-35 has owner-confirmed GPS LOCK using GPIO28 RX only at 9600 baud; see [its wiring exception](Waveshare-C5-35-Coming-Soon).
+
+## Development v3.0.41 layout update
+
+The Clock Mode card fits the display and scrolls vertically when necessary. All four actions, including Cancel, remain reachable; they need not be visible simultaneously. See [verification and remaining hardware checks](Development-v3.0.41).

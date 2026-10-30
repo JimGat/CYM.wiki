@@ -295,3 +295,7 @@ An industrial site is reporting intermittent WiFi drops on 2.4 GHz channel 6. Th
 
 **Rogue AP with suppressed SSID broadcast**
 A device transmitting on an unexpected channel appears in the Band Scope waterfall but shows no SSID in Channel Analyzer (because it has beacon broadcast disabled). The Band Scope identifies the channel; a targeted scan on that channel can then enumerate the device.
+
+## Development v3.0.41 layout update
+
+WiFi scan pages now adapt to display height. The floating **ATK** button opens attack selection; it does not transmit by itself. Pagination **Next/Prev** only changes the results page. The WiFi menu supports vertical scrolling with first and last rows reachable. See [verification and remaining hardware checks](Development-v3.0.41).
