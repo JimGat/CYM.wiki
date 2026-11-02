@@ -1,6 +1,10 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
-## Development v3.0.41 — display/layout fixes
+## Development v3.0.42 — qualified contributor split
+
+[Changes, verification and deferred scope](Development-v3.0.42). Co-developer @birolt29 BLE address/type and payload-length fixes, plus compact landscape Clock controls. Nine builds/36 artifacts verified; 756 tests passed and one private-capture skip. New TX/power and HAT/PN532 changes are deferred. Physical acceptance pending; Stable unchanged.
+
+## Historical Development v3.0.41 — display/layout fixes
 
 [Changes, evidence, costs and hardware checklist](Development-v3.0.41). Co-developer @birolt29 contribution with JimGat reachability corrections and the floating ATK label. Nine builds/36 artifacts verified; 756 tests passed, one explicit skip. Physical responsiveness remains pending; Stable is unchanged.
 
