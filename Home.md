@@ -1,5 +1,9 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development v3.0.43 — checked HAT TX and PN532 ownership
+
+[Changes, verification and operator guides](Development-v3.0.43). Contribution/design from co-developer @birolt29 with JimGat integration corrections. All nine builds and 36 packages verified; physical acceptance pending. Stable unchanged.
+
 ## Reproducible regression tests and future qualification
 
 [Tests, reviewer commands and promotion policy](Regression-and-Future-Qualification). Existing board labels remain unchanged; new boards remain Development pending scoped hardware evidence and owner approval.
