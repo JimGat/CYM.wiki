@@ -1,5 +1,9 @@
 # Wardriving & Geolocation
 
+## Development v3.0.44 — GPS prompt navigation fix
+
+[Fix, attribution, software verification and hardware checklist](Development-v3.0.44). Cached-GPS prompts and wait timers are retired on Home/Back. Contribution by co-developer @birolt29 with JimGat lifecycle corrections. Stable unchanged; corrected-artifact bench acceptance pending.
+
 ![Wardriving Screen](images/WiFi_WarDrive.bmp)
 
 > CYM integrates passive WiFi scanning, BLE enumeration, and GPS logging into a single wardriving pipeline with direct export to **WiGLE** and **WDG Wars**.
