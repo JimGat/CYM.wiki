@@ -1,5 +1,9 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development v3.0.45 — AP suspend/resume
+
+[Package B, attribution, verification and operator guide](Development-v3.0.45). Portal/Rogue controls with checked asynchronous ownership; contribution from co-developer @birolt29 and JimGat integration corrections. Nine builds/36 packages verified. Stable unchanged; final-artifact hardware acceptance pending.
+
 ## Development v3.0.44 — GPS prompt navigation fix
 
 [Fix, attribution, software verification and hardware checklist](Development-v3.0.44). Cached-GPS prompts and wait timers are retired on Home/Back. Contribution by co-developer @birolt29 with JimGat lifecycle corrections. Stable unchanged; corrected-artifact bench acceptance pending.
