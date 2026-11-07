@@ -1,5 +1,9 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development v3.0.46 — power persistence and live restoration
+
+[Package D, attribution, verification and operator guide](Development-v3.0.46). Normal/Max persistence and asynchronous live restoration with checked lifecycle status. Contribution from co-developer @birolt29 and JimGat integration corrections. Nine builds/36 packages verified; physical acceptance pending. Stable unchanged.
+
 ## Development v3.0.45 — AP suspend/resume
 
 [Package B, attribution, verification and operator guide](Development-v3.0.45). Portal/Rogue controls with checked asynchronous ownership; contribution from co-developer @birolt29 and JimGat integration corrections. Nine builds/36 packages verified. Stable unchanged; final-artifact hardware acceptance pending.
