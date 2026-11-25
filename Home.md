@@ -1,5 +1,9 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development v3.0.47 — Messenger
+
+[Release verification](Development-v3.0.47) · [Messenger setup and operator guide](CYM-Messenger). Direct encrypted ESP-NOW, single peer, 160 UTF-8 bytes and application acknowledgements. Classic/Modern UI; future protocols explicitly planned. Nine profiles/36 artifacts verified; physical acceptance pending. Stable unchanged.
+
 ## Development v3.0.46 — power persistence and live restoration
 
 [Package D, attribution, verification and operator guide](Development-v3.0.46). Normal/Max persistence and asynchronous live restoration with checked lifecycle status. Contribution from co-developer @birolt29 and JimGat integration corrections. Nine builds/36 packages verified; physical acceptance pending. Stable unchanged.
