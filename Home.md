@@ -1,5 +1,9 @@
 # Cheap Yellow Monster — Research & Pen Test Wiki
 
+## Development v3.0.48 — Chat menu polish
+
+[Release verification](Development-v3.0.48) · [Chat operator guide](CYM-Messenger). Classic and Modern now use the shorter Chat label and a speech bubble. Messaging behavior unchanged. Nine profiles built; Stable unchanged.
+
 ## Development v3.0.47 — Messenger
 
 [Release verification](Development-v3.0.47) · [Messenger setup and operator guide](CYM-Messenger). Direct encrypted ESP-NOW, single peer, 160 UTF-8 bytes and application acknowledgements. Classic/Modern UI; future protocols explicitly planned. Nine profiles/36 artifacts verified; physical acceptance pending. Stable unchanged.
